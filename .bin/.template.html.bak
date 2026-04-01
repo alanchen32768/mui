@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui_icon.css">
+
+  </head>
+  <body>
+<style>
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+</style>
+
+<div class="component">
+
+</div>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+</script>
+  </body>
+</html>

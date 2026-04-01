@@ -1,0 +1,2459 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <style>
+/* 
+ ==================================================
+ ********** 调色板 **********
+ ==================================================
+*/
+:root {
+  /* --mui-theme-primary: #6200ee;
+  --mui-theme-primary: #008275;
+  --mui-theme-accent: #008275;
+  --mui-theme-secondary: #018786;
+  --mui-theme-background: #fff;
+  --mui-theme-surface: #fff;
+  --mui-theme-error: #b00020;
+  --mui-theme-on-primary: #fff;
+  --mui-theme-on-secondary: #fff;
+  --mui-theme-on-surface: #000;
+  --mui-theme-on-error: #fff;
+  --mui-theme-text-primary-on-background: rgba(0, 0, 0, 0.87);
+  --mui-theme-text-secondary-on-background: var(--mui-color_on_background_opacity_54);
+  --mui-theme-text-hint-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-disabled-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-icon-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-primary-on-light: rgba(0, 0, 0, 0.87);
+  --mui-theme-text-secondary-on-light: var(--mui-color_on_background_opacity_54);
+  --mui-theme-text-hint-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-disabled-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-icon-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-primary-on-dark: white;
+  --mui-theme-text-secondary-on-dark: rgba(255, 255, 255, 0.7);
+  --mui-theme-text-hint-on-dark: rgba(255, 255, 255, 0.5);
+  --mui-theme-text-disabled-on-dark: rgba(255, 255, 255, 0.5);
+  --mui-theme-text-icon-on-dark: rgba(255, 255, 255, 0.5); */
+}
+
+body{
+  /* --mui-color_accent: #008577; */
+  --mui-color_accent_rgb: 0, 133, 119;
+  /* --mui-color_accent_rgb: 204, 100, 26; */
+  /* --mui-color_accent_rgb: 71, 97, 138; */
+  
+  --mui-color_accent_opacity_10: rgba(var(--mui-color_accent_rgb), 0.10);
+  --mui-color_accent_opacity_12: rgba(var(--mui-color_accent_rgb), 0.12);
+  --mui-color_accent_opacity_26: rgba(var(--mui-color_accent_rgb), 0.26);
+  --mui-color_accent_opacity_40: rgba(var(--mui-color_accent_rgb), 0.40);
+  --mui-color_accent: rgba(var(--mui-color_accent_rgb), 1);
+  
+  
+  /* --mui-color_on_background: #008577; */
+  --mui-color_on_background_rgb: 0, 0, 0;
+  /* --mui-color_on_background_rgb: 85, 170, 255; */
+  
+  --mui-color_on_background_opacity_10: rgba(var(--mui-color_on_background_rgb), 0.10);
+  --mui-color_on_background_opacity_12: rgba(var(--mui-color_on_background_rgb), 0.12);
+  --mui-color_on_background_opacity_14: rgba(var(--mui-color_on_background_rgb), 0.14);
+  --mui-color_on_background_opacity_16: rgba(var(--mui-color_on_background_rgb), 0.16);
+  --mui-color_on_background_opacity_20: rgba(var(--mui-color_on_background_rgb), 0.20);
+  --mui-color_on_background_opacity_40: rgba(var(--mui-color_on_background_rgb), 0.40);
+  --mui-color_on_background_opacity_53_5: rgba(var(--mui-color_on_background_rgb), 0.535);
+  --mui-color_on_background_opacity_54: rgba(var(--mui-color_on_background_rgb), 0.54);
+  --mui-color_on_background_opacity_60: rgba(var(--mui-color_on_background_rgb), 0.60);
+  --mui-color_on_background_opacity_70: rgba(var(--mui-color_on_background_rgb), 0.70);
+  --mui-color_on_background_opacity_86_3: rgba(var(--mui-color_on_background_rgb), 0.86328125);/* 221 / 256 = 0.86328125 */
+  --mui-color_on_background: rgba(var(--mui-color_on_background_rgb), 1);
+
+  --mui-elevation_1: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  --mui-elevation_2: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+  --mui-elevation_4: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+
+}
+
+.mui-elevation{
+  
+  
+  /* box-shadow: 0px calc(var(--elevation) * 0.33px) calc(var(--elevation) * 1.33px) rgba(0, 0, 0, 0.16), 
+              0px calc(var(--elevation) * 0.5px) calc(var(--elevation) * 2.5px) rgba(0, 0, 0, 0.12),
+              0px calc(var(--elevation) * 0.17px) calc(var(--elevation) * 4.5px) rgba(0, 0, 0, 0.10);
+   */
+   
+  /* box-shadow: 0px var(--ty) 0px #CCCCFF80, 
+              0px calc(var(--elevation) * 0.66px + var(--ty)) 0                               calc((var(--elevation) * -1.333px - 0px))                               var(--mui-color_background),
+              0px calc(var(--elevation) * 0.66px + var(--ty)) calc(var(--elevation) * 1.33px) calc((var(--elevation) * -1.333px - 0px) + (var(--elevation) * 1.33px)) rgba(0, 0, 0, 0.2),
+              0px calc(1.333px + var(--ty)) 0                                                                                            calc(-2px - (0.333px * max(calc(var(--elevation) - 13), 0))) var(--mui-color_background), 
+              0px calc(1.333px + var(--ty)) calc((2px * min(1 * var(--elevation), 1)) + (1.333px * max(calc(var(--elevation) - 13), 0))) calc(-2px - (0.333px * max(calc(var(--elevation) - 13), 0)))  rgba(0, 0, 0, 0.08);
+  */
+  
+  /* 
+  --dpr: calc(1 / 3);
+  --elevation: 1;
+  --ty: 0px;
+  
+  box-shadow: 0px var(--ty) 0px #CCCCFF80, 
+              0px calc((2px * var(--dpr)) + var(--elevation) * (1 * var(--dpr)) + var(--ty)) 0                                                                                             calc((0px * var(--dpr)) + (var(--elevation) * (0 - 4 * var(--dpr)))) var(--mui-color_background),
+              0px calc((2px * var(--dpr)) + var(--elevation) * (1 * var(--dpr)) + var(--ty)) calc((min(1 * var(--elevation), 1px) * 2 * var(--dpr)) + var(--elevation) * (3 * var(--dpr))) calc((0px * var(--dpr)) + (var(--elevation) * (0 - 4 * var(--dpr))) + (var(--elevation) * (4 * var(--dpr)))) rgba(0, 0, 0, 0.2),
+              0px calc(((4px * var(--dpr)) * var(--dpr)) + var(--ty)) 0px                                                                                calc(-2px - ((1 * var(--dpr)) * max(calc(var(--elevation) - 13px), 0px))) var(--mui-color_background),
+              0px calc(((4px * var(--dpr)) * var(--dpr)) + var(--ty)) calc((2 * min(1 * var(--elevation), 1px)) + ((1 * var(--dpr)) * var(--elevation))) calc(-2px - ((1 * var(--dpr)) * max(calc(var(--elevation) - 13px), 0px)))  rgba(0, 0, 0, 0.08);
+  */
+  
+  --dpr: calc(1 / 3);
+  --elevation: 2;
+  --ty: 0px;
+  
+  --elevation_dp: calc(var(--dpr) * var(--elevation));
+  
+  --shadow_fxd_start: max(calc(var(--elevation) - 13), 0);
+
+  --elevation_morethen_1: min(0, max(calc(100 * var(--elevation)), 1));
+
+  --shadow_abs_oy: calc((var(--elevation_morethen_1) * 2px * var(--dpr)) + (1px * var(--elevation_dp)) + var(--ty));
+  --shadow_abs_br: calc((var(--elevation_morethen_1) * 2px * var(--dpr)) + (4px * var(--elevation_dp)));
+  --shadow_abs_sr: calc(0px);
+  
+  --shadow_abs_c_sr: calc(((-4px) * var(--elevation_dp)));
+
+  --shadow_fxd_oy: calc(var(--ty));
+  --shadow_fxd_br: calc((var(--elevation_morethen_1) * 2px * min(1 * var(--elevation), 1)) + (1 * var(--elevation_dp)));
+  --shadow_fxd_sr: calc((-2px) - (1px * var(--dpr) * var(--shadow_fxd_start)));
+  
+  --shadow_fxd_c_sr: calc((-2px) - (1px * var(--dpr) * var(--shadow_fxd_start)));
+
+
+
+  /*  */
+  
+  box-shadow: 0px var(--ty) 0px #CCCCFF80, 
+
+              0px var(--shadow_abs_oy) 0px                  var(--shadow_abs_c_sr) var(--mui-color_background),
+              0px var(--shadow_abs_oy) var(--shadow_abs_br) var(--shadow_abs_sr)   rgba(0, 0, 0, 0.2), 
+
+              0px var(--shadow_fxd_oy) 0px                  var(--shadow_fxd_c_sr, 100px) var(--mui-color_background);
+              0px var(--shadow_fxd_oy) var(--shadow_fxd_br) var(--shadow_fxd_sr)   rgba(0, 0, 0, 0.08);
+
+  
+  /* box-shadow: 0px var(--ty) 0px #CCCCFF80, 
+              0px var(--ty) 100px calc(var(--elevation) * 1) rgba(0, 0, 0, 1);
+  */
+
+  /* transition: box-shadow 0ms cubic-bezier(0.4, 0, 0.2, 1);
+  */
+}
+
+body{
+  --mui-color_background: #FAFAFA;
+  --mui-color_container_background: #D6D7D7;
+  --mui-color_input_unactive_background: var(--mui-color_on_background_opacity_54);
+  --mui-color_text_content: var(--mui-color_on_background_opacity_86_3);
+  --mui-color_switch_handle_background: #ECECEC;
+  --mui-color_top_app_bar_background: #F5F5F5;
+  
+  --mui-color_dialog_background: #FFFFFF;
+}
+
+body.mui-theme_dark{
+  --mui-color_accent_rgb: 128, 203, 196;
+  --mui-color_on_background_rgb: 255, 255, 255;
+  
+  
+  --mui-color_background: #303030;
+  --mui-color_container_background: #5A595B;
+  --mui-color_input_unactive_background: var(--mui-color_on_background_opacity_70);
+  --mui-color_text_content: var(--mui-color_on_background);
+  --mui-color_switch_handle_background: #B9B9B9;
+  --mui-color_top_app_bar_background: #212121;
+  
+  --mui-color_dialog_background: #424242;
+}
+
+
+body{
+  background-color: var(--mui-color_background);
+  color: var(--mui-color_text_content);
+  font-family: Roboto, Noto, Helvetica, Arial, sans-serif;
+  --mui-animator_duration_scale: 1;
+  margin: 0;
+}
+
+
+
+
+
+.mui-bg{
+  /* background-color: #B9DBD8; */
+  /* background-color: rgba(0, 130, 117, 0.26); */
+  /* background-color: #00827542; */
+  background-color: var(--mui-color_accent_opacity_26);
+  
+  /* background-color: #96CBC6; */
+  /* background-color: rgba(0, 130, 117, 0.4); */
+  /* background-color: #00827566; */
+  background-color: var(--mui-color_accent_opacity_40);
+}
+
+/* 
+ ==================================================
+ ********** 按钮（懒得做） **********
+ ==================================================
+*/
+
+.mui-button {
+  height: 36px;
+  line-height: 36px;
+  padding: 0 16px;
+  border-radius: 2px;
+  border: none;
+  display: inline-flex;
+  user-select: none;
+  font-family: Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  background-color: var(--mui-color_container_background);
+  color: var(--mui-color_text_content);
+  align-items: center;
+  justify-content: center;
+}
+
+.mui-button.mui-elevation{
+  --elevation: 2;
+  transition: box-shadow calc(0.1s * var(--mui-animator_duration_scale)) calc(0.0s * var(--mui-animator_duration_scale));
+}
+
+.mui-button_bar_style{
+  box-shadow: unset;
+  background-color: inherit;
+  color: var(--mui-color_accent);
+  box-sizing: border-box;
+}
+
+
+.mui-button_icon_button_style{
+  box-shadow: unset;
+  background-color: transparent;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.mui-button_wrapper{
+  padding: 6px 4px;
+  display: inline-block;
+}
+
+.mui-button_wrapper .mui-button{
+  width: 100%;
+  height: 100%;
+}
+
+.mui-button:active {
+  
+}
+
+.mui-button.mui-elevation:active{
+  --elevation: 6;
+  transition: box-shadow calc(0.1s * var(--mui-animator_duration_scale)) calc(0.0s * var(--mui-animator_duration_scale));
+}
+
+.mui-button_bar_style:active{
+  box-shadow: unset;
+}
+
+.mui-button_icon_button_style:active{
+  box-shadow: unset;
+}
+
+
+
+
+/* 
+ ==================================================
+ ********** 复选框 checkbox **********
+ ==================================================
+*/
+
+.mui-checkbox {
+  width: 40px;
+  height: 40px;
+  position: relative;
+  display: block;
+}
+
+.mui-checkbox input {
+  /* margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  z-index: 1;
+  border-radius: 0; */
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+
+.mui-checkbox .mui-ripple {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.mui-rounded {
+  border-radius: 100vmax;
+}
+
+.mui-checkbox .mui-checkbox_box {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--mui-color_input_unactive_background) inset;
+  border-radius: 2px;
+  transform-origin: center;
+  animation: checkbox_box_unchecked_scale_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+.mui-checkbox input:checked ~ .mui-checkbox_box {
+  box-shadow: 0 0 0 9px var(--mui-color_accent) inset;
+  animation: checkbox_box_checked_scale_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+@keyframes checkbox_box_checked_scale_animation {
+  0% {
+    width: 18px;
+    height: 18px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px var(--mui-color_accent) inset;
+  }
+
+  40% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 9px var(--mui-color_accent) inset;
+  }
+
+  100% {
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 0 0 9px var(--mui-color_accent) inset;
+  }
+}
+
+@keyframes checkbox_box_unchecked_scale_animation {
+  0% {
+    width: 18px;
+    height: 18px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 9px var(--mui-color_input_unactive_background) inset;
+
+  }
+
+  40% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 9px var(--mui-color_input_unactive_background) inset;
+  }
+  
+  40.01% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 8px var(--mui-color_input_unactive_background) inset;
+  }
+
+  100% {
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 0 0 2px var(--mui-color_input_unactive_background) inset;
+  }
+}
+
+.mui-checkbox .mui-checkbox_box .mui-checkbox_box_inner {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  border-left: 2px solid var(--mui-color_background);
+  border-bottom: 2px solid var(--mui-color_background);
+  box-sizing: border-box;
+  opacity: 0;
+  animation: checkbox_box_inner_unchecked_size_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+.mui-checkbox input:checked ~ .mui-checkbox_box .mui-checkbox_box_inner {
+  animation: checkbox_box_inner_checked_size_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+@keyframes checkbox_box_inner_checked_size_animation {
+  0% {
+    opacity: 0;
+    transform-origin: left bottom;
+  }
+
+  40% {
+    opacity: 0;
+  }
+
+  40.01% {
+    bottom: 50%;
+    top: unset;
+    width: 2px;
+    height: 2px;
+    
+    transform-origin: left bottom;
+    transform: translate(-2px, 4.5px) rotate(-45deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    
+  }
+
+  100% {
+    bottom: 50%;
+    top: unset;
+    width: 12px;
+    height: 7px;
+    transform-origin: left bottom;
+    transform: translate(-2px, 4.5px) rotate(-45deg);
+    opacity: 1;
+  }
+}
+
+@keyframes checkbox_box_inner_unchecked_size_animation {
+  0% {
+    width: 12px;
+    height: 7px;
+    transform: translate(-50%, -80%) rotate(-45deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  }
+
+  40% {
+    width: 2px;
+    height: 2px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+
+  40.01% {
+    width: 2px;
+    height: 2px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    opacity: 0;
+  }
+
+  100% {
+    width: 2px;
+    height: 2px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+/* 
+ ==================================================
+ ********** 开关 switch **********
+ ==================================================
+*/
+
+.mui-switch{
+  width: 60px;
+  height: 40px;
+  position: relative;
+}
+
+.mui-switch .mui-switch_track {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 30px;
+  top: 20px;
+  width: 24px;
+  height: 14px;
+  background-color: var(--mui-color_on_background_opacity_40);
+  border-radius: 10px;
+  transform: translate(-50%, -50%);
+  transition: left cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale));
+}
+
+.mui-switch input {
+  /* margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 40px;
+  opacity: 0;
+  z-index: 1;
+  border-radius: 0; */
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.mui-switch input:checked ~ .mui-switch_track {
+  background-color: var(--mui-color_accent_opacity_26);
+}
+
+.mui-switch .mui-switch_handle {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  background-color: var(--mui-color_switch_handle_background);
+  border-radius: 10px;
+  transform: translate(-50%, -50%);
+  transition: left cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale)), 
+              background-color 0s calc(0.1s * var(--mui-animator_duration_scale)), 
+              box-shadow cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale));
+  animation: switch_handle_off_scale_animation calc(0.3s * var(--mui-animator_duration_scale)) forwards;
+}
+
+.mui-switch .mui-switch_handle.mui-elevation{
+  --elevation: 2;
+  /* box-shadow: unset; */
+}
+
+.mui-switch .mui-ripple {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  transition: left cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale));
+}
+
+.mui-switch input:checked ~ .mui-switch_handle {
+  background-color: var(--mui-color_accent);
+  left: 40px;
+  --elevation: 4;
+  animation: switch_handle_on_scale_animation calc(0.3s * var(--mui-animator_duration_scale)) forwards;
+}
+
+@keyframes switch_handle_on_scale_animation {
+  0% {
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes switch_handle_off_scale_animation {
+  0% {
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.mui-switch input:checked ~ .mui-ripple {
+  left: 20px;
+}
+
+/* 
+ ==================================================
+ ********** 单选框 radio **********
+ ==================================================
+*/
+
+.mui-radio {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.mui-radio input {
+  /* margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  z-index: 1;
+  border-radius: 0; */
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+}
+
+
+.mui-radio .mui-ripple {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.mui-rounded {
+  border-radius: 100vmax;
+}
+
+.mui-radio .mui-radio_box {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--mui-color_input_unactive_background) inset;
+  border-radius: 20px;
+  transform-origin: center;
+  animation: radio_box_unchecked_scale_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+.mui-radio input:checked ~ .mui-radio_box {
+  box-shadow: 0 0 0 9px var(--mui-color_accent) inset;
+  animation: radio_box_checked_scale_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+@keyframes radio_box_checked_scale_animation {
+  0% {
+    width: 20px;
+    height: 20px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px var(--mui-color_accent) inset;
+  }
+
+  40% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 10px var(--mui-color_accent) inset;
+  }
+  
+  40.01% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 2px var(--mui-color_accent) inset;
+  }
+
+  100% {
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 2px var(--mui-color_accent) inset;
+  }
+}
+
+@keyframes radio_box_unchecked_scale_animation {
+  0% {
+    width: 20px;
+    height: 20px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px var(--mui-color_input_unactive_background) inset;
+
+  }
+
+  40% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 2px var(--mui-color_input_unactive_background) inset;
+  }
+  
+  40.01% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 10px var(--mui-color_input_unactive_background) inset;
+  }
+
+  100% {
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 2px var(--mui-color_input_unactive_background) inset;
+  }
+}
+
+.mui-radio .mui-radio_box .mui-radio_box_inner {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: var(--mui-color_accent);
+  
+  box-sizing: border-box;
+  opacity: 0;
+  animation: radio_box_inner_unchecked_size_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+.mui-radio input:checked ~ .mui-radio_box .mui-radio_box_inner {
+  animation: radio_box_inner_checked_size_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+@keyframes radio_box_inner_checked_size_animation {
+  0% {
+    width: 0px;
+    height: 0px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    background-color: var(--mui-color_accent);
+  }
+
+  40% {
+    width: 0px;
+    height: 0px;
+    opacity: 1;
+  }
+
+  40.01% {
+    width: 16px;
+    height: 16px;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  }
+
+  100% {
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    background-color: var(--mui-color_accent);
+  }
+}
+
+@keyframes radio_box_inner_unchecked_size_animation {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    background-color: var(--mui-color_input_unactive_background);
+  }
+
+  40% {
+    width: 16px;
+    height: 16px;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+
+  40.01% {
+    width: 0px;
+    height: 2px;
+    opacity: 0;
+  }
+
+  100% {
+    width: 0px;
+    height: 0px;
+    opacity: 0;
+    background-color: var(--mui-color_input_unactive_background);
+  }
+}
+
+/* 
+ ==================================================
+ ********** 文本框 textfield **********
+ ==================================================
+*/
+
+.mui-textfield{
+  width: 210px;
+  height: 45px;
+  box-sizing: border-box;
+  display: inline-block;
+  padding: 10px 4px 7px 4px;
+}
+
+.mui-textfield input{
+  width: 100%;
+  height: calc(100% - 2px);
+  line-height: 26px;
+  font-size: 18px; 
+  border: none;
+  border-bottom: 1px solid var(--mui-color_input_unactive_background);
+  outline: none;
+  padding: 0;
+  background-color: transparent;
+  caret-color: var(--mui-color_accent);
+  color: var(--mui-color_text_content);
+  font-weight: 400;
+}
+
+
+
+.mui-textfield input:focus, 
+.mui-textfield input:active{
+  border-bottom: 2px solid var(--mui-color_accent);
+}
+
+.mui-textfield input::selection{
+  background-color: var(--mui-color_accent_opacity_40);
+}
+
+.mui-textfield input::-webkit-input-placeholder{
+  color: var(--mui-color_on_background_opacity_60);
+}
+
+/* 
+ ==================================================
+ ********** 滑块 slider **********
+ ==================================================
+*/
+
+.mui-slider{
+  width: 100%;
+  height: 32px;
+  position: relative;
+  box-sizing: border-box;
+  padding: 15px 16px;
+}
+
+.mui-slider .mui-slider_box{
+  position: relative;
+  height: 2px;
+  width: 100%;
+  
+  
+}
+
+
+.mui-slider .mui-slider_box_track{
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: right;
+  transform: scaleX(calc(1 - var(--value)));
+  background-color: var(--mui-color_on_background_opacity_16);
+}
+
+
+.mui-slider .mui-slider_box_fill{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(var(--value));
+  
+  background-color: var(--mui-color_accent);
+}
+
+.mui-slider .mui-slider_box_thumb{
+  position: absolute;
+  left: calc(100% * var(--value));
+  top: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 100px;
+  transform-origin: left;
+  margin-top: 1px;
+  transform: translate(-50%, -50%);
+  background-color: var(--mui-color_accent);
+  transition: width cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.1s * var(--mui-animator_duration_scale)), 
+      height cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.1s * var(--mui-animator_duration_scale));
+}
+
+.mui-slider.mui-touch_active_state .mui-slider_box_thumb{
+  width: 18px;
+  height: 18px;
+  transition: width cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.5s * var(--mui-animator_duration_scale)), 
+      height cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.5s * var(--mui-animator_duration_scale));
+}
+
+.mui-slider .mui-ripple {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: calc(var(--value) * (100% - 32px));
+  top: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.mui-slider input[type="range"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: calc(100% - 16px);
+  height: 32px;
+  margin: 0 8px;
+  opacity: 0;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+}
+
+/* 
+ ==================================================
+ ********** 列表 listview **********
+ ==================================================
+*/
+
+.mui-list{
+  width: 100%;
+}
+
+.mui-list_item{
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  user-select: none;
+}
+
+.mui-list_item_iconbox{
+  width: 56px;
+  padding: 4px 0;
+  color: var(--mui-color_on_background_opacity_54);
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+
+
+.mui-list_item_contentbox{
+  padding: 16px 0;
+  flex-grow: 1;
+  width: 0;
+}
+
+.mui-list_item_title{
+  font-size: 16px;
+  line-height: 21px;
+  color: var(--mui-color_text_content);
+  word-break: break-all;
+}
+
+.mui-list_item_text{
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--mui-color_on_background_opacity_53_5);
+  word-break: break-word;
+}
+
+.mui-list_item_control_switch_box{
+  width: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  box-sizing: border-box;
+}
+
+.mui-list_item_control_switch_box .mui-switch{
+  margin: -6px;
+}
+
+/* 
+ ==================================================
+ ********** 副标题 subtitle **********
+ ==================================================
+*/
+
+.mui-list_subtitle .mui-list_item_contentbox{
+  padding: 8px 0;
+}
+
+.mui-list_subtitle .mui-list_item_title{
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--mui-color_accent);
+  word-break: break-word;
+}
+
+/* 
+ ==================================================
+ ********** 列表控制 list_control **********
+ ==================================================
+*/
+
+.mui-list_control{
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  user-select: none;
+}
+
+.mui-list_control .mui-list_item{
+  flex-grow: 1;
+  width: 0;
+}
+
+.mui-list_control_dividerbox{
+  width: 1px;
+  padding: 16px 0;
+  box-sizing: border-box;
+}
+
+.mui-list_control_dividerbox .mui-divider{
+  width: 1px;
+  height: 100%;
+}
+
+.mui-list_control_switch_box{
+  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 
+ ==================================================
+ ********** 分隔 divider **********
+ ==================================================
+*/
+
+.mui-divider{
+  background-color: var(--mui-color_on_background_opacity_12);
+}
+
+
+.mui-divider{
+  width: 100%;
+  height: 1px;
+}
+
+.mui-divider_vertical{
+  width: 100%;
+  height: 1px;
+}
+
+
+.mui-divider_horizontal{
+  width: 1px;
+  height: 100%;
+}
+
+
+
+/* 
+ ==================================================
+ ********** 图标 icon **********
+ ==================================================
+*/
+
+.mui-icon{
+  color: inherit;
+  font-weight: normal;
+  font-size: 24px;
+  font-style: normal;
+  line-height: 1;
+  direction: ltr;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-transform: none;
+  vertical-align: middle;
+  word-wrap: normal;
+  user-select: none;
+}
+
+/* 
+ ==================================================
+ ********** 顶部应用栏 top_app_bar **********
+ ==================================================
+*/
+
+.mui-top_app_bar{
+  width: 100%;
+  height: 56px;
+  background-color: var(--mui-color_top_app_bar_background);
+  color: var(--mui-color_text_content);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.mui-top_app_bar.mui-elevation{
+  --elevation: 2;
+}
+
+.mui-top_app_bar_icon_button_wrapper{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+}
+
+.mui-top_app_bar_title{
+  font-size: 20px;
+  margin-left: 16px;
+  flex-grow: 1;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  user-select: none
+}
+
+.mui-top_app_bar_button_group{
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.mui-top_app_bar_button_group_icon_button_wrapper{
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 
+ ==================================================
+ ********** 吐司 toast **********
+ ==================================================
+*/
+
+.mui-toast{
+  background-color: rgba(239, 239, 239, 0.9);
+  padding: 16px 24px;
+  border-radius: 22px;
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  pointer-events: none;
+  transition: calc(0.5s * var(--mui-animator_duration_scale)) linear opacity;
+}
+
+.mui-toast_hide{
+  opacity: 0;
+}
+
+.mui-toast .mui-toast_text{
+  font-size: 14px;
+  user-select: none;
+}
+
+
+/* 
+ ==================================================
+ ********** 遮罩 overlay **********
+ ==================================================
+*/
+
+.mui-overlay{
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+
+  pointer-events: none;
+  opacity: 0;
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.25s * var(--mui-animator_duration_scale));
+}
+
+.mui-overlay_show{
+  pointer-events: unset;
+  opacity: 1;
+}
+
+/* 
+ ==================================================
+ ********** 对话框 dialog **********
+ ==================================================
+*/
+
+.mui-dialog{
+  position: fixed;
+  left: 0;
+  right: 0;
+  width: 310px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: auto;
+  --elevation: 15;
+  z-index: 1001;
+  border-radius: 2px;
+  
+  background-color: var(--mui-color_dialog_background);
+  color: var(--mui-color_text_content);
+}
+
+.mui-dialog_title{
+  padding: 18px 24px 8px 24px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.mui-dialog_content_text{
+  padding: 0 24px 26px 24px;
+}
+
+.mui-dialog_actions{
+  padding: 4px 12px;
+  display: flex;
+  flex-direction: row; 
+}
+
+.mui-dialog_actions_spacer{
+  flex-grow: 1;
+}
+
+</style>
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Symbols+Outlined" rel="stylesheet">
+  </head>
+  <body class="dmui-theme_dark dmui-theme_device_default dmui-md3_ripple">
+<style>
+
+.mui-ripple .mui-ripple_wave{
+  /* background-color: rgba(0, 0, 0, 0.01);
+  */
+}
+
+.bg-img-1{
+  background-attachment: fixed;
+  background-image: url("https://bing.img.run/m.php");/*url(https://assets.retiehe.com/inukshuk-q50.webp);*/
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: blur(10px) brightness(0.5);
+  height: 100%;
+  left: 0;
+  opacity: 1;
+  position: fixed;
+  top: 0;
+  transform: scale(1.1);
+  width: 100%;
+  z-index: 0;
+}
+
+html body.mui-theme_dark.mui-theme_device_default{
+  /* --mui-color_accent_rgb: 85, 170, 255; */
+  /* --mui-color_accent_rgb: 0, 103, 125; */
+  --mui-color_accent_rgb: 126, 185, 200;
+  --mui-color_accent_rgb: 178, 235, 255;
+  
+  --mui-color_background: #121D21;
+
+  /* --mui-color_on_background_rgb: 126, 185, 200; */
+  /* --mui-color_on_background_rgb: 178, 235, 255; */
+
+}
+
+html body.mui-theme_device_default{
+  /* --mui-color_accent_rgb: 85, 170, 255; */
+  /* --mui-color_accent_rgb: 0, 103, 125; */
+  /* --mui-color_accent_rgb: 0, 106, 133; */
+
+  /* --mui-color_background: var(--mui-color_container_background); */
+  /* --mui-color_on_background_rgb: 0, 106, 133; */
+  /* background-color: #000; */
+}
+
+/* *{
+  outline: 1px solid #0000001F;
+  outline-offset: -1px;
+} */
+
+body{
+  /* margin: 0; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* background-color: #eee; */
+}
+
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* .debug{
+  width: 360px;
+  height: 360px;
+}
+.debug1{
+  width: 352px;
+  box-sizing: border-box;
+  height: 60px;
+  margin-bottom: 12px;
+} */
+
+.debug1{
+  width: 100%;
+  box-sizing: border-box;
+  
+  
+  /* background-color: #0000001F; */
+}
+
+.debug1{
+  width: 100%;
+  height: 72px;
+}
+
+.debug{
+  text-align: center;
+}
+
+.debug3{
+  transform: scale(7);
+  margin: 100px;
+}
+
+.debug4{
+  box-sizing: border-box;
+  /* padding: 100px; */
+}
+
+.touch-hover{
+  /* opacity: 0.5 !important; */
+  outline: 1px solid #55aaff !important;
+  outline-offset: -1px !important;
+  /* -webkit-tap-highlight-color: #80808080; */
+}
+
+body .mui-ripple .mui-ripple_wave{
+  /* background-color: #80808080; */
+}
+
+</style>
+
+<div class="mui-top_app_bar mui-elevation">
+  
+  <div class="mui-top_app_bar_title">myApplication</div>
+
+  <div class="mui-top_app_bar_button_group">
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+        <span class="material-icons mui-icon">undo</span>
+      </button>
+    </label>
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+        <span class="material-icons mui-icon">search</span>
+      </button>
+    </label>
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+        <span class="material-icons mui-icon">more_vert</span>
+      </button>
+    </label>
+  </div>
+</div>
+
+<div class="mui-list settings">
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <span class="material-symbols-outlined mui-icon">widgets</span>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">组件</div>
+      <div class="mui-list_item_text">初期测试</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <span class="material-symbols-outlined mui-icon">settings</span>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">安卓10设置UI</div>
+      <div class="mui-list_item_text">使用MUI构建</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <span class="material-symbols-outlined mui-icon">science</span>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">实验室</div>
+      <div class="mui-list_item_text">基于MUI构建</div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-img"></div>
+
+<label class="debug1 mui-button_wrapper mui-ripple_dispatcher debug1">
+  <button class="mui-button mui-ripple mui-elevation" onclick="javascript:window.location='/android10_settings/index.html'">BUTTON</button>
+</label>
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-ripple mui-elevation">BUTTON</button>
+</label>
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-ripple mui-elevation">BUTTON</button>
+</label>
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-button_bar_style mui-ripple">BUTTON</button>
+</label>
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-button_bar_style mui-ripple">确定</button>
+</label>
+
+
+<button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+  <span class="material-icons mui-icon">save</span>
+</button>
+
+
+<label class="mui-checkbox mui-ripple_dispatcher">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-checkbox mui-ripple_dispatcher">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</label>
+
+<!--div class="mui-checkbox mui-ripple_dispatcher debug3">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</div-->
+
+<label class="mui-switch mui-ripple_dispatcher">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-switch_track"></div>
+  <div class="mui-switch_handle mui-elevation"></div>
+</label>
+
+<label class="mui-switch mui-ripple_dispatcher">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-switch_track"></div>
+  <div class="mui-switch_handle mui-elevation"></div>
+</label>
+
+<label class="mui-radio mui-ripple_dispatcher">
+  <input type="radio" checked="" name="a">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-radio_box">
+    <div class="mui-radio_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-radio mui-ripple_dispatcher">
+  <input type="radio" name="a">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-radio_box">
+    <div class="mui-radio_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-radio mui-ripple_dispatcher">
+  <input type="radio" name="a">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-radio_box">
+    <div class="mui-radio_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-textfield">
+  <input type="text" placeholder="User Name">
+</label>
+
+<label class="mui-textfield">
+  <input type="password" placeholder="Password">
+</label>
+
+<div style="--value: 0.7" class="mui-slider mui-ripple_onmove_dispatcher">
+  <input type="range" min="0" step="0.01" max="10" value="0.1">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-slider_box">
+    <div class="mui-slider_box_track"></div>
+    <div class="mui-slider_box_fill"></div>
+
+    <div class="mui-slider_box_thumb"></div>
+  </div>
+</div>
+
+<div class="mui-divider"></div>
+
+<label class="mui-radio mui-ripple_dispatcher">
+  <input type="checkbox">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-radio_box">
+    <div class="mui-radio_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-radio mui-ripple_dispatcher">
+  <input type="checkbox">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-radio_box">
+    <div class="mui-radio_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-checkbox mui-ripple_dispatcher">
+  <input type="radio" checked="" name="b">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-checkbox mui-ripple_dispatcher">
+  <input type="radio" checked="" name="b">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-checkbox mui-ripple_dispatcher">
+  <input type="radio" checked="" name="b">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</label>
+
+<label class="mui-switch mui-ripple_dispatcher">
+  <input type="radio" checked="" name="c">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-switch_track"></div>
+  <div class="mui-switch_handle mui-elevation"></div>
+</label>
+
+<label class="mui-switch mui-ripple_dispatcher">
+  <input type="radio" checked="" name="c">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-switch_track"></div>
+  <div class="mui-switch_handle mui-elevation"></div>
+</label>
+
+<label class="mui-button_wrapper mui-ripple_dispatcher" style="width: 260px; height: 60px;">
+  <button class="mui-button mui-ripple mui-elevation" id="elevationTest" style="--elevation: 2px; overflow: unset; transition: box-shadow 0s; ;background-color: #FFF; ">
+    <span class="mui-button_text" style="transform: translateY(var(--ty));">BUTTON</span>
+  </button>
+</label>
+
+<div style="--value: 0.7" class="mui-slider mui-ripple_onmove_dispatcher" id="elevationInput">
+  <input type="range" min="0" step="1" max="100" value="0.1">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-slider_box">
+    <div class="mui-slider_box_track"></div>
+    <div class="mui-slider_box_fill"></div>
+
+    <div class="mui-slider_box_thumb"></div>
+  </div>
+</div>
+
+<!--div class="mui-toast">
+  <span class="mui-toast_text">This is my Toast!</span>
+</div-->
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-ripple mui-elevation" id="myPopupMenu">PopupMenu</button>
+</label>
+
+<!--div class="mui-overlay mui-overlay_show"></div>
+
+<div 
+class="dmui-ripple mui-elevation"
+style="
+--elevation: 15;
+position: fixed;
+left: 0;
+top: 0px;
+right: 0;
+bottom: 0;
+
+margin: auto;
+width: 310px;
+background-color: #FFFFFF;
+height: fit-content;
+border-radius: 2px;
+
+backdrop-filter: blur(0px);
+z-index: 1000;
+  
+"-->
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-button_bar_style mui-ripple d_mui-elevation" translate="no">BUTTON</button>
+</label>
+
+
+
+
+
+
+<div class="mui-list_item debug mui-ripple" style="height: 1000px;">
+  awawawawa ripple click me!
+</div>
+
+<!--div class="mui-dialog mui-elevation">
+  <div class="mui-dialog_title">你好啊！</div>
+  <div class="mui-dialog_content">
+    <div class="mui-dialog_content_text">能听得到我说话吗</div>
+  </div>
+  <div class="mui-dialog_actions">
+    <div class="mui-dialog_actions_spacer"></div>
+    <label class="mui-button_wrapper mui-ripple_dispatcher">
+      <button class="mui-button mui-button_bar_style mui-ripple">
+        <span class="mui-button_text">取消</span>
+      </button>
+    </label>
+    <label class="mui-button_wrapper mui-ripple_dispatcher">
+      <button class="mui-button mui-button_bar_style mui-ripple">
+        <span class="mui-button_text">确定</span>
+      </button>
+    </label>
+  </div>
+</div-->
+
+
+<script src="/eruda.js"></script>
+<script>
+  eruda.init()
+/* eruda.init({
+    container: el,
+    tool: ['console', 'elements'],
+    useShadowDom: true,
+    autoScale: true,
+    defaults: {
+        displaySize: 50,
+        transparency: 0.9,
+        theme: 'Monokai Pro'
+    }
+}); */
+</script>
+<script src="/mui.js"></script>
+<script>
+(function (global, factory) {
+  typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
+  typeof define === 'function' && define.amd ? define(factory) :
+  (global = typeof globalThis !== 'undefined' ? globalThis : global || self, global.mui = factory());
+}(this, (function () { "use strict"; 
+  var mui = {};
+  // console.log("abc")
+
+  var ANIMATOR_DURATION_SCALE = 1;
+  var TOUCH_END_DELAY = 50;
+  
+  var ripple = {}
+  
+  /* 点击涟漪 */
+  ripple.styleElement = document.createElement('style')
+  ripple.styleElement.innerHTML = `
+body{
+  --mui-animator_duration_scale: ${ANIMATOR_DURATION_SCALE};
+}
+
+.mui-ripple{
+  position: relative;
+  overflow: hidden;
+}
+
+.mui-ripple_wave{
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  background-color: var(--mui-color_on_background_opacity_10, rgba(0, 0, 0, 0.1));
+  
+  border-radius: 50%;
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.20s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0.15s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s;
+  /* transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0.1s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s; */
+  pointer-events: none;
+  will-change: transform;
+  opacity: 1;
+}
+
+.mui-theme_dark .mui-ripple_wave{
+  background-color: var(--mui-color_on_background_opacity_10, rgba(255, 255, 255, 0.1));
+}
+
+
+.mui-ripple_black .mui-ripple_wave, 
+.mui-ripple_black.mui-ripple_wave{
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.mui-ripple_white .mui-ripple_wave, 
+.mui-ripple_white.mui-ripple_wave{
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.mui-ripple_accent .mui-ripple_wave, 
+.mui-ripple_accent.mui-ripple_wave{
+  background-color: rgba(var(--mui-color_accent_rgb), 0.1);
+}
+
+.mui-ripple_wave_wait_out{
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.20s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s;
+  opacity: 1;
+}
+
+@keyframes ripple_wave_out_animation{
+  0%{
+    opacity: 1;
+  }
+  100%{
+    opacity: 0;
+  }
+}
+
+.mui-ripple_wave_out{
+  animation: ripple_wave_out_animation linear calc(0.15s * var(--mui-animator_duration_scale));
+  /* transition: opacity linear 0.3s; */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.mui-md3_ripple .mui-ripple_wave, 
+.fmui-md3_ripple .mui-ripple_wave{
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  
+  background-color: transparent;
+  background-image: radial-gradient(closest-side, rgba(0, 0, 0, calc(1 * var(--o))) 0%, rgba(0, 0, 0, calc(1 * var(--o))) 32.5%, rgba(0, 0, 0, calc(0.75 * var(--o))) 50%, rgba(0, 0, 0, calc(0 * var(--o))) 75%);
+  transform: scale(2);
+  --o: 0.2;
+  border-radius: 50%;
+  transition: all linear 0.2s, opacity linear 0.05s;
+  pointer-events: none;
+  opacity: 1;
+}
+
+
+`
+
+  document.querySelector("head")
+    .append(ripple.styleElement)
+
+  var sleep = (delay) => new Promise((resolve) => setTimeout(resolve, delay));
+  var nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+
+
+  document.body.addEventListener('touchstart', async function(ev) {
+    // 更新选择控件涟漪颜色
+    let selectionControl;
+    if(selectionControl = ev.target.closest('.mui-switch, .mui-checkbox, .mui-radio')){
+      let rippleElement = selectionControl.querySelector('.mui-ripple')
+      let input;
+      let bool;
+      if(rippleElement){
+        if(input = selectionControl.querySelector(`input[type="checkbox"], input[type="radio"]`)){
+          bool = input.checked
+        }
+        if(bool){
+          rippleElement.classList.add('mui-ripple_accent')
+        }else{
+          rippleElement.classList.remove('mui-ripple_accent')
+        }
+      }
+    }
+  
+    let pos = ev.touches[ev.touches.length - 1];
+    let target
+    target = ev.target.closest('.mui-ripple')
+    if (ev.target.closest('.mui-ripple_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple')
+    }
+    if (!target) {
+      return
+    }
+    if (pos) {
+      target.rippleLastPos = pos
+    }
+    ripple.handleStart(pos, target)
+  })
+
+  /* document.body.addEventListener('touchmove', async function (ev){
+    let target = ev.target.closest('.mui-ripple')
+    if(ev.target.closest('.mui-ripple_dispatcher')){
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple')
+    }
+    if(!target){ return }
+    let pos = ev.touches[ev.touches.length - 1];
+    
+    // handleEnd(target.rippleLastPos, target)
+  }) */
+
+  document.body.addEventListener('touchmove', async function(ev) {
+    let pos = ev.touches[ev.touches.length - 1];
+    let target
+    target = ev.target.closest('.mui-ripple')
+    if (ev.target.closest('.mui-ripple_onmove_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_onmove_dispatcher').querySelector('.mui-ripple')
+    }
+    if (!target) {
+      return
+    }
+    if (pos) {
+      target.rippleLastPos = pos
+    }
+    ripple.handleStart(pos, target)
+  })
+
+  document.body.addEventListener('touchend', async function(ev) {
+    let pos = ev.touches[ev.touches.length - 1];
+    let target = ev.target.closest('.mui-ripple')
+    if (ev.target.closest('.mui-ripple_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple')
+    }
+    if (ev.target.closest('.mui-ripple_onmove_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_onmove_dispatcher').querySelector('.mui-ripple')
+    }
+    if (!target) {
+      return
+    }
+    if (pos) {
+      target.rippleLastPos = pos
+    }
+
+    ripple.handleEnd(target.rippleLastPos, target)
+  })
+
+
+  /*
+  pointerdown 
+  pointermove 
+  pointerup 
+  pointerout
+  pointerleave
+  */
+
+
+
+  ripple.handleStart = async function(pos, target) {
+    if (target.querySelector(".mui-ripple_wave:not(.mui-ripple_wave_wait_out)")) {
+      return;
+    }
+
+    let targetRect = target.getBoundingClientRect()
+    /* let targetCenter = {
+      x: (targetRect.left + targetRect.right) / 2, 
+      y: (targetRect.top + targetRect.bottom) / 2,
+    } */
+    let targetCenter = {
+      x: (targetRect.width) / 2,
+      y: (targetRect.height) / 2
+    }
+
+    let ripple_wave = document.createElement('div')
+    let wave_scale = Math.sqrt((target.offsetWidth ** 2) + (target.offsetHeight ** 2))
+    let inital_scale = 0.5
+    // inital_scale = 2
+
+    if (target.matches('.mui-rounded')) {
+      wave_scale = Math.min(targetRect.width, targetRect.height)
+    }
+    
+    if (target.matches('.mui-button_icon_button_style')) {
+      inital_scale = 0.85
+      /* 在top_app_bar_button_group里 */
+      if (target.closest('.mui-top_app_bar_button_group')) {
+        inital_scale = 0.75
+      }
+    }
+    
+    // inital_scale = 1.5
+    var isMd3 = target.closest('.mui-md3_ripple') ? true : false;
+    if(isMd3){
+      inital_scale = 0
+    }
+
+    ripple_wave.classList.add('mui-ripple_wave')
+
+    let left = pos.clientX - targetRect.left
+    let top = pos.clientY - targetRect.top
+
+    let inital_max_range
+    if(inital_scale > 1){
+      let a = inital_scale - 1
+      left = targetRect.width - left;
+      top = targetRect.height - top;
+      inital_max_range = wave_scale * 0.5 * (inital_scale - 1)
+      // 不设置inital_max_range会使 inital_max_range 为undefined，判断是否执行偏移矫正的bool始终为false
+    }else{
+       inital_max_range = wave_scale / 2 - (wave_scale * inital_scale / 2);
+    }
+    // console.log(inital_max_range = Math.abs(inital_max_range));
+
+
+    // 距离限制
+    if (Math.sqrt(Math.pow(left - targetCenter.x, 2) + Math.pow(top - targetCenter.y, 2)) > inital_max_range) {
+      let [cx, cy, radius, px, py] = [
+        targetCenter.x, targetCenter.y,
+        inital_max_range,
+        left, top
+      ]
+
+      // 计算圆心到圆外点的向量
+      const dx = px - cx;
+      const dy = py - cy;
+
+      // 计算圆心到圆外点的距离
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      // 计算单位向量
+      const ux = dx / distance;
+      const uy = dy / distance;
+
+      // 计算交点坐标（从圆心沿向量方向移动半径长度）
+      const ix = cx + ux * radius;
+      const iy = cy + uy * radius;
+
+      [left, top] = [ix, iy];
+    }
+
+    // 移到左上角
+    /*left = (left - (wave_scale * inital_scale / 2))
+    top = (top - (wave_scale * inital_scale / 2))
+    */
+    /* setStyles(ripple_wave, {
+      left: left + 'px', 
+      top: top + 'px', 
+      width: (wave_scale * inital_scale) + 'px',
+      height: (wave_scale * inital_scale) + 'px', 
+      opacity: 0, 
+    });
+    
+    target.prepend(ripple_wave)
+    
+    setStyles(ripple_wave, {
+      left: ((target.offsetWidth / 2) - (wave_scale / 2)) + 'px', 
+      top: ((target.offsetHeight / 2) - (wave_scale / 2)) + 'px', 
+      width: (wave_scale) + 'px', 
+      height: (wave_scale) + 'px', 
+      opacity: "", 
+    }); */
+    
+    ripple_wave.promiseEnd = new Promise((r) => {
+      ripple_wave.endPromiseResolver = r
+    })
+    
+    let size2 = isMd3 || target.closest('.fmui-md3_ripple') ? true : false;
+    
+    
+    setStyles(ripple_wave, {
+      left: ((targetRect.width / 2) - (wave_scale / 2)) + 'px', 
+      top: ((targetRect.height / 2) - (wave_scale / 2)) + 'px', 
+      width: (wave_scale) + 'px', 
+      height: (wave_scale) + 'px', 
+      opacity: "0", 
+      
+      transform: `translate3d(${left - targetCenter.x + 'px'}, ${top - targetCenter.y + 'px'}, 0) scale(${inital_scale})`, 
+    });
+    
+    target.prepend(ripple_wave)
+    reflow(ripple_wave)
+    
+    setStyles(ripple_wave, {
+      opacity: "", 
+      transform: `translate3d(${0}, ${0}, 0) scale(${size2 ? 2 : 1})`
+    })
+    
+    ripple_wave.addEventListener('animationend', function() {
+      ripple_wave.remove()
+    }, { once: true })
+
+    
+    
+    await sleep(250 * ANIMATOR_DURATION_SCALE)
+    if(isMd3){
+      await sleep(50 * ANIMATOR_DURATION_SCALE)
+    }
+    await ripple_wave.promiseEnd;
+
+    ripple_wave.classList.add('mui-ripple_wave_out')
+    
+
+    // 稳定移除
+    await sleep(300 * ANIMATOR_DURATION_SCALE)
+    ripple_wave.remove()
+  }
+
+  ripple.handleMove = function() {
+
+  }
+
+  ripple.handleEnd = async function(pos, target) {
+    document.body.querySelectorAll('.mui-ripple_wave')
+      .forEach(async function(ripple_wave) {
+        await sleep(TOUCH_END_DELAY);
+        ripple_wave.classList.add('mui-ripple_wave_wait_out')
+        ripple_wave.style.opacity = "0"
+        reflow(ripple_wave)
+        ripple_wave.style.opacity = ""
+        ripple_wave.endPromiseResolver();
+      })
+  }
+  
+  mui.ripple = ripple;
+  
+  
+  
+  
+
+  /* 
+   ==================================================
+   ********** 滑块 slider **********
+   ==================================================
+  */
+
+  document.body.addEventListener('touchmove', async function(ev) {
+    let target = ev.target.closest('.mui-slider')
+    if (!target) {
+      return
+    }
+    target.classList.add("mui-touch_active_state")
+  })
+
+  document.body.addEventListener('touchend', async function(ev) {
+    let target = ev.target.closest('.mui-slider')
+    if (!target) {
+      return
+    }
+    
+    let thumb = target.querySelector(".mui-slider_box_thumb")
+    
+    thumb.style.transition = "0s";
+    thumb.style.width = thumb.style.height = "0";
+    reflow(thumb);
+    thumb.style.width = thumb.style.height = "";
+    reflow(thumb);
+    thumb.style.transition = "";
+    
+    // thumb.style.transition = ""
+    
+    await sleep(TOUCH_END_DELAY)
+    target.classList.remove("mui-touch_active_state")
+  })
+
+  document.body.addEventListener('input', async function(ev) {
+    let target = ev.target.closest('.mui-slider');
+    if (!target) {
+      return
+    };
+    let inputElement = target.querySelector("input[type='range']");
+    // console.log("1", inputElement, inputElement.min, inputElement.max, inputElement.step, inputElement.value);
+    let value = (inputElement.value - inputElement.min) / (inputElement.max - inputElement.min)
+    target.style.setProperty('--value', value);
+  })
+
+  document.body.addEventListener('change', async function(ev) {
+    let target = ev.target.closest('.mui-slider')
+    if (!target) {
+      return
+    }
+    // console.log("2")
+  })
+  
+  /* 
+   ==================================================
+   ********** 函数库 fn **********
+   ==================================================
+  */
+  
+  var fn = {}
+  
+  function textToElement(text){
+    var container = document.createElement('div');
+    container.innerHTML = text;
+    // console.log(container.firstElementChild)
+    return container.firstElementChild
+  }
+  
+  function setStyles(element, object){
+    var keys = Object.keys(object)
+    for(let key of keys){
+      let value = object[key];
+      element.style[key] = value;
+    }
+  }
+  
+  function isUndefined(target) {
+      return typeof target === 'undefined';
+  }
+  
+  function exsit(target) {
+      return (typeof target !== 'undefined') && (target !== null);
+  }
+  
+  function reflow(element){
+    element.offsetLeft
+  }
+  
+  function data(element, key, value){
+    if(!exsit(element)) return element;
+    if(!exsit(element.muiDataStorage)){ element.muiDataStorage = {} };
+    if(!exsit(value) && exsit(key)) return element.muiDataStorage[key];
+    return (element.muiDataStorage[key] = value);
+  }
+ 
+  /* var { ...rest } = fn;
+  console.log(isUndefined(fn.isUndefined)) */
+  
+  mui.fn = { textToElement, setStyles, isUndefined, data, exsit };
+
+  /* 
+   ==================================================
+   ********** 队列 queue **********
+   ==================================================
+  */
+  
+  var Queue = function Queue(maxLength){
+    if(!new.target){
+      throw new Error("Missing new");
+      /* console.warn(new Error("Missing new"));
+      return new Queue(); */
+    }
+    this.maxLength = maxLength || Infinity;
+    this.list = []
+    // console.log(this, new.target)
+
+    return this;
+  }
+  
+  Queue.prototype.push = function(fn){
+    if(this.list.length < this.maxLength){
+      this.list.push(fn);
+    }else{
+      console.warn('queue push failed')
+    }
+  }
+  
+  Queue.prototype.pop = function(){
+    if(this.list.length){
+      return (this.list.shift())();
+    }
+    return;
+  }
+
+  /* 
+   ==================================================
+   ********** 吐司 toast **********
+   ==================================================
+  */
+  
+  var Toast = function Toast(text, duration){
+    if(!new.target){
+      throw new Error("Missing new");
+      /* console.warn(new Error("Missing new"));
+      return; */
+    }
+    
+    this.text = text;
+    this.duration = duration;
+    
+    this.element = textToElement(`
+      <div class="mui-toast mui-toast_hide">
+        <span class="mui-toast_text">text</span>
+      </div>
+    `);
+    
+    this.element.querySelector('.mui-toast_text').textContent = this.text;
+    
+    if(toast.currentInstance){
+      toast.queue.push(()=>{this.show()})
+    }else{
+      this.show()
+    }
+
+    return this;
+  }
+
+  Toast.prototype.init = function(){
+    
+  }
+  
+  Toast.prototype.show = async function(){
+    // console.log(1175, this)
+    toast.currentInstance = this
+    document.body.append(this.element)
+    reflow(this.element)
+    this.element.classList.remove('mui-toast_hide')
+    
+    await sleep(this.duration/* + (500 * ANIMATOR_DURATION_SCALE) */);
+    // console.log(Toast)
+    this.hide()
+  }
+  
+  Toast.prototype.hide = async function(){
+    this.element.addEventListener('transitionend', ()=>{this.element.remove()}, { once: true });
+    this.element.classList.add('mui-toast_hide')
+    toast.currentInstance = null;
+    toast.queue.pop();
+  }
+  
+  var toast = {
+    showText: function(text){return text}, 
+    queue: new Queue(25), 
+    currentInstance: null, 
+  };
+  
+  toast.showText = function(text, duration){
+    var toast = new Toast(text, duration || 2000)
+    // console.log(toast, toast.element)
+  };
+  
+  mui.Toast = Toast
+  
+  mui.toast = toast.showText
+  mui.mui_toast = toast
+  
+  // mui.toast('hello_world')
+  
+  /* 
+   ==================================================
+   ********** 遮罩 overlay **********
+   ==================================================
+  */
+  
+  var overlay = {
+    level: 0, 
+    element: textToElement(`<div class="mui-overlay"></div>`), 
+  }
+  
+  overlay.show = function(zIndex, opacity){
+    console.log(zIndex, opacity)
+    if(!exsit(zIndex)){
+      var zIndex = 1000;
+    }
+    if(!exsit(opacity)){
+      var opacity = 0.6;
+    }
+    if(!overlay.element.isConnected){
+      document.body.append(overlay.element)
+    }
+    setStyles(overlay.element, { zIndex, backgroundColor: `rgba(0, 0, 0, ${opacity})` })
+    reflow(overlay.element)
+    overlay.element.classList.add('mui-overlay_show')
+    overlay.level++;
+    
+  }
+  
+  overlay.hide = function(force){
+    console.log(force)
+    if(force){ overlay.level = 1 }
+    if(--overlay.level === 0){
+      overlay.element.classList.remove('mui-overlay_show')
+      overlay.element.addEventListener('transitionend', function(){
+        if(!overlay.element.classList.contains('mui-overlay_show')){
+          overlay.element.remove()
+        }
+      }, { once: true })
+    }
+  }
+  
+  // overlay.show(void 0, 1)
+  
+  mui.overlay = overlay
+  
+  
+  return mui;
+})));
+</script>
+<script src="/d.bin/mui (before_transformripple).js"></script>
+<script>
+
+window.l = []
+
+document.querySelector("#elevationInput").addEventListener('input', (ev)=>{
+  document.querySelector("#elevationTest").style.setProperty('--elevation', ev.target.value + "")
+  // console.log(ev.target.value, mui.Toast.queue.list.length);
+  mui.toast("Elevation: " + ev.target.value + "")
+
+  /* for(let c = 0; c < 1024; c++){
+    l.push(
+      // "1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111"
+      mui.toast(ev.target.value + "px")
+    )
+  } */
+})
+
+/* document.body.addEventListener('input', (ev)=>{
+  console.log(ev, ev.target.checked)
+  let selectionControl;
+  if(selectionControl = ev.target.closest('.mui-switch, .mui-checkbox, .mui-radio')){
+    console.log(selectionControl)
+    let ripple = selectionControl.querySelector('.mui-ripple')
+    let input;
+    let bool;
+    if(input = selectionControl.querySelector(`input[type="checkbox"], input[type="radio"]`)){
+      bool = input.checked
+    }
+    console.log(bool)
+    if(bool){
+      ripple.classList.add('mui-ripple_accent')
+    }else{
+      ripple.classList.remove('mui-ripple_accent')
+    }
+  }
+  // e.target.checked = false
+}) */
+
+/*
+
+function refreshOutline(e){
+  let old;
+  old = document.querySelector('.touch-hover') 
+  old && old.classList.remove('touch-hover');
+  let touch = e.touches[0];
+  let element = document.elementFromPoint(touch.clientX, touch.clientY);
+  // console.log(element)
+  
+  element.classList.add('touch-hover')
+}
+
+document.addEventListener('touchstart', function(e){
+  refreshOutline(e)
+})
+document.addEventListener('touchmove', function(e){
+  refreshOutline(e)
+})
+
+*/
+
+
+console.log(mui)
+/*
+oael = document.addEventListener
+
+document.addEventListener = function(...args){
+  console.log(args)
+  oael.apply(null, args)
+}
+*/
+
+var myPopupMenu = document.querySelector("#myPopupMenu")
+
+/*
+let i1 = 0;
+setInterval(()=>{
+  document.body.clientLeft;
+  document.body.clientLeft;
+  document.body.clientLeft;
+  document.body.clientLeft;
+  document.body.clientLeft;
+  document.body.clientLeft;
+  document.body.clientLeft;
+  document.body.clientLeft;
+  document.body.style.height = i1++ + 'px'
+  console.log(document.body.clientLeft)
+})
+*/
+
+window.addEventListener('beforeunload', function(ev){
+  // console.log(ev, document.visibilityState)
+  // document.querySelectorAll('.mui-ripple_wave').forEach((e)=>{e.remove()})
+  document.querySelectorAll('.mui-ripple_wave').forEach((e)=>{e.remove()})
+
+  /* while(1){
+    
+  } */
+})
+
+window.addEventListener('visibilitychange', function(ev){
+  console.log(ev, document.visibilityState)
+  document.querySelectorAll('.mui-ripple_wave').forEach((e)=>{e.remove()})
+  /* while(1){
+    
+  } */
+})
+
+window.addEventListener('resize', () => {
+  console.log(`[窗口] 尺寸: ${window.innerWidth} x ${window.innerHeight}`);
+});
+  
+/* document.querySelectorAll('.mui-ripple').forEach((e)=>{
+  e.classList.remove('mui-ripple')
+}) */
+
+/* setTimeout(()=>mui.overlay.show(), 5000)
+setTimeout(()=>mui.overlay.hide(), 7000)
+*/
+</script>
+  </body>
+</html>

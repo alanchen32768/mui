@@ -1,0 +1,416 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body class="mui-ntheme_dark">
+<style>
+body{
+  /* background-color: #FFFFFF; */
+  /* --mui-color_on_background_rgb: 255, 255, 255; */
+  
+}
+
+.mui-theme_dark{
+  background-color: #21272B;
+}
+
+body.hide{
+  transform: scale(1) translateX(-5vw);
+  opacity: 0;
+  background-color: #FAFAFA;
+  transition: all cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+.mui-list{
+  width: 100%;
+}
+
+.mui-list_item{
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  user-select: none;
+}
+
+.mui-list_item_iconbox{
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin-right: 20px;
+  /* background-color: #2196F3; */
+  color: #737373;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+
+.mui-list_item_contentbox{
+  padding: 16px 0;
+  width: unset;
+}
+
+.mui-list_item_title{
+  font-size: 16px;
+  line-height: 21px;
+  /* color: #212121; */
+}
+
+.mui-list_item_text{
+  font-size: 14px;
+  line-height: 19px;
+  /* color: #757575; */
+}
+
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.settings .mui-list_item_iconbox{
+  color: #FFFFFF;
+}
+
+.search_bar{
+  background-color: inherit;
+  position: sticky;
+  top: 16px;
+  margin: 16px;
+  width: calc(100% - 32px);
+  border-radius: 2px;
+  height: 48px;
+  box-shadow: 0 0 2px #00000055;
+  z-index: 1;
+}
+
+
+.mui-theme_dark .search_bar{
+  background-color: #424242;
+}
+
+.search_bar .mui-list_item_iconbox{
+  color: #008577;
+  width: 24px;
+  height: 24px;
+}
+
+.search_bar .mui-list_item_text{
+  font-size: 16px;
+}
+
+.mui-ripple_wave{
+  background-color: #0000001A;
+}
+
+.tips_card{
+  background-color: #FAFAFA;
+  position: sticky;
+  margin: 8px;
+  width: calc(100% - 16px);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #DCDCDC;
+  flex-direction: column;
+  align-items: start;
+}
+
+.mui-theme_dark .tips_card{
+  background-color: #212121;
+  box-shadow: inset 0 0 0 1px #1D1D1D;
+
+}
+
+.tips_card .mui-list_item_iconbox{
+  width: 24px;
+  height: 24px;
+  margin-top: 16px;
+}
+
+.tips_card .mui-list_item_contentbox{
+  padding-top: 8px;
+  padding-bottom: 24px;
+}
+
+</style>
+
+<div class="search_bar mui-list_item mui-ripple">
+  <div class="mui-list_item_iconbox">
+    <i class="material-icons mui-icon">search</i>
+  </div>
+  <div class="mui-list_item_contentbox">
+    <div class="mui-list_item_text">搜索设置</div>
+  </div>
+</div>
+
+<div class="tips_card mui-list_item mui-ripple">
+  <div class="mui-list_item_iconbox">
+    <i class="material-icons mui-icon">local_hospital</i>
+  </div>
+  <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">添加紧急信息</div>
+      <div class="mui-list_item_text">让一线急救人员查看您的信息</div>
+    </div>
+</div>
+
+<div class="tips_card mui-list_item mui-ripple">
+  <div class="mui-list_item_iconbox" style="color: #008577;">
+    <i class="material-icons mui-icon">format_paint</i>
+  </div>
+  <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">自定义您的 Pixel</div>
+      <div class="mui-list_item_text">尝试不同的壁纸、样式、时钟等</div>
+    </div>
+</div>
+
+<div class="mui-list settings">
+
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">网络和互联网</div>
+      <div class="mui-list_item_text">WLAN、移动网络和流量使用</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">已连接的设备</div>
+      <div class="mui-list_item_text">蓝牙</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">应用和通知</div>
+      <div class="mui-list_item_text">最近使用的应用、默认应用</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">电池</div>
+      <div class="mui-list_item_text">57% - 估计能用到下午8:45</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">显示</div>
+      <div class="mui-list_item_text">壁纸、休眠、字体大小</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">声音</div>
+      <div class="mui-list_item_text">音量、振动、勿扰</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">存储</div>
+      <div class="mui-list_item_text">已使用 84% - 还剩41.98 GB</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">隐私权</div>
+      <div class="mui-list_item_text">权限、账号活动、个人数据</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">位置信息</div>
+      <div class="mui-list_item_text">已开启 - 3 个应用有权访问位置信息</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">安全</div>
+      <div class="mui-list_item_text">屏幕锁定、指纹</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">账号</div>
+      <div class="mui-list_item_text">未添加任何账号</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">无障碍</div>
+      <div class="mui-list_item_text">屏幕阅读器、显示、互动控件</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">Google</div>
+      <div class="mui-list_item_text">服务与偏好设置</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">系统</div>
+      <div class="mui-list_item_text">语言、手势、时间、备份</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">timer</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">关于手机</div>
+      <div class="mui-list_item_text">Pixel 4 XL</div>
+    </div>
+  </div>
+  
+</div>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script> 
+<script src="/mui.js"></script>
+<script>
+
+let settings = document.querySelector(".mui-list.settings")
+.querySelectorAll(".mui-list_item")
+
+let colors = [
+  "2196F3", 
+  "72B70F", 
+  "FF7E0F", 
+  "258982", 
+  "FFA727", 
+  "01B1AF", 
+  "C14CE6", 
+  "5E97F6", 
+  "2EC7DC", 
+  "0F9D58", 
+  "F15B8D", 
+  "5011C1", 
+  "1A73E8", 
+  "9E9E9E", 
+  "6F86DA"
+]
+
+let icons = [
+  "wifi",
+  "devices_other",
+  "apps",
+  "battery_full",
+  "brightness_medium",
+  "volume_up",
+  "storage",
+  "remove_red_eye",
+  "location_on",
+  "lock_open_right",
+  "account_box",
+  "settings_accessibility",
+  "image",
+  "info_outline",
+  "perm_device_information"
+]
+
+let count = 0
+console.log(settings)
+
+
+for(let i of settings){
+  // console.log(i)
+  i.querySelector(".mui-list_item_iconbox")
+  .style.backgroundColor = "#" + colors[count];
+  i.querySelector(".mui-list_item_iconbox .mui-icon").innerHTML = icons[count];
+  count++
+}
+
+document.body.addEventListener("click", function (ev){
+  let listItem;
+  if(ev.target.closest(".settings")){
+    listItem = ev.target.closest(".mui-list_item")
+    // console.log(listItem)
+    switch (listItem.querySelector(".mui-list_item_title").innerHTML){
+      case "网络和互联网": {
+        console.log(1);
+        openNewActivity("./network_and_internet.html")
+        break;
+      }
+      case "Google": {
+        console.log(2)
+        break;
+      }
+    }
+  }
+})
+
+function openNewActivity(url){
+  // document.body.classList.add('hide')
+  window.open(url, "_top")
+  // setInterval(() => {window.location = url}, 200)
+}
+
+
+</script>
+
+  </body>
+</html>

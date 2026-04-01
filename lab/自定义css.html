@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+</style>
+
+<div class="component" style="border-plain-radius: 10px;">
+Hello, MUI!
+</div>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+console.log(
+  document.querySelector('.component').style.setProperty('border-radius', '1px'), 
+  document.querySelector('.component').style.setProperty('border-plain-radius', '1px')
+)
+
+</script>
+  </body>
+</html>

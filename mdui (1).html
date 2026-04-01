@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="mdui-1.0.1/css/mdui.css">
+  <script src="mdui-1.0.1/js/mdui.js"></script>
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+  <title>mdui模板</title>
+</head>
+
+<body class="mdui-theme-primary-indigo mdui-theme-accent-pink" style="padding-top: 150px">
+  <div class="mdui-appbar mdui-appbar-fixed">
+    <div class="mdui-toolbar  mdui-color-theme">
+      <span class="mdui-typo-headline">MDUI 模板</span>
+      <span class="mdui-typo-title">mdui模板</span>
+      <div class="mdui-toolbar-spacer"></div>
+      <a href="javascript:window.open('https://www.mdui.org/');" class="mdui-btn mdui-btn-icon"><i
+          class="mdui-icon material-icons">link</i></a>
+      <a href="javascript:mdui.alert('MDUI 模板<br>由 HopWeb 创建','关于')" class="mdui-btn mdui-btn-icon"><i
+          class="mdui-icon material-icons">info_outline</i></a>
+    </div>
+    <div class="mdui-tab mdui-tab-full-width mdui-color-theme" mdui-tab>
+      <a href="#example-1" class="mdui-ripple mdui-ripple-white">
+        <i class="mdui-icon material-icons">apps</i>
+        <label>页面1</label>
+      </a>
+      <a href="#example-2" class="mdui-ripple mdui-ripple-white">
+        <i class="mdui-icon material-icons">beach_access</i>
+        <label>页面2</label>
+      </a>
+      <a href="#example-3" class="mdui-ripple mdui-ripple-white">
+        <i class="mdui-icon material-icons">business_center</i>
+        <label>页面3</label>
+      </a>
+    </div>
+  </div>
+  <div class="mdui-container">
+    <div id="example-1" class="mdui-p-a-2">
+      <div class="mdui-row mdui-typo">
+        <div class="mdui-col-sm-6 mdui-col-md-4">
+          <div class="mdui-card">
+            <div class="mdui-card-header">
+              <img class="mdui-card-header-avatar" src="res/avatar1.jpg" />
+              <div class="mdui-card-header-title">卡片示例</div>
+              <div class="mdui-card-header-subtitle">MDUI 官方示例</div>
+            </div>
+            <div class="mdui-card-media">
+              <img src="res/card.jpg" />
+              <div class="mdui-card-menu">
+                <button class="mdui-btn mdui-btn-icon mdui-text-color-white"><i
+                    class="mdui-icon material-icons">share</i></button>
+              </div>
+            </div>
+            <div class="mdui-card-primary">
+              <div class="mdui-card-primary-title">Title</div>
+              <div class="mdui-card-primary-subtitle">Subtitle</div>
+            </div>
+            <div class="mdui-card-content">子曰：「学而时习之，不亦说乎？有朋自远方来，不亦乐乎？人不知，而不愠，不亦君子乎？」</div>
+            <div class="mdui-card-actions">
+              <button class="mdui-btn mdui-ripple" onclick="mdui.snackbar('这是一个 Snackbar。')">弹出 Snackbar</button>
+              <button class="mdui-btn mdui-ripple" onclick="window.open('https://www.mdui.org/docs/card')">跳转文档</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="example-2" class="mdui-p-a-2">
+      <div class="mdui-typo">
+        <h1>表格示例 <small>MDUI 官方示例</small> </h1>
+        <button class="mdui-btn mdui-color-theme-accent mdui-ripple"
+          onclick="window.open('https://www.mdui.org/docs/table')">跳转文档</button>
+        <div style="margin-top: 50px">
+          <div class="mdui-table-fluid">
+            <table class="mdui-table mdui-table-hoverable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>First Name</th>
+                  <th>Last Name</th>
+                  <th>Username</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>Mark</td>
+                  <td>Otto</td>
+                  <td>@mdo</td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>Jacob</td>
+                  <td>Thornton</td>
+                  <td>@fat</td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>Larry the Bird</td>
+                  <td></td>
+                  <td>@twitter</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <br>
+          <div class="mdui-table-fluid">
+            <table class="mdui-table mdui-table-selectable">
+              <thead>
+                <tr>
+                  <th>Dessert (100g serving)</th>
+                  <th class="mdui-table-col-numeric"
+                    mdui-tooltip="{content: 'The total amount of food energy in the given serving size.'}">Calories</th>
+                  <th class="mdui-table-col-numeric">Fat (g)</th>
+                  <th class="mdui-table-col-numeric">Carbs (g)</th>
+                  <th class="mdui-table-col-numeric">Protein (g)</th>
+                  <th class="mdui-table-col-numeric">Sodium (mg)</th>
+                  <th class="mdui-table-col-numeric"
+                    mdui-tooltip="{content: 'The amount of calcium as a percentage of the recommended daily amount.'}">
+                    Calclum (%)</th>
+                  <th class="mdui-table-col-numeric">Lron (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="mdui-table-row-selected">
+                  <td>Frozen yogurt</td>
+                  <td>159</td>
+                  <td>6.0</td>
+                  <td>24</td>
+                  <td>4.0</td>
+                  <td>87</td>
+                  <td>14%</td>
+                  <td>1%</td>
+                </tr>
+                <tr>
+                  <td>Ice cream sandwich</td>
+                  <td>237</td>
+                  <td>9.0</td>
+                  <td>37</td>
+                  <td>4.3</td>
+                  <td>129</td>
+                  <td>8%</td>
+                  <td>1%</td>
+                </tr>
+                <tr>
+                  <td>Eclair</td>
+                  <td>262</td>
+                  <td>16.0</td>
+                  <td>24</td>
+                  <td>6.0</td>
+                  <td>337</td>
+                  <td>6%</td>
+                  <td>7%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="example-3" class="mdui-p-a-2">
+      <div class="mdui-typo">
+        <h1>面板示例 <small>MDUI 官方示例</small> </h1>
+        <button class="mdui-btn mdui-color-theme-accent mdui-ripple"
+          onclick="window.open('https://www.mdui.org/docs/panel')">跳转文档</button>
+        <div style="margin-top: 50px">
+          <div class="mdui-panel mdui-panel-popout" mdui-panel>
+            <div class="mdui-panel-item">
+              <div class="mdui-panel-item-header">
+                <div class="mdui-panel-item-title">Trip name</div>
+                <div class="mdui-panel-item-summary">Carribean cruise</div>
+                <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
+              </div>
+              <div class="mdui-panel-item-body">
+                <p>First content</p>
+                <p>First content</p>
+                <p>First content</p>
+                <p>First content</p>
+                <p>First content</p>
+                <p>First content</p>
+                <div class="mdui-panel-item-actions">
+                  <button class="mdui-btn mdui-ripple">cancel</button>
+                  <button class="mdui-btn mdui-ripple">save</button>
+                </div>
+              </div>
+            </div>
+            <div class="mdui-panel-item">
+              <div class="mdui-panel-item-header">
+                <div class="mdui-panel-item-title">Location</div>
+                <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
+              </div>
+              <div class="mdui-panel-item-body">
+                <p>Second content</p>
+                <p>Second content</p>
+                <p>Second content</p>
+                <p>Second content</p>
+                <p>Second content</p>
+                <p>Second content</p>
+                <div class="mdui-panel-item-actions">
+                  <button class="mdui-btn mdui-ripple">cancel</button>
+                  <button class="mdui-btn mdui-ripple">save</button>
+                </div>
+              </div>
+            </div>
+            <div class="mdui-panel-item">
+              <div class="mdui-panel-item-header">
+                <div class="mdui-panel-item-title">Start and end dates</div>
+                <div class="mdui-panel-item-summary">Start date: Feb 29, 2016</div>
+                <div class="mdui-panel-item-summary">End date: Not set</div>
+                <i class="mdui-panel-item-arrow mdui-icon material-icons">keyboard_arrow_down</i>
+              </div>
+              <div class="mdui-panel-item-body">
+                <p>Third content</p>
+                <p>Third content</p>
+                <p>Third content</p>
+                <p>Third content</p>
+                <p>Third content</p>
+                <p>Third content</p>
+                <div class="mdui-panel-item-actions">
+                  <button class="mdui-btn mdui-ripple">cancel</button>
+                  <button class="mdui-btn mdui-ripple">save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

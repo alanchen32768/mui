@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unicode字符虚拟滚动查看器</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a237e, #311b92, #4a148c);
+            background-attachment: fixed;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px;
+            max-width: 1000px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(to right, #4fc3f7, #00bcd4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+            color: #bbdefb;
+        }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            width: 100%;
+            max-width: 1000px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 200px;
+        }
+
+        .control-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #e1f5fe;
+        }
+
+        .control-group select, 
+        .control-group input {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1rem;
+            backdrop-filter: blur(5px);
+        }
+
+        .control-group input {
+            padding-left: 40px;
+        }
+
+        .control-group select:focus, 
+        .control-group input:focus {
+            outline: 2px solid #4fc3f7;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4fc3f7;
+        }
+
+        .stats {
+            display: flex;
+            gap: 30px;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 15px 30px;
+            border-radius: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .stat-item i {
+            color: #4fc3f7;
+            font-size: 1.2rem;
+        }
+
+        .viewport {
+            height: 60vh;
+            width: 100%;
+            max-width: 1000px;
+            overflow: auto;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        #scroll-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 1px;
+        }
+
+        #items-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        .item {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: absolute;
+            width: 100%;
+            background: rgba(30, 30, 50, 0.7);
+            backdrop-filter: blur(5px);
+            transition: background 0.3s;
+        }
+
+        .item:hover {
+            background: rgba(50, 50, 80, 0.8);
+        }
+
+        .char-container {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-right: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .char-info {
+            flex: 1;
+        }
+
+        .char-code {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4fc3f7;
+            margin-bottom: 5px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .char-name {
+            font-size: 1rem;
+            opacity: 0.9;
+            color: #e1f5fe;
+        }
+
+        .char-category {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            background: rgba(79, 195, 247, 0.2);
+            margin-top: 8px;
+        }
+
+        .loading {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 5px solid #4fc3f7;
+            animation: spin 1s linear infinite;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            width: 100%;
+            color: #bbdefb;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-group {
+                width: 100%;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+            
+            .item {
+                padding: 12px 15px;
+            }
+            
+            .char-container {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(200%);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-infinity"></i> Unicode字符虚拟滚动查看器</h1>
+        <p class="subtitle">使用虚拟滚动技术展示所有Unicode字符（0x0000 到 0x10FFFF），无论滚动到哪里都只保留需要显示的内容</p>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="category"><i class="fas fa-filter"></i> 字符分类</label>
+                <select id="category">
+                    <option value="all">所有字符</option>
+                    <option value="printable">可打印字符</option>
+                    <option value="control">控制字符</option>
+                    <option value="symbol">符号</option>
+                    <option value="emoji">表情符号</option>
+                    <option value="cjk">中日韩统一表意文字</option>
+                </select>
+            </div>
+            
+            <div class="control-group search-container">
+                <label for="search"><i class="fas fa-search"></i> 搜索字符名称或代码点</label>
+                <i class="fas fa-search"></i>
+                <input type="text" id="search" placeholder="输入搜索内容...">
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <i class="fas fa-font"></i>
+                <span>总字符数: <span id="totalChars">1,114,112</span></span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-eye"></i>
+                <span>当前显示: <span id="visibleChars">0</span></span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-code"></i>
+                <span>代码点: <span id="currentCode">U+0000</span></span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-layer-group"></i>
+                <span>DOM节点数: <span id="domNodes">0</span></span>
+            </div>
+        </div>
+    </header>
+    
+    <div class="viewport" id="viewport">
+        <div id="scroll-placeholder"></div>
+        <div id="items-container"></div>
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在初始化Unicode数据库...</p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>虚拟滚动技术实现 | 只渲染可视区域内容 | 总字符数: 1,114,112 | 设计：前端开发</p>
+    </footer>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-info-circle"></i> <span id="notification-text">已加载初始字符</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 常量配置
+            const ITEM_HEIGHT = 110; // 每个字符项的高度
+            const BUFFER_ITEMS = 5;  // 缓冲区项目数
+            const TOTAL_ITEMS = 0x10FFFF + 1; // Unicode总字符数 (1,114,112)
+            
+            // DOM元素
+            const viewport = document.getElementById('viewport');
+            const scrollPlaceholder = document.getElementById('scroll-placeholder');
+            const itemsContainer = document.getElementById('items-container');
+            const loadingElement = document.getElementById('loading');
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            const totalCharsElement = document.getElementById('totalChars');
+            const visibleCharsElement = document.getElementById('visibleChars');
+            const currentCodeElement = document.getElementById('currentCode');
+            const domNodesElement = document.getElementById('domNodes');
+            const categorySelect = document.getElementById('category');
+            const searchInput = document.getElementById('search');
+            
+            // 状态变量
+            let visibleItems = [];
+            let currentFilter = 'all';
+            let currentSearch = '';
+            let itemPool = [];
+            let lastRenderTime = 0;
+            let isRendering = false;
+            let unicodeData = {};
+            
+            // 初始化
+            function init() {
+                // 设置总高度
+                scrollPlaceholder.style.height = (TOTAL_ITEMS * ITEM_HEIGHT) + 'px';
+                
+                // 初始化项目池
+                initItemPool();
+                
+                // 加载Unicode数据
+                loadUnicodeData();
+                
+                // 添加事件监听
+                viewport.addEventListener('scroll', handleScroll);
+                categorySelect.addEventListener('change', handleCategoryChange);
+                searchInput.addEventListener('input', handleSearch);
+                
+                // 初始渲染
+                updateStats();
+                renderItems();
+                
+                // 显示通知
+                showNotification('虚拟滚动已初始化，准备展示Unicode字符');
+            }
+            
+            // 初始化项目池
+            function initItemPool() {
+                // 创建足够数量的项目元素放入池中
+                const itemsInView = Math.ceil(viewport.clientHeight / ITEM_HEIGHT) + BUFFER_ITEMS * 2;
+                
+                for (let i = 0; i < itemsInView + BUFFER_ITEMS * 2; i++) {
+                    const item = document.createElement('div');
+                    item.className = 'item';
+                    item.style.height = ITEM_HEIGHT + 'px';
+                    item.style.top = '0px';
+                    
+                    item.innerHTML = `
+                        <div class="char-container">
+                            <span class="char-display"></span>
+                        </div>
+                        <div class="char-info">
+                            <div class="char-code">U+0000</div>
+                            <div class="char-name">NULL</div>
+                            <div class="char-category">控制字符</div>
+                        </div>
+                    `;
+                    
+                    itemPool.push(item);
+                }
+            }
+            
+            // 加载Unicode数据（简化版）
+            function loadUnicodeData() {
+                // 在实际应用中，这里会加载完整的Unicode数据库
+                // 这里我们使用简化版本，仅包含一些常见字符的信息
+                
+                // 模拟加载延迟
+                setTimeout(() => {
+                    // 加载一些预定义数据
+                    unicodeData = {
+                        0: { name: "NULL", category: "控制字符" },
+                        32: { name: "SPACE", category: "空格" },
+                        33: { name: "EXCLAMATION MARK", category: "标点符号" },
+                        65: { name: "LATIN CAPITAL LETTER A", category: "字母" },
+                        128512: { name: "GRINNING FACE", category: "表情符号" },
+                        19968: { name: "CJK UNIFIED IDEOGRAPH-4E00", category: "中日韩统一表意文字" },
+                        0x1F600: { name: "GRINNING FACE", category: "表情符号" },
+                        0x1F680: { name: "ROCKET", category: "表情符号" },
+                        0x2764: { name: "HEAVY BLACK HEART", category: "符号" }
+                    };
+                    
+                    // 隐藏加载动画
+                    loadingElement.style.display = 'none';
+                    
+                    // 重新渲染
+                    renderItems();
+                    
+                    showNotification('Unicode数据加载完成');
+                }, 1500);
+            }
+            
+            // 处理滚动事件
+            function handleScroll() {
+                if (isRendering) return;
+                
+                // 使用requestAnimationFrame节流
+                const now = Date.now();
+                if (now - lastRenderTime < 50) return;
+                
+                lastRenderTime = now;
+                isRendering = true;
+                
+                requestAnimationFrame(() => {
+                    renderItems();
+                    isRendering = false;
+                });
+            }
+            
+            // 处理分类变化
+            function handleCategoryChange() {
+                currentFilter = categorySelect.value;
+                renderItems();
+                showNotification(`已切换到: ${categorySelect.options[categorySelect.selectedIndex].text}`);
+            }
+            
+            // 处理搜索
+            function handleSearch() {
+                currentSearch = searchInput.value.toLowerCase();
+                renderItems();
+                
+                if (currentSearch) {
+                    showNotification(`搜索: ${currentSearch}`);
+                }
+            }
+            
+            // 渲染项目
+            function renderItems() {
+                const scrollTop = viewport.scrollTop;
+                const viewportHeight = viewport.clientHeight;
+                
+                // 计算可见区域的项目索引
+                const startIndex = Math.max(0, Math.floor(scrollTop / ITEM_HEIGHT) - BUFFER_ITEMS);
+                const endIndex = Math.min(TOTAL_ITEMS - 1, Math.ceil((scrollTop + viewportHeight) / ITEM_HEIGHT) + BUFFER_ITEMS);
+                
+                // 更新当前代码点显示
+                const middleIndex = Math.floor((startIndex + endIndex) / 2);
+                currentCodeElement.textContent = `U+${middleIndex.toString(16).toUpperCase().padStart(4, '0')}`;
+                
+                // 过滤项目
+                const visibleIndexes = [];
+                for (let i = startIndex; i <= endIndex; i++) {
+                    if (shouldDisplayItem(i)) {
+                        visibleIndexes.push(i);
+                    }
+                }
+                
+                // 更新可见字符数
+                visibleCharsElement.textContent = visibleIndexes.length;
+                
+                // 清除容器
+                while (itemsContainer.firstChild) {
+                    const child = itemsContainer.firstChild;
+                    itemsContainer.removeChild(child);
+                    itemPool.push(child);
+                }
+                
+                // 添加可见项目
+                visibleIndexes.forEach(index => {
+                    const item = itemPool.pop() || createNewItem();
+                    updateItemContent(item, index);
+                    itemsContainer.appendChild(item);
+                });
+                
+                // 更新DOM节点数
+                updateStats();
+            }
+            
+            // 检查项目是否应该显示
+            function shouldDisplayItem(index) {
+                // 应用过滤器
+                if (currentFilter !== 'all') {
+                    const char = String.fromCodePoint(index);
+                    
+                    if (currentFilter === 'printable' && isControlChar(index)) {
+                        return false;
+                    }
+                    
+                    if (currentFilter === 'control' && !isControlChar(index)) {
+                        return false;
+                    }
+                    
+                    if (currentFilter === 'symbol' && !isSymbol(char)) {
+                        return false;
+                    }
+                    
+                    if (currentFilter === 'emoji' && !isEmoji(index)) {
+                        return false;
+                    }
+                    
+                    if (currentFilter === 'cjk' && !isCJK(index)) {
+                        return false;
+                    }
+                }
+                
+                // 应用搜索
+                if (currentSearch) {
+                    const hex = index.toString(16).toUpperCase().padStart(4, '0');
+                    const name = getCharName(index).toLowerCase();
+                    
+                    if (!hex.includes(currentSearch) && !name.includes(currentSearch)) {
+                        return false;
+                    }
+                }
+                
+                return true;
+            }
+            
+            // 创建新项目（如果需要）
+            function createNewItem() {
+                const item = document.createElement('div');
+                item.className = 'item';
+                item.style.height = ITEM_HEIGHT + 'px';
+                item.style.top = '0px';
+                
+                item.innerHTML = `
+                    <div class="char-container">
+                        <span class="char-display"></span>
+                    </div>
+                    <div class="char-info">
+                        <div class="char-code">U+0000</div>
+                        <div class="char-name">NULL</div>
+                        <div class="char-category">控制字符</div>
+                    </div>
+                `;
+                
+                return item;
+            }
+            
+            // 更新项目内容
+            function updateItemContent(item, index) {
+                const char = String.fromCodePoint(index);
+                const hex = index.toString(16).toUpperCase().padStart(4, '0');
+                const { name, category } = getCharInfo(index);
+                
+                // 设置位置
+                item.style.top = (index * ITEM_HEIGHT) + 'px';
+                
+                // 更新内容
+                const charDisplay = item.querySelector('.char-display');
+                const charCode = item.querySelector('.char-code');
+                const charName = item.querySelector('.char-name');
+                const charCategory = item.querySelector('.char-category');
+                
+                charDisplay.textContent = isControlChar(index) ? '␀' : char;
+                charCode.textContent = `U+${hex}`;
+                charName.textContent = name;
+                charCategory.textContent = category || '未分类';
+                
+                // 为控制字符添加特殊样式
+                if (isControlChar(index)) {
+                    charDisplay.style.color = '#f48fb1';
+                    charDisplay.style.fontSize = '1.8rem';
+                } else {
+                    charDisplay.style.color = '';
+                    charDisplay.style.fontSize = '';
+                }
+            }
+            
+            // 获取字符信息
+            function getCharInfo(index) {
+                // 优先使用预加载的数据
+                if (unicodeData[index]) {
+                    return unicodeData[index];
+                }
+                
+                // 默认数据
+                return {
+                    name: isControlChar(index) ? `控制字符` : `字符 U+${index.toString(16).toUpperCase().padStart(4, '0')}`,
+                    category: isControlChar(index) ? '控制字符' : '其他'
+                };
+            }
+            
+            // 辅助函数
+            function isControlChar(index) {
+                return index < 32 || (index >= 0x7F && index <= 0x9F);
+            }
+            
+            function isSymbol(char) {
+                // 简化实现
+                return /[\p{S}]/u.test(char);
+            }
+            
+            function isEmoji(index) {
+                // 简化实现 - 实际需要更复杂的检测
+                return index >= 0x1F600 && index <= 0x1F64F;
+            }
+            
+            function isCJK(index) {
+                // 简化实现 - 中日韩统一表意文字范围
+                return (index >= 0x4E00 && index <= 0x9FFF) || 
+                       (index >= 0x3400 && index <= 0x4DBF) || 
+                       (index >= 0x20000 && index <= 0x2A6DF);
+            }
+            
+            // 更新统计信息
+            function updateStats() {
+                domNodesElement.textContent = itemsContainer.children.length;
+            }
+            
+            // 显示通知
+            function showNotification(message) {
+                notificationText.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // 初始化应用
+            init();
+        });
+    </script>
+</body>
+</html>

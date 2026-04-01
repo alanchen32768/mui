@@ -1,0 +1,141 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+</style>
+
+<div class="component">
+Hello, MUI!
+</div>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+function Rect(initial) {
+  // 私有变量存储值
+  let _left = 0;
+  let _right = 0;
+  let _width = 0;
+
+  // 处理初始化参数
+  const params = initial || {};
+  if (params.left !== undefined && params.right !== undefined) {
+    _left = params.left;
+    _right = params.right;
+    _width = _right - _left;
+  } else if (params.left !== undefined && params.width !== undefined) {
+    _left = params.left;
+    _width = params.width;
+    _right = _left + _width;
+  } else if (params.right !== undefined && params.width !== undefined) {
+    _right = params.right;
+    _width = params.width;
+    _left = _right - _width;
+  }
+
+  // 计算中心点坐标
+  function getCenter() {
+    return (_left + _right) / 2;
+  }
+
+  // 公共API
+  const rect = {
+    // 同时更新左右边界
+    updateBounds: function(left, right) {
+      _left = left;
+      _right = right;
+      _width = right - left;
+      return this; // 支持链式调用
+    },
+
+    // 获取当前状态
+    toString: function() {
+      return `[left=${_left}, right=${_right}, width=${_width}]`;
+    }
+  };
+
+  // 定义left属性的getter/setter
+  Object.defineProperty(rect, 'left', {
+    get: function() { return _left; },
+    set: function(value) {
+      _left = value;
+      _right = _left + _width; // 保持宽度不变
+    },
+    enumerable: true
+  });
+
+  // 定义right属性的getter/setter
+  Object.defineProperty(rect, 'right', {
+    get: function() { return _right; },
+    set: function(value) {
+      _right = value;
+      _left = _right - _width; // 保持宽度不变
+    },
+    enumerable: true
+  });
+
+  // 定义width属性的getter/setter
+  Object.defineProperty(rect, 'width', {
+    get: function() { return _width; },
+    set: function(value) {
+      const center = getCenter();
+      _width = value;
+      // 保持中心点不变
+      _left = center - _width / 2;
+      _right = center + _width / 2;
+    },
+    enumerable: true
+  });
+
+  return rect;
+}
+
+// 测试用例
+console.log("测试1: 初始化(left=10, width=20)");
+const rect1 = Rect({ left: 10, width: 20 });
+console.log(rect1.toString()); // [left=10, right=30, width=20]
+
+console.log("\n测试2: 设置left=15");
+rect1.left = 15;
+console.log(rect1.toString()); // [left=15, right=35, width=20]
+
+console.log("\n测试3: 设置right=40");
+rect1.right = 40;
+console.log(rect1.toString()); // [left=20, right=40, width=20]
+
+console.log("\n测试4: 设置width=30");
+rect1.width = 30;
+console.log(rect1.toString()); // [left=15, right=45, width=30] (中心点保持30)
+
+console.log("\n测试5: updateBounds(5, 55)");
+rect1.updateBounds(5, 55);
+console.log(rect1.toString()); // [left=5, right=55, width=50]
+
+console.log("\n测试6: 初始化(right=100, width=50)");
+const rect2 = Rect({ right: 100, width: 50 });
+console.log(rect2.toString()); // [left=50, right=100, width=50]
+
+console.log("\n测试7: 设置width=100");
+rect2.width = 100;
+console.log(rect2.toString()); // [left=25, right=125, width=100] (中心点保持75)
+
+</script>
+  </body>
+</html>

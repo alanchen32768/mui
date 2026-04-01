@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>页面离开后返回检测系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #1d3557, #457b9d);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+        
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #4cc9f0, #4361ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 10px;
+        }
+        
+        .dashboard {
+            display: flex;
+            padding: 30px;
+            gap: 30px;
+        }
+        
+        .stats-section {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .section-header {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #4cc9f0;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-card i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4dabf7;
+        }
+        
+        .stat-card h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #90e0ef;
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        .events-section {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .events-list {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .event-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+            border-left: 4px solid #4cc9f0;
+        }
+        
+        .return-event {
+            border-left: 4px solid #90e0ef;
+            background: rgba(144, 224, 239, 0.1);
+        }
+        
+        .event-item i {
+            margin-right: 12px;
+            font-size: 1.4rem;
+            color: #4cc9f0;
+        }
+        
+        .return-event i {
+            color: #90e0ef;
+        }
+        
+        .event-info {
+            flex: 1;
+        }
+        
+        .event-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .event-time {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.05);
+            margin: 0 30px 30px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+        
+        .instructions h2 {
+            color: #90e0ef;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        .instructions ul {
+            padding-left: 25px;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .code-block {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            font-size: 0.95rem;
+        }
+        
+        .welcome-back {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            z-index: 1000;
+            box-shadow: 0 0 30px rgba(76, 201, 240, 0.7);
+            display: none;
+            max-width: 90%;
+            width: 500px;
+            border: 2px solid #4cc9f0;
+        }
+        
+        .welcome-back.active {
+            display: block;
+            animation: popIn 0.5s ease-out;
+        }
+        
+        .welcome-back h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #4cc9f0;
+        }
+        
+        .welcome-back p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #f8f9fa;
+            line-height: 1.6;
+        }
+        
+        .close-button {
+            background: linear-gradient(135deg, #4dabf7, #4361ee);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(77, 171, 247, 0.4);
+        }
+        
+        .close-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(77, 171, 247, 0.6);
+        }
+        
+        .last-return {
+            font-size: 1.1rem;
+            padding: 10px;
+            background: rgba(76, 201, 240, 0.1);
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+            70% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(76, 201, 240, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(76, 201, 240, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(76, 201, 240, 0);
+            }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-header {
+                font-size: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-back {
+                width: 90%;
+            }
+            
+            .welcome-back h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-undo-alt"></i> 页面离开后返回检测系统</h1>
+            <p class="subtitle">精确检测用户离开后返回的行为并提供反馈</p>
+        </header>
+        
+        <div class="dashboard">
+            <div class="stats-section">
+                <h2 class="section-header">访问统计</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-door-open"></i>
+                        <h3>离开次数</h3>
+                        <div class="stat-value" id="leaveCount">0</div>
+                        <div class="stat-label">用户离开页面次数</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-undo"></i>
+                        <h3>返回次数</h3>
+                        <div class="stat-value" id="returnCount">0</div>
+                        <div class="stat-label">用户返回页面次数</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <h3>平均离开时间</h3>
+                        <div class="stat-value" id="avgTime">0s</div>
+                        <div class="stat-label">用户离开的平均时长</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <h3>最后离开时长</h3>
+                        <div class="stat-value" id="lastDuration">0s</div>
+                        <div class="stat-label">上次离开的时长</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="events-section">
+                <h2 class="section-header">事件时间线</h2>
+                <div class="events-list" id="eventsList">
+                    <div class="event-item">
+                        <i class="fas fa-play-circle"></i>
+                        <div class="event-info">
+                            <div class="event-title">页面已加载</div>
+                            <div class="event-time">系统启动时间</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2><i class="fas fa-code"></i> 实现原理</h2>
+            <p>使用多种技术检测用户离开后返回的行为：</p>
+            
+            <div class="code-block">
+                <code>
+                    // 记录离开时间<br>
+                    let leaveTime;<br><br>
+                    
+                    // 监听页面隐藏事件（离开）<br>
+                    document.addEventListener('visibilitychange', () => {<br>
+                    &nbsp;&nbsp;if (document.visibilityState === 'hidden') {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;leaveTime = new Date();<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;logEvent('页面离开');<br>
+                    &nbsp;&nbsp;}<br>
+                    });<br><br>
+                    
+                    // 监听页面显示事件（返回）<br>
+                    document.addEventListener('visibilitychange', () => {<br>
+                    &nbsp;&nbsp;if (document.visibilityState === 'visible') {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;const returnTime = new Date();<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;const duration = Math.round((returnTime - leaveTime) / 1000);<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;logEvent(`页面返回 (离开 ${duration} 秒)`);<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;showWelcomeBack(duration);<br>
+                    &nbsp;&nbsp;}<br>
+                    });<br><br>
+                    
+                    // 监听窗口焦点事件（增强检测）<br>
+                    window.addEventListener('focus', () => {<br>
+                    &nbsp;&nbsp;if (document.visibilityState === 'visible') {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;logEvent('窗口获得焦点');<br>
+                    &nbsp;&nbsp;}<br>
+                    });<br>
+                </code>
+            </div>
+            
+            <p>技术组合：</p>
+            <ul>
+                <li><strong>Page Visibility API</strong> - 检测标签页切换/最小化</li>
+                <li><strong>Window Focus/Blur 事件</strong> - 检测窗口焦点变化</li>
+                <li><strong>时间戳记录</strong> - 计算离开时长</li>
+                <li><strong>本地存储</strong> - 持久化访问数据</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>高级页面行为分析系统 | 支持所有现代浏览器</p>
+        </div>
+    </div>
+    
+    <div class="welcome-back" id="welcomeBack">
+        <h2><i class="fas fa-hand-wave"></i> 欢迎回来!</h2>
+        <p>我们检测到您刚刚离开了页面</p>
+        <div class="last-return">
+            <i class="fas fa-clock"></i> 您离开了 <span id="durationDisplay">0</span> 秒
+        </div>
+        <p>感谢您返回继续使用我们的服务</p>
+        <button class="close-button" id="closeWelcome">知道了</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化统计
+            let leaveCount = 0;
+            let returnCount = 0;
+            let totalLeaveTime = 0;
+            let leaveTime = null;
+            let lastDuration = 0;
+            
+            const leaveCountEl = document.getElementById('leaveCount');
+            const returnCountEl = document.getElementById('returnCount');
+            const avgTimeEl = document.getElementById('avgTime');
+            const lastDurationEl = document.getElementById('lastDuration');
+            const eventsList = document.getElementById('eventsList');
+            const welcomeBack = document.getElementById('welcomeBack');
+            const durationDisplay = document.getElementById('durationDisplay');
+            const closeWelcome = document.getElementById('closeWelcome');
+            
+            // 从本地存储加载数据
+            loadStats();
+            
+            // 添加初始事件
+            logEvent('系统启动', '页面已加载');
+            
+            // 监听页面隐藏事件（离开）
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'hidden') {
+                    // 用户离开页面
+                    leaveTime = new Date();
+                    leaveCount++;
+                    updateStats();
+                    logEvent('页面离开', '用户离开了当前页面');
+                }
+            });
+            
+            // 监听页面显示事件（返回）
+            document.addEventListener('visibilitychange', function() {
+                if (document.visibilityState === 'visible' && leaveTime) {
+                    // 用户返回页面
+                    const returnTime = new Date();
+                    const duration = Math.round((returnTime - leaveTime) / 1000);
+                    lastDuration = duration;
+                    totalLeaveTime += duration;
+                    
+                    returnCount++;
+                    updateStats();
+                    
+                    logEvent('页面返回', `用户返回 (离开 ${duration} 秒)`, true);
+                    showWelcomeBack(duration);
+                    
+                    // 重置离开时间
+                    leaveTime = null;
+                }
+            });
+            
+            // 增强检测：窗口焦点事件
+            window.addEventListener('blur', function() {
+                if (document.visibilityState === 'visible') {
+                    logEvent('窗口失去焦点', '用户切换到其他应用');
+                }
+            });
+            
+            window.addEventListener('focus', function() {
+                if (document.visibilityState === 'visible' && !leaveTime) {
+                    logEvent('窗口获得焦点', '用户切换回当前窗口');
+                }
+            });
+            
+            // 关闭欢迎消息
+            closeWelcome.addEventListener('click', function() {
+                welcomeBack.classList.remove('active');
+            });
+            
+            function showWelcomeBack(duration) {
+                durationDisplay.textContent = duration;
+                welcomeBack.classList.add('active');
+                
+                // 5秒后自动关闭
+                setTimeout(() => {
+                    welcomeBack.classList.remove('active');
+                }, 5000);
+            }
+            
+            function logEvent(title, description, isReturn = false) {
+                const now = new Date();
+                const timeString = now.toLocaleTimeString();
+                
+                const eventItem = document.createElement('div');
+                eventItem.className = isReturn ? 'event-item return-event' : 'event-item';
+                
+                eventItem.innerHTML = `
+                    <i class="fas ${isReturn ? 'fa-undo' : 'fa-door-open'}"></i>
+                    <div class="event-info">
+                        <div class="event-title">${title}</div>
+                        <div class="event-time">${timeString} - ${description}</div>
+                    </div>
+                `;
+                
+                eventsList.insertBefore(eventItem, eventsList.firstChild);
+                
+                // 限制事件数量
+                if (eventsList.children.length > 10) {
+                    eventsList.removeChild(eventsList.lastChild);
+                }
+            }
+            
+            function updateStats() {
+                leaveCountEl.textContent = leaveCount;
+                returnCountEl.textContent = returnCount;
+                
+                if (returnCount > 0) {
+                    const avg = Math.round(totalLeaveTime / returnCount);
+                    avgTimeEl.textContent = `${avg}s`;
+                }
+                
+                lastDurationEl.textContent = `${lastDuration}s`;
+                
+                // 保存到本地存储
+                saveStats();
+            }
+            
+            function saveStats() {
+                const stats = {
+                    leaveCount,
+                    returnCount,
+                    totalLeaveTime,
+                    lastDuration
+                };
+                
+                localStorage.setItem('pageReturnStats', JSON.stringify(stats));
+            }
+            
+            function loadStats() {
+                const savedStats = localStorage.getItem('pageReturnStats');
+                if (savedStats) {
+                    const stats = JSON.parse(savedStats);
+                    leaveCount = stats.leaveCount || 0;
+                    returnCount = stats.returnCount || 0;
+                    totalLeaveTime = stats.totalLeaveTime || 0;
+                    lastDuration = stats.lastDuration || 0;
+                    
+                    leaveCountEl.textContent = leaveCount;
+                    returnCountEl.textContent = returnCount;
+                    
+                    if (returnCount > 0) {
+                        const avg = Math.round(totalLeaveTime / returnCount);
+                        avgTimeEl.textContent = `${avg}s`;
+                    }
+                    
+                    lastDurationEl.textContent = `${lastDuration}s`;
+                }
+            }
+        });
+    </script>
+</body>
+</html>

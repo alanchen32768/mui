@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文本转DOM节点克隆工具</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            animation: fadeInDown 1s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .content {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .panel {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+        
+        .panel h2 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .panel h2 i {
+            font-size: 1.5rem;
+            color: #b21f1f;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            resize: vertical;
+            transition: border-color 0.3s;
+            font-family: 'Courier New', monospace;
+            background: #f9f9f9;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #1a2a6c;
+            box-shadow: 0 0 0 3px rgba(26, 42, 108, 0.2);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a2a6c, #3a5fcb);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #142152, #2e4cb4);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d, #8a94a2);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #5a6268, #78818e);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745, #3bc55d);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #218838, #32b04e);
+            transform: translateY(-2px);
+        }
+        
+        .preview-container {
+            border: 2px dashed #e0e0e0;
+            border-radius: 10px;
+            min-height: 200px;
+            padding: 20px;
+            background: #f9f9f9;
+            margin-top: 20px;
+            overflow: auto;
+            max-height: 300px;
+            transition: all 0.3s ease;
+        }
+        
+        .preview-container.active {
+            border-color: #1a2a6c;
+            background: #f0f5ff;
+        }
+        
+        .dom-node {
+            background: #e3f2fd;
+            border-left: 4px solid #1a2a6c;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+            animation: fadeIn 0.5s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .clone-highlight {
+            animation: highlight 1.5s ease;
+            box-shadow: 0 0 0 4px rgba(26, 42, 108, 0.3);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes highlight {
+            0% { box-shadow: 0 0 0 0 rgba(26, 42, 108, 0.6); }
+            70% { box-shadow: 0 0 0 15px rgba(26, 42, 108, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(26, 42, 108, 0); }
+        }
+        
+        .instructions {
+            background: rgba(234, 244, 255, 0.9);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 5px solid #1a2a6c;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .instructions h3 {
+            color: #1a2a6c;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .instructions ul {
+            padding-left: 25px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            padding-left: 10px;
+        }
+        
+        .instructions code {
+            background: #e3f2fd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            border: 1px solid #bcd;
+        }
+        
+        footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            padding: 20px;
+            opacity: 0.9;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            font-size: 0.9rem;
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .status-item {
+            padding: 5px 10px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 4px;
+        }
+        
+        .node-count {
+            font-weight: bold;
+            color: #1a2a6c;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-code-branch"></i> 文本转DOM节点克隆工具</h1>
+            <p>输入HTML文本，将其转换为DOM节点，然后克隆并插入到指定容器中</p>
+        </header>
+        
+        <div class="content">
+            <div class="panel">
+                <h2><i class="fas fa-edit"></i> HTML 输入</h2>
+                <textarea id="htmlInput" placeholder="输入HTML文本，例如: &lt;div class=&quot;example&quot;&gt;Hello World&lt;/div&gt;">&lt;div class=&quot;card&quot;&gt;
+    &lt;h3&gt;示例卡片&lt;/h3&gt;
+    &lt;p&gt;这是一个通过文本转换的DOM节点&lt;/p&gt;
+    &lt;button class=&quot;btn&quot;&gt;点击我&lt;/button&gt;
+&lt;/div&gt;</textarea>
+                
+                <div class="controls">
+                    <button id="convertBtn" class="btn-primary">
+                        <i class="fas fa-sync-alt"></i> 转换为DOM
+                    </button>
+                    <button id="cloneBtn" class="btn-success">
+                        <i class="fas fa-clone"></i> 克隆并插入
+                    </button>
+                    <button id="resetBtn" class="btn-secondary">
+                        <i class="fas fa-trash-alt"></i> 重置
+                    </button>
+                </div>
+                
+                <div class="status-bar">
+                    <div class="status-item">状态: <span id="statusText">就绪</span></div>
+                    <div class="status-item">节点数: <span id="nodeCount" class="node-count">0</span></div>
+                </div>
+                
+                <h2><i class="fas fa-eye"></i> 原始节点预览</h2>
+                <div id="originalPreview" class="preview-container">
+                    <p class="placeholder">原始节点将显示在这里...</p>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2><i class="fas fa-clone"></i> 克隆节点结果</h2>
+                <div class="controls">
+                    <button id="appendBtn" class="btn-primary">
+                        <i class="fas fa-arrow-down"></i> 添加到末尾
+                    </button>
+                    <button id="prependBtn" class="btn-primary">
+                        <i class="fas fa-arrow-up"></i> 添加到开头
+                    </button>
+                </div>
+                
+                <div class="status-bar">
+                    <div class="status-item">插入位置: <span id="positionText">末尾</span></div>
+                    <div class="status-item">克隆数: <span id="cloneCount" class="node-count">0</span></div>
+                </div>
+                
+                <h2><i class="fas fa-list"></i> 容器内容</h2>
+                <div id="targetContainer" class="preview-container">
+                    <p class="placeholder">克隆节点将显示在这里...</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> 使用说明</h3>
+            <ul>
+                <li>在左侧文本框中输入HTML代码（例如：<code>&lt;div&gt;Hello World&lt;/div&gt;</code>）</li>
+                <li>点击<strong>转换为DOM</strong>按钮将文本转换为DOM节点</li>
+                <li>点击<strong>克隆并插入</strong>按钮克隆节点并添加到右侧容器中</li>
+                <li>使用<strong>添加到末尾</strong>或<strong>添加到开头</strong>按钮控制插入位置</li>
+                <li>点击<strong>重置</strong>按钮清除所有节点</li>
+                <li>克隆的节点会有高亮动画效果，方便识别</li>
+                <li>状态栏显示当前操作状态和节点数量</li>
+            </ul>
+        </div>
+        
+        <footer>
+            <p>文本转DOM节点克隆工具 &copy; 2023 | 已修复无限循环问题</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const htmlInput = document.getElementById('htmlInput');
+            const convertBtn = document.getElementById('convertBtn');
+            const cloneBtn = document.getElementById('cloneBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const appendBtn = document.getElementById('appendBtn');
+            const prependBtn = document.getElementById('prependBtn');
+            const originalPreview = document.getElementById('originalPreview');
+            const targetContainer = document.getElementById('targetContainer');
+            const statusText = document.getElementById('statusText');
+            const nodeCount = document.getElementById('nodeCount');
+            const cloneCount = document.getElementById('cloneCount');
+            const positionText = document.getElementById('positionText');
+            
+            let originalNode = null;
+            let insertPosition = 'append'; // 'append' or 'prepend'
+            let cloneCounter = 0;
+            
+            // 更新状态显示
+            function updateStatus(message) {
+                statusText.textContent = message;
+                statusText.style.color = '#1a2a6c';
+                setTimeout(() => {
+                    statusText.textContent = "就绪";
+                    statusText.style.color = '';
+                }, 2000);
+            }
+            
+            // 转换HTML文本为DOM节点 - 修复了while循环问题
+            convertBtn.addEventListener('click', function() {
+                const html = htmlInput.value.trim();
+                if (!html) {
+                    updateStatus('错误: 请输入HTML文本');
+                    return;
+                }
+                
+                try {
+                    // 创建临时容器
+                    const tempContainer = document.createElement('div');
+                    tempContainer.innerHTML = html;
+                    
+                    // 清除预览区域
+                    originalPreview.innerHTML = '';
+                    
+                    // 处理节点 - 使用更安全的方法
+                    const children = Array.from(tempContainer.children);
+                    
+                    if (children.length > 0) {
+                        // 存储第一个节点作为原始节点
+                        originalNode = children[0];
+                        
+                        // 创建文档片段
+                        const fragment = document.createDocumentFragment();
+                        
+                        // 添加所有节点到预览区
+                        children.forEach(child => {
+                            const previewNode = child.cloneNode(true);
+                            previewNode.classList.add('dom-node');
+                            fragment.appendChild(previewNode);
+                        });
+                        
+                        originalPreview.appendChild(fragment);
+                        originalPreview.classList.add('active');
+                        
+                        // 更新节点计数
+                        nodeCount.textContent = children.length;
+                        updateStatus(`成功: 转换了 ${children.length} 个节点`);
+                    } else {
+                        originalPreview.innerHTML = '<p class="dom-node">文本不包含有效的HTML元素</p>';
+                        originalNode = null;
+                        nodeCount.textContent = '0';
+                        updateStatus('警告: 未找到有效元素');
+                    }
+                } catch (error) {
+                    console.error('转换失败:', error);
+                    originalPreview.innerHTML = `<p class="dom-node" style="color:red">错误: ${error.message}</p>`;
+                    originalNode = null;
+                    nodeCount.textContent = '0';
+                    updateStatus(`错误: ${error.message}`);
+                }
+            });
+            
+            // 设置插入位置
+            appendBtn.addEventListener('click', () => {
+                insertPosition = 'append';
+                appendBtn.classList.add('btn-success');
+                prependBtn.classList.remove('btn-success');
+                appendBtn.classList.remove('btn-primary');
+                prependBtn.classList.add('btn-primary');
+                positionText.textContent = '末尾';
+            });
+            
+            prependBtn.addEventListener('click', () => {
+                insertPosition = 'prepend';
+                prependBtn.classList.add('btn-success');
+                appendBtn.classList.remove('btn-success');
+                prependBtn.classList.remove('btn-primary');
+                appendBtn.classList.add('btn-primary');
+                positionText.textContent = '开头';
+            });
+            
+            // 克隆并插入节点
+            cloneBtn.addEventListener('click', function() {
+                if (!originalNode) {
+                    updateStatus('错误: 请先转换为DOM节点');
+                    return;
+                }
+                
+                try {
+                    // 克隆节点
+                    const clonedNode = originalNode.cloneNode(true);
+                    clonedNode.classList.add('dom-node', 'clone-highlight');
+                    
+                    // 添加动画结束后移除高亮
+                    setTimeout(() => {
+                        clonedNode.classList.remove('clone-highlight');
+                    }, 1500);
+                    
+                    // 插入到容器
+                    if (insertPosition === 'append') {
+                        targetContainer.appendChild(clonedNode);
+                    } else {
+                        targetContainer.insertBefore(clonedNode, targetContainer.firstChild);
+                    }
+                    
+                    // 移除占位文本
+                    const placeholder = targetContainer.querySelector('.placeholder');
+                    if (placeholder) {
+                        placeholder.remove();
+                    }
+                    
+                    // 更新克隆计数
+                    cloneCounter++;
+                    cloneCount.textContent = cloneCounter;
+                    targetContainer.classList.add('active');
+                    updateStatus(`成功: 已克隆节点 (${cloneCounter})`);
+                } catch (error) {
+                    console.error('克隆失败:', error);
+                    updateStatus(`错误: ${error.message}`);
+                }
+            });
+            
+            // 重置所有内容
+            resetBtn.addEventListener('click', function() {
+                htmlInput.value = '';
+                originalPreview.innerHTML = '<p class="placeholder">原始节点将显示在这里...</p>';
+                targetContainer.innerHTML = '<p class="placeholder">克隆节点将显示在这里...</p>';
+                originalNode = null;
+                cloneCounter = 0;
+                
+                appendBtn.classList.add('btn-primary');
+                appendBtn.classList.remove('btn-success');
+                prependBtn.classList.add('btn-primary');
+                prependBtn.classList.remove('btn-success');
+                
+                insertPosition = 'append';
+                positionText.textContent = '末尾';
+                
+                originalPreview.classList.remove('active');
+                targetContainer.classList.remove('active');
+                
+                nodeCount.textContent = '0';
+                cloneCount.textContent = '0';
+                
+                updateStatus('已重置所有内容');
+            });
+            
+            // 初始化按钮状态
+            appendBtn.classList.add('btn-success');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+body{
+  /* overscroll-behavior-y: contain; */
+}
+
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.mui-list{
+  width: 296px;
+  margin: 10px;
+  border-radius: 2px;
+  box-shadow: var(--mui-elevation_4);
+}
+
+.mui-list.mui-sortable .mui-list_item{
+  height: 5px;
+  position: relative;
+  box-shadow: 0 0.5px 0 #0000001F, 
+              0 -0.5px 0 #0000001F;
+  transition: 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+}
+
+.mui-list.mui-sortable .mui-list_item.mui-sorting{
+  transition: all 0s, box-shadow 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+  /* box-shadow: var(--mui-elevation_4); */
+  /* background-color: #EEE; */
+  z-index: 10;
+}
+
+</style>
+
+<div class="component">
+Hello, MUI!
+</div>
+
+<div class="mui-list mui-sortable">
+
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">无依赖</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">原生实现</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple" style="height: 100px;">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">桌面端适配</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">动画</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">可滚动</div>
+    </div>
+  </div>
+
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">流畅性</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">美观</div>
+    </div>
+  </div>
+  
+  
+  
+  
+  
+  
+  
+  
+  <!--div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">无依赖</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">原生实现</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple" style="height: 100px;">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">桌面端适配</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">动画</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">可滚动</div>
+    </div>
+  </div>
+
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">流畅性</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">美观</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">无依赖</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">原生实现</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple" style="height: 100px;">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">桌面端适配</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">动画</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">可滚动</div>
+    </div>
+  </div>
+
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">流畅性</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">美观</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">无依赖</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">原生实现</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple" style="height: 100px;">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">桌面端适配</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">动画</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">可滚动</div>
+    </div>
+  </div>
+
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">流畅性</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">美观</div>
+    </div>
+  </div-->
+
+</div>
+
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+document.body.addEventListener("touchstart", (ev)=>{
+  let listItem;
+  if(!(ev.target.closest(".mui-list.mui-sortable") && (listItem = ev.target.closest(".mui-list_item")))){
+    return
+  };
+  // console.log(listItem)
+
+  let rect = listItem.getBoundingClientRect();
+
+  listItem.sortStart = {
+    rect: rect, 
+    touch: ev.touches[0], 
+    touch_clientY: ev.touches[0].clientY
+  };
+  listItem.classList.add("mui-sorting")
+  // console.log(listItem.sortStart)
+})
+
+
+document.body.addEventListener("touchmove", (ev)=>{
+  let listItem;
+  if(!(ev.target.closest(".mui-list.mui-sortable") && (listItem = ev.target.closest(".mui-list_item")))){
+    return
+  };
+  // console.log(listItem)
+  
+  listItem.style.transform = `translateY(${ev.touches[0].clientY - listItem.sortStart.touch_clientY + "px"})`;
+
+  // topel.insertAdjacentElement('afterend', el)
+  
+  let prev = listItem.previousElementSibling
+  let next = listItem.nextElementSibling
+
+  let rect = listItem.getBoundingClientRect()
+
+
+  let prevRect;
+  if(prev){
+    let prevRect = prev.rect ? prev.rect : prev.getBoundingClientRect()
+    if(rect.top < prevRect.top){
+      // prev.insertAdjacentElement("beforebegin", listItem)
+      // prev.prepend(listItem)
+      prev.before(listItem)
+
+
+      listItem.sortStart.touch_clientY -= prevRect.height
+
+      prev.style.transition = "0s"
+      prev.style.transform = null
+      prevNewRect = prev.rect = prev.getBoundingClientRect()
+      
+      prev.style.transform = `translateY(${prevRect.top - prevNewRect.top + "px"})`;
+      prev.getBoundingClientRect()
+      prev.style.transition = null
+      prev.style.transform = `translateY(${0})`;
+    }
+  }
+
+  let nextRect;
+  let nextNewRect;
+  if(next){
+    nextRect = next.rect ? next.rect : next.getBoundingClientRect()
+    if(rect.bottom > nextRect.bottom){
+      next.insertAdjacentElement("afterend", listItem)
+      // next.append(listItem)
+
+      listItem.sortStart.touch_clientY += nextRect.height
+
+      next.style.transition = "0s"
+      next.style.transform = null;
+      nextNewRect = next.rect = next.getBoundingClientRect()
+      
+      next.style.transform = `translateY(${nextRect.top - nextNewRect.top + "px"})`;
+      next.getBoundingClientRect()
+      next.style.transition = null
+      next.style.transform = `translateY(${0})`;
+      
+    }
+  }
+  listItem.style.transform = `translateY(${ev.touches[0].clientY - listItem.sortStart.touch_clientY + "px"})`;
+
+})
+
+document.body.addEventListener("touchend", (ev)=>{
+  let listItem;
+  if(!(ev.target.closest(".mui-list.mui-sortable") && (listItem = ev.target.closest(".mui-list_item")))){
+    return
+  };
+  // console.log(listItem)
+
+  /* let top = listItem.style.top
+
+  listItem.style.transition = "0s"
+  listItem.style.transform = `translateY(${0})`;
+  listItem.rect = listItem.getBoundingClientRect()
+  listItem.style.transform = `translateY(${top})`;
+  listItem.getBoundingClientRect()
+  listItem.style.transition = null
+  */
+  
+  listItem.classList.remove("mui-sorting")
+  listItem.sortStart = null
+  listItem.style.transform = `translateY(${0})`;
+  
+})
+
+document.body.addEventListener("transitionend", (ev)=>{
+  // console.log(ev.target)
+  ev.target.rect = null
+  if(ev.target.style.top == "0px"){
+    ev.target.style.transform = null
+  }
+})
+
+document.body.addEventListener("touchmove", (ev)=>{
+  let listItem;
+  if(!(ev.target.closest(".mui-list.mui-sortable") && (listItem = ev.target.closest(".mui-list_item")))){
+    return
+  };
+  ev.preventDefault()
+}, { passive: false })
+
+if(1){
+  let list = document.querySelector(".mui-sortable")
+  let item = document.querySelector(".mui-sortable .mui-list_item")
+  
+
+  for(let i = 0; i < 100; i++){
+    list.append(item.cloneNode(1))
+  }
+}
+
+
+
+</script>
+  </body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Design 抽屉导航栏</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* 顶部应用栏 */
+        .app-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            background: #008577;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .app-bar .menu-btn {
+            background: none;
+            border: none;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            margin-right: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .app-bar .menu-btn:hover {
+            background: rgba(255,255,255,0.15);
+        }
+
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+        }
+
+        @keyframes ripple-animation {
+            to {
+                transform: scale(2.5);
+                opacity: 0;
+            }
+        }
+
+        .app-bar .title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .app-bar .spacer {
+            flex: 1;
+        }
+
+        /* 抽屉导航 */
+        .drawer-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 300px;
+            background: white;
+            z-index: 200;
+            transform: translateX(-100%);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+
+        .drawer-container.open {
+            transform: translateX(0);
+        }
+
+        .drawer-container.sliding {
+            transition: none;
+        }
+
+        .drawer-header {
+            background: linear-gradient(to right, #008577, #00695c);
+            color: white;
+            padding: 88px 24px 24px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .drawer-header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(0, 133, 119, 0.1);
+        }
+
+        .drawer-header .user-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #00695c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            z-index: 10;
+            position: relative;
+        }
+
+        .drawer-header .user-name {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 6px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .drawer-header .user-email {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            z-index: 10;
+            position: relative;
+        }
+
+        .drawer-menu {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 0;
+            background: white;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 24px;
+            color: rgba(0,0,0,0.87);
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-item:hover {
+            background: rgba(0, 133, 119, 0.08);
+        }
+
+        .menu-item.active {
+            background: rgba(0, 133, 119, 0.15);
+            color: #008577;
+            font-weight: 500;
+        }
+
+        .menu-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #008577;
+        }
+
+        .menu-item .material-icons {
+            margin-right: 24px;
+            font-size: 1.6rem;
+            width: 28px;
+            text-align: center;
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: rgba(0,0,0,0.12);
+            margin: 12px 24px;
+        }
+
+        .menu-title {
+            padding: 16px 24px 8px;
+            font-size: 0.9rem;
+            color: rgba(0,0,0,0.6);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* 遮罩层 */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 150;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.visible {
+            display: block;
+            opacity: 1;
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            margin-top: 88px;
+            padding: 32px;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .content-card h2 {
+            margin-bottom: 16px;
+            color: #008577;
+            display: flex;
+            align-items: center;
+        }
+
+        .content-card h2 i {
+            margin-right: 12px;
+            font-size: 1.8rem;
+        }
+
+        .content-card p {
+            line-height: 1.7;
+            margin-bottom: 16px;
+            color: #555;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            flex: 1;
+            margin: 0 8px;
+            background: rgba(0, 133, 119, 0.08);
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #008577;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* 响应式设计 */
+        @media (min-width: 992px) {
+            .drawer-container {
+                transform: translateX(0);
+                box-shadow: none;
+                z-index: 90;
+            }
+            
+            .app-bar .menu-btn {
+                display: none;
+            }
+            
+            .overlay {
+                display: none !important;
+            }
+            
+            .main-content {
+                margin-left: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-bar {
+                height: 64px;
+                padding: 0 16px;
+            }
+            
+            .app-bar .title {
+                font-size: 1.3rem;
+            }
+            
+            .main-content {
+                margin-top: 72px;
+                padding: 16px;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .swipe-indicator {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            color: #666;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.8);
+            padding: 6px 12px;
+            border-radius: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.05); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        .swipe-indicator i {
+            margin-right: 8px;
+            color: #008577;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            background: rgba(255,255,255,0.7);
+            margin-top: auto;
+        }
+
+        .feature-card {
+            background: rgba(0, 133, 119, 0.05);
+            border-left: 4px solid #008577;
+            padding: 16px;
+            margin: 16px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        *{-webkit-tap-highlight-color: transparent}
+    </style>
+</head>
+<body>
+    <!-- 顶部应用栏 -->
+    <header class="app-bar">
+        <button class="menu-btn" id="menuBtn">
+            <i class="material-icons">menu</i>
+        </button>
+        <div class="title">Material Design 导航</div>
+        <div class="spacer"></div>
+        <button class="menu-btn">
+            <i class="material-icons">notifications</i>
+        </button>
+    </header>
+    
+    <!-- 抽屉导航 -->
+    <nav class="drawer-container" id="drawer">
+        <div class="drawer-header">
+            <div class="user-avatar">
+                <i class="material-icons">person</i>
+            </div>
+            <div class="user-name">张小明</div>
+            <div class="user-email">zhang@example.com</div>
+        </div>
+        
+        <div class="drawer-menu">
+            <div class="menu-title">主要功能</div>
+            <a class="menu-item active">
+                <i class="material-icons">dashboard</i>
+                <span>控制面板</span>
+            </a>
+            <a class="menu-item">
+                <i class="material-icons">email</i>
+                <span>消息中心</span>
+            </a>
+            <a class="menu-item">
+                <i class="material-icons">people</i>
+                <span>用户管理</span>
+            </a>
+            <a class="menu-item">
+                <i class="material-icons">analytics</i>
+                <span>数据分析</span>
+            </a>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-title">系统设置</div>
+            <a class="menu-item">
+                <i class="material-icons">settings</i>
+                <span>系统设置</span>
+            </a>
+            <a class="menu-item">
+                <i class="material-icons">security</i>
+                <span>安全设置</span>
+            </a>
+            <a class="menu-item">
+                <i class="material-icons">notifications</i>
+                <span>通知设置</span>
+            </a>
+            
+            <div class="menu-divider"></div>
+            
+            <a class="menu-item">
+                <i class="material-icons">help</i>
+                <span>帮助中心</span>
+            </a>
+            <a class="menu-item">
+                <i class="material-icons">info</i>
+                <span>关于我们</span>
+            </a>
+            <a class="menu-item">
+                <i class="material-icons">logout</i>
+                <span>退出登录</span>
+            </a>
+        </div>
+        
+        <div class="swipe-indicator">
+            <i class="material-icons">gesture</i>
+            <span>左滑关闭</span>
+        </div>
+    </nav>
+    
+    <!-- 遮罩层 -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="content-grid">
+            <div class="content-card">
+                <h2><i class="material-icons">dashboard</i> 控制面板概览</h2>
+                <p>欢迎使用Material Design风格的导航系统。本系统采用现代化的设计语言，提供流畅的用户体验。</p>
+                <div class="feature-card">
+                    <p><strong>新增功能：</strong> 实时滑动效果和涟漪动画</p>
+                    <p>现在您可以在移动设备上通过滑动操作打开/关闭导航栏，同时所有按钮点击都有Material Design风格的涟漪效果。</p>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h2><i class="material-icons">analytics</i> 数据统计</h2>
+                <p>以下是本月系统使用情况的统计数据：</p>
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-value">1,248</div>
+                        <div class="stat-label">活跃用户</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">5,678</div>
+                        <div class="stat-label">访问量</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">96%</div>
+                        <div class="stat-label">满意度</div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px;">与上月相比，用户活跃度提升了12%，满意度提升了3个百分点。</p>
+            </div>
+            
+            <div class="content-card">
+                <h2><i class="material-icons">featured_play_list</i> 功能特点</h2>
+                <ul style="padding-left: 24px; margin: 16px 0; line-height: 1.8;">
+                    <li>Material Design设计规范</li>
+                    <li>响应式布局，适配各种设备</li>
+                    <li>平滑的过渡动画效果</li>
+                    <li>触摸手势支持（滑动打开/关闭）</li>
+                    <li>现代化的卡片式布局</li>
+                    <li>绿色主题（主色#008577）</li>
+                    <li>涟漪点击动画效果</li>
+                    <li>实时滑动反馈</li>
+                </ul>
+            </div>
+            
+            <div class="content-card">
+                <h2><i class="material-icons">tips_and_updates</i> 使用提示</h2>
+                <div class="feature-card">
+                    <p><strong>滑动操作：</strong></p>
+                    <p>1. 从屏幕左侧向右滑动可以打开导航栏</p>
+                    <p>2. 在导航栏区域向左滑动可以关闭导航</p>
+                </div>
+                <div class="feature-card">
+                    <p><strong>点击操作：</strong></p>
+                    <p>1. 点击左上角菜单图标打开导航</p>
+                    <p>2. 点击导航外部区域关闭导航</p>
+                    <p>3. 点击菜单项可导航至相应页面</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Material Design 导航栏示例 &copy; 2023 | 主色调: #008577 | 滑动效果 + 涟漪动画</p>
+    </footer>
+
+    <script>
+        // 获取DOM元素
+        const menuBtn = document.getElementById('menuBtn');
+        const drawer = document.getElementById('drawer');
+        const overlay = document.getElementById('overlay');
+        
+        // 触摸事件变量
+        let touchStartX = 0;
+        let touchStartTime = 0;
+        let isDragging = false;
+        const swipeThreshold = 50; // 滑动阈值
+        const swipeVelocityThreshold = 0.3; // 滑动速度阈值（像素/毫秒）
+        
+        // 涟漪效果函数
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement("span");
+            const diameter = Math.max(button.clientWidth, button.clientHeight);
+            const radius = diameter / 2;
+            
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - button.offsetLeft - radius}px`;
+            circle.style.top = `${event.clientY - button.offsetTop - radius}px`;
+            circle.classList.add("ripple");
+            
+            const ripple = button.getElementsByClassName("ripple")[0];
+            if (ripple) {
+                ripple.remove();
+            }
+            
+            button.appendChild(circle);
+        }
+        
+        // 为所有按钮添加涟漪效果
+        const buttons = document.querySelectorAll('.menu-btn, .menu-item');
+        buttons.forEach(button => {
+            button.addEventListener('click', createRipple);
+        });
+        
+        // 切换抽屉状态
+        function toggleDrawer() {
+            drawer.classList.toggle('open');
+            overlay.classList.toggle('visible');
+        }
+        
+        // 添加事件监听
+        menuBtn.addEventListener('click', toggleDrawer);
+        overlay.addEventListener('click', toggleDrawer);
+        
+        // 为菜单项添加点击事件
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('click', function() {
+                // 移除所有活动状态
+                menuItems.forEach(i => i.classList.remove('active'));
+                // 添加当前活动状态
+                this.classList.add('active');
+                
+                // 在移动设备上点击菜单项后关闭抽屉
+                if (window.innerWidth < 992) {
+                    toggleDrawer();
+                }
+            });
+        });
+        
+        // 添加触摸事件监听器
+        // 打开抽屉的触摸事件（在内容区域）
+        document.addEventListener('touchstart', function(e) {
+            // 只在移动端且抽屉关闭时检测左边缘滑动
+            if (window.innerWidth < 992 && !drawer.classList.contains('open')) {
+                if (e.touches[0].clientX < 50) { // 屏幕左边缘
+                    touchStartX = e.touches[0].clientX;
+                    touchStartTime = Date.now();
+                }
+            }
+        }, false);
+        
+        document.addEventListener('touchmove', function(e) {
+            if (window.innerWidth < 992 && touchStartX > 0) {
+                const touchX = e.touches[0].clientX;
+                const deltaX = touchX - touchStartX;
+                
+                // 防止滚动页面
+                if (Math.abs(deltaX) > 10) {
+                    e.preventDefault();
+                }
+                
+                // 向右滑动打开抽屉
+                if (deltaX > 0) {
+                    drawer.classList.add('sliding');
+                    drawer.style.transform = `translateX(${-100 + (deltaX / 3)}%)`;
+                    overlay.style.display = 'block';
+                    overlay.style.opacity = Math.min(0.4, deltaX / 300);
+                }
+            }
+        }, false);
+        
+        document.addEventListener('touchend', function(e) {
+            if (window.innerWidth < 992 && touchStartX > 0) {
+                const touchEndX = e.changedTouches[0].clientX;
+                const deltaX = touchEndX - touchStartX;
+                const deltaTime = Date.now() - touchStartTime;
+                const velocity = deltaX / deltaTime;
+                
+                // 移除临时样式
+                drawer.classList.remove('sliding');
+                drawer.style.transform = '';
+                
+                // 如果滑动距离超过阈值或速度足够快，则打开抽屉
+                if (deltaX > 100 || (deltaX > 50 && velocity > swipeVelocityThreshold)) {
+                    drawer.classList.add('open');
+                    overlay.classList.add('visible');
+                } else {
+                    overlay.style.display = 'none';
+                    overlay.style.opacity = 0;
+                }
+                
+                touchStartX = 0;
+            }
+        }, false);
+        
+        // 关闭抽屉的触摸事件（在抽屉上）
+        drawer.addEventListener('touchstart', function(e) {
+            if (window.innerWidth < 992 && drawer.classList.contains('open')) {
+                touchStartX = e.touches[0].clientX;
+                touchStartTime = Date.now();
+            }
+        }, false);
+        
+        drawer.addEventListener('touchmove', function(e) {
+            if (window.innerWidth < 992 && drawer.classList.contains('open') && touchStartX > 0) {
+                const touchX = e.touches[0].clientX;
+                const deltaX = touchX - touchStartX;
+                
+                // 向左滑动关闭抽屉
+                if (deltaX < 0) {
+                    drawer.classList.add('sliding');
+                    drawer.style.transform = `translateX(${deltaX}px)`;
+                    overlay.style.opacity = Math.max(0, 0.4 + (deltaX / 300));
+                }
+            }
+        }, false);
+        
+        drawer.addEventListener('touchend', function(e) {
+            if (window.innerWidth < 992 && drawer.classList.contains('open') && touchStartX > 0) {
+                const touchEndX = e.changedTouches[0].clientX;
+                const deltaX = touchEndX - touchStartX;
+                const deltaTime = Date.now() - touchStartTime;
+                const velocity = Math.abs(deltaX) / deltaTime;
+                
+                // 移除临时样式
+                drawer.classList.remove('sliding');
+                drawer.style.transform = '';
+                
+                // 如果滑动距离超过阈值或速度足够快，则关闭抽屉
+                if (deltaX < -50 || (deltaX < 0 && velocity > swipeVelocityThreshold)) {
+                    drawer.classList.remove('open');
+                    overlay.classList.remove('visible');
+                } else {
+                    drawer.classList.add('open');
+                    overlay.style.opacity = 0.4;
+                }
+                
+                touchStartX = 0;
+            }
+        }, false);
+        
+        // 添加键盘事件监听（ESC键关闭）
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && drawer.classList.contains('open')) {
+                toggleDrawer();
+            }
+        });
+    </script>
+</body>
+</html>

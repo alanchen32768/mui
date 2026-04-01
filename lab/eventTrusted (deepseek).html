@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* .mui-button_wrapper{
+  height: 100px;
+  height: fit-content;
+}
+
+.mui-button{
+  display: flex;
+  margin: 10px;
+}
+*/
+
+</style>
+
+<!--div class="component">
+Hello, MUI!
+</div-->
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-ripple mui-elevation" id="myButton">BUTTON</button>
+</label>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+console.log('%c没人发现吧，我做点手脚', 'background-color: #AAA; color: #fff;')
+
+console.log()
+/*
+// 保存原始方法
+const originalAddEventListener = HTMLElement.prototype.addEventListener;
+
+HTMLElement.prototype.addEventListener = function addEventListener(...args) {
+  const [eventType, originalHandler, options] = args;
+  
+  // 只处理函数类型的事件处理器
+  if (typeof originalHandler !== 'function') {
+    return originalAddEventListener.apply(this, args);
+  }
+
+  // 封装新的处理器
+  const wrappedHandler = function(event) {
+    // 创建代理处理器
+    const handler = {
+      get(target, prop) {
+        // 特殊处理isTrusted属性
+        console.log(prop)
+        if (prop === 'isTrusted') return true;
+        
+        // 处理函数属性（如stopPropagation）
+        var value = target[prop];
+        if (typeof value === 'function') {
+          // 绑定原始事件对象作为this
+          return value.bind(target);
+        }
+        return value;
+      }
+    };
+    
+    // 创建代理对象
+    const proxy = new Proxy(event, handler);
+    
+    // 关键修复：使用正确的this上下文调用原始处理器
+    // this指向当前DOM元素（符合原生事件处理器的行为）
+    return originalHandler.call(this, proxy);
+  };
+
+  // 调用原始addEventListener并传入封装后的处理器
+  return originalAddEventListener.call(this, eventType, wrappedHandler, options);
+};
+
+*/
+
+// 保存原始方法
+const originalAddEventListener = HTMLElement.prototype.addEventListener;
+
+HTMLElement.prototype.addEventListener = function addEventListener(...args) {
+  const [type, listener, options] = args;
+  
+  if (typeof listener !== 'function') {
+    return originalAddEventListener.apply(this, args);
+  }
+
+  // 封装新的处理器
+  const wrappedListener = function(event) {
+    // 创建高级代理处理器
+    const handler = {
+      get(target, prop) {
+        // 1. 特殊处理 isTrusted 属性
+        if (prop === 'isTrusted') return true;
+        
+        // 2. 获取原始值
+        const value = target[prop];
+        
+        // 3. 处理函数属性（如 stopPropagation）
+        if (typeof value === 'function') {
+          // 返回绑定到原始事件对象的函数
+          return value.bind(target);
+        }
+        console.log(prop, prop == Symbol.toStringTag, value)
+        // 4. 处理 Symbol 属性（如 toStringTag）
+        if (prop == Symbol.toStringTag) {
+          return target[Symbol.toStringTag];
+        }
+        
+        // 5. 保持原型链
+        if (prop === '__proto__') {
+          return target.__proto__;
+        }
+        
+        return value;
+      }
+    };
+    
+    // 创建代理对象
+    const proxy = new Proxy(event, handler);
+    
+    // 使用正确的 this 上下文调用原始监听器
+    return listener.call(this, proxy);
+  };
+
+  // 调用原始方法
+  return originalAddEventListener.call(this, type, wrappedListener, options);
+};
+
+
+console.log(document.querySelector('#myButton'))
+myButton = document.querySelector('#myButton')
+
+myButton.addEventListener('click', (event)=>{
+  if(event.isTrusted){
+    // alert('hi')
+    console.log('%c哦吼吼吼你好呀', 'background-color: #55aaff; color: #fff;')
+  }else{
+    console.warn('我觉得你是假的')
+  }
+  clog(event)
+  // console.log(event, event[Symbol.toStringTag])
+  // console.log(event, event.stopPropagation.name, event[Symbol.toStringTag])
+  event.stopPropagation()
+})
+
+function clog(obj){
+  console.log('clog', event.stopPropagation,  obj, obj[Symbol.toStringTag])
+}
+
+myButton.click()
+
+
+myClickEvent = new CustomEvent('click', {
+  'isTrusted': true
+})
+myButton.dispatchEvent(myClickEvent)
+
+</script>
+  </body>
+</html>

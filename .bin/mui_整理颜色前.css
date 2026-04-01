@@ -1,0 +1,1023 @@
+/* 
+ ==================================================
+ ********** 调色板 **********
+ ==================================================
+*/
+:root {
+  --mui-theme-primary: #6200ee;
+  --mui-theme-primary: #008275;
+  --mui-theme-accent: #008275;
+  --mui-theme-secondary: #018786;
+  --mui-theme-background: #fff;
+  --mui-theme-surface: #fff;
+  --mui-theme-error: #b00020;
+  --mui-theme-on-primary: #fff;
+  --mui-theme-on-secondary: #fff;
+  --mui-theme-on-surface: #000;
+  --mui-theme-on-error: #fff;
+  --mui-theme-text-primary-on-background: rgba(0, 0, 0, 0.87);
+  --mui-theme-text-secondary-on-background: rgba(0, 0, 0, 0.54);
+  --mui-theme-text-hint-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-disabled-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-icon-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-primary-on-light: rgba(0, 0, 0, 0.87);
+  --mui-theme-text-secondary-on-light: rgba(0, 0, 0, 0.54);
+  --mui-theme-text-hint-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-disabled-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-icon-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-primary-on-dark: white;
+  --mui-theme-text-secondary-on-dark: rgba(255, 255, 255, 0.7);
+  --mui-theme-text-hint-on-dark: rgba(255, 255, 255, 0.5);
+  --mui-theme-text-disabled-on-dark: rgba(255, 255, 255, 0.5);
+  --mui-theme-text-icon-on-dark: rgba(255, 255, 255, 0.5)
+}
+
+body{
+  background-color: #FAFAFA;
+  /* background-color: #1F1F1F; */
+  font-family: Roboto, Noto, Helvetica, Arial, sans-serif;
+  --mui-animator_duration_scale: 1;
+  margin: 0;
+}
+
+.mui-bg{
+  /* background-color: #B9DBD8; */
+  /* background-color: rgba(0, 130, 117, 0.26); */
+  background-color: #00827542;
+
+  /* background-color: #96CBC6; */
+  /* background-color: rgba(0, 130, 117, 0.4); */
+  background-color: #00827566;
+}
+
+/* 
+ ==================================================
+ ********** 按钮（懒得做） **********
+ ==================================================
+*/
+
+.mui-button {
+  height: 36px;
+  line-height: 36px;
+  padding: 0 16px;
+  border-radius: 2px;
+  border: none;
+  display: inline-flex;
+  user-select: none;
+  box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+  transition: box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  /* background-color: #008275;
+  color: #fff; */
+  background-color: #D6D7D7;
+  color: #1C1C1C;
+  align-items: center;
+  justify-content: center
+}
+
+.mui-button_bar_style{
+  box-shadow: unset;
+  background-color: inherit;
+  color: #008577;
+  box-sizing: border-box;
+}
+
+
+.mui-button_icon_button_style{
+  box-shadow: unset;
+  background-color: transparent;
+  color: #202020;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.mui-button_wrapper{
+  padding: 6px 4px;
+}
+
+.mui-button .mui-ripple_wave, 
+.mui-button.mui-ripple_wave{
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.mui-button:active {
+  box-shadow: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+}
+
+.mui-button_bar_style:active{
+  box-shadow: unset;
+}
+
+.mui-button_icon_button_style:active{
+  box-shadow: unset;
+}
+
+
+
+
+/* 
+ ==================================================
+ ********** 复选框 checkbox **********
+ ==================================================
+*/
+
+.mui-checkbox {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.mui-checkbox input {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  z-index: 1;
+  border-radius: 0;
+}
+
+
+.mui-checkbox .mui-ripple {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.mui-checkbox input:checked ~ .mui-ripple .mui-ripple_wave{
+  background-color: rgba(0, 130, 127, 0.12) !important;
+}
+
+.mui-rounded {
+  border-radius: 100vmax;
+}
+
+.mui-checkbox .mui-checkbox_box {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  /* background-color: #008275; */
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.54) inset;
+  border-radius: 2px;
+  transform-orign: center;
+  /* transition: 0.1s cubic-bezier(0.4, 0.0, 0.2, 1) 0.2s; */
+  animation: checkbox_box_unchecked_scale_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+  pointer-event: none;
+}
+
+.mui-checkbox input:checked ~ .mui-checkbox_box {
+  box-shadow: 0 0 0 9px #008275 inset;
+  animation: checkbox_box_checked_scale_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+  /* transition: 0.3s cubic-bezier(0.4, 0.0, 0.2, 1); */
+}
+
+@keyframes checkbox_box_checked_scale_animation {
+  0% {
+    width: 18px;
+    height: 18px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px #008275 inset;
+  }
+
+  40% {
+    /* width: 17px;
+    height: 17px; */
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 9px #008275 inset;
+  }
+
+  100% {
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 0 0 9px #008275 inset;
+  }
+}
+
+@keyframes checkbox_box_unchecked_scale_animation {
+  0% {
+    width: 18px;
+    height: 18px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 9px rgba(0, 0, 0, 0.54) inset;
+
+  }
+
+  40% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 9px rgba(0, 0, 0, 0.54) inset;
+  }
+  
+  40.01% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 8px rgba(0, 0, 0, 0.54) inset;
+  }
+
+  100% {
+    width: 18px;
+    height: 18px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.54) inset;
+  }
+}
+
+.mui-checkbox .mui-checkbox_box .mui-checkbox_box_inner {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  /* width: 2px;
+  height: 2px; */
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  box-sizing: border-box;
+  opacity: 0;
+  animation: checkbox_box_inner_unchecked_size_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+  pointer-event: none;
+}
+
+.mui-checkbox input:checked ~ .mui-checkbox_box .mui-checkbox_box_inner {
+  animation: checkbox_box_inner_checked_size_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+@keyframes checkbox_box_inner_checked_size_animation {
+  0% {
+    opacity: 0;
+    transform-origin: left bottom;
+  }
+
+  40% {
+    opacity: 0;
+  }
+
+  40.01% {
+    bottom: 50%;
+    top: unset;
+    width: 2px;
+    height: 2px;
+    
+    transform-origin: left bottom;
+    transform: translate(-2px, 4.5px) rotate(-45deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    
+  }
+
+  100% {
+    bottom: 50%;
+    top: unset;
+    width: 12px;
+    height: 7px;
+    transform-origin: left bottom;
+    transform: translate(-2px, 4.5px) rotate(-45deg);
+    /* transform: translate(-1.5px, -2px) rotate(-45deg) scale(1); */
+    
+    
+    opacity: 1;
+  }
+}
+
+@keyframes checkbox_box_inner_unchecked_size_animation {
+  0% {
+    width: 12px;
+    height: 7px;
+    transform: translate(-50%, -80%) rotate(-45deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  }
+
+  40% {
+    width: 2px;
+    height: 2px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+
+  40.01% {
+    width: 2px;
+    height: 2px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    opacity: 0;
+  }
+
+  100% {
+    width: 2px;
+    height: 2px;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    opacity: 0;
+  }
+}
+
+/* 
+ ==================================================
+ ********** 开关 switch **********
+ ==================================================
+*/
+
+.mui-switch{
+  width: 60px;
+  height: 40px;
+  position: relative;
+}
+
+.mui-switch .mui-switch_track {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 30px;
+  top: 20px;
+  width: 24px;
+  height: 14px;
+  /* background-color: #B9B9B9; */
+  /* background-color: #171717; */
+  /* background-color: rgba(0, 130, 117, 0.4); */
+  background-color: #00000066;
+  border-radius: 10px;
+  transform: translate(-50%, -50%);
+  transition: left cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale));
+}
+
+.mui-switch input {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 60px;
+  height: 40px;
+  opacity: 0;
+  z-index: 1;
+  border-radius: 0;
+}
+
+.mui-switch input:checked ~ .mui-switch_track {
+  /* background-color: #B9DBD8; */
+  /* background-color: rgba(0, 130, 117, 0.26); */
+  background-color: #00827542;
+}
+
+.mui-switch .mui-switch_handle {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  background-color: #ECECEC;
+  border-radius: 10px;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
+  transition: left cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale)), 
+              background-color 0s calc(0.1s * var(--mui-animator_duration_scale));
+  animation: switch_handle_off_scale_animation calc(0.3s * var(--mui-animator_duration_scale)) forwards;
+}
+
+.mui-switch .mui-ripple {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  transition: left cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale));
+}
+
+.mui-switch input:checked ~ .mui-ripple .mui-ripple_wave{
+  background-color: rgba(0, 130, 127, 0.12) !important;
+}
+
+.mui-switch input:checked ~ .mui-switch_handle {
+  background-color: #008275;
+  left: 40px;
+  animation: switch_handle_on_scale_animation calc(0.3s * var(--mui-animator_duration_scale)) forwards;
+}
+
+@keyframes switch_handle_on_scale_animation {
+  0% {
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}
+
+@keyframes switch_handle_off_scale_animation {
+  0% {
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  100% {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.mui-switch input:checked ~ .mui-ripple {
+  left: 20px;
+}
+
+/* 
+ ==================================================
+ ********** 单选框 radio **********
+ ==================================================
+*/
+
+.mui-radio {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.mui-radio input {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  z-index: 1;
+  border-radius: 0;
+}
+
+
+.mui-radio .mui-ripple {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 40px;
+  height: 40px;
+}
+
+.mui-radio input:checked ~ .mui-ripple .mui-ripple_wave{
+  background-color: rgba(0, 130, 127, 0.12) !important;
+}
+
+.mui-rounded {
+  border-radius: 100vmax;
+}
+
+.mui-radio .mui-radio_box {
+  position: absolute;
+  left: 20px;
+  top: 20px;
+  width: 20px;
+  height: 20px;
+  transform: translate(-50%, -50%);
+  /* background-color: #008275; */
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.54) inset;
+  border-radius: 20px;
+  transform-orign: center;
+  /* transition: 0.1s cubic-bezier(0, 0, 0.2, 1) 0.2s; */
+  animation: radio_box_unchecked_scale_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+  pointer-event: none;
+}
+
+.mui-radio input:checked ~ .mui-radio_box {
+  box-shadow: 0 0 0 9px #008275 inset;
+  animation: radio_box_checked_scale_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+  /* transition: 0.3s cubic-bezier(0, 0, 0.2, 1); */
+}
+
+@keyframes radio_box_checked_scale_animation {
+  0% {
+    width: 20px;
+    height: 20px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px #008275 inset;
+  }
+
+  40% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 10px #008275 inset;
+  }
+  
+  40.01% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 2px #008275 inset;
+  }
+
+  100% {
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 2px #008275 inset;
+  }
+}
+
+@keyframes radio_box_unchecked_scale_animation {
+  0% {
+    width: 20px;
+    height: 20px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.54) inset;
+
+  }
+
+  40% {
+    /* width: 17px;
+    height: 17px; */
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.54) inset;
+  }
+  
+  40.01% {
+    transform: translate(-50%, -50%) scale(0.9);
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.54) inset;
+  }
+
+  100% {
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.54) inset;
+  }
+}
+
+.mui-radio .mui-radio_box .mui-radio_box_inner {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: #008275;
+  
+  box-sizing: border-box;
+  opacity: 0;
+  animation: radio_box_inner_unchecked_size_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+  pointer-event: none;
+}
+
+.mui-radio input:checked ~ .mui-radio_box .mui-radio_box_inner {
+  animation: radio_box_inner_checked_size_animation calc(0.5s * var(--mui-animator_duration_scale)) forwards;
+}
+
+@keyframes radio_box_inner_checked_size_animation {
+  0% {
+    width: 0px;
+    height: 0px;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    background-color: #008275;
+  }
+
+  40% {
+    width: 0px;
+    height: 0px;
+    opacity: 1;
+  }
+
+  40.01% {
+    width: 16px;
+    height: 16px;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+
+  }
+
+  100% {
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    opacity: 1;
+    background-color: #008275;
+  }
+}
+
+@keyframes radio_box_inner_unchecked_size_animation {
+  0% {
+    width: 10px;
+    height: 10px;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    background-color: rgba(0, 0, 0, 0.54);
+  }
+
+  40% {
+    width: 16px;
+    height: 16px;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+  }
+
+  40.01% {
+    width: 0px;
+    height: 2px;
+    opacity: 0;
+  }
+
+  100% {
+    width: 0px;
+    height: 0px;
+    opacity: 0;
+    background-color: rgba(0, 0, 0, 0.54);
+  }
+}
+
+/* 
+ ==================================================
+ ********** 文本框 textfield **********
+ ==================================================
+*/
+
+.mui-textfield{
+  width: 210px;
+  height: 45px;
+  box-sizing: border-box;
+  padding: 10px 4px 7px 4px;
+}
+
+.mui-textfield input{
+  width: 100%;
+  height: calc(100% - 2px);
+  
+  line-height: 26px;
+  font-size: 18px; 
+  border: none;
+    
+  /* background-color: #0C0C0C; */
+  /* background-color: rgba(0, 0, 0, 0.12); */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+  outline: none;
+  padding: 0;
+  background-color: rgba(0, 0, 0, 0);
+  caret-color: #008275;
+  color: #202020;
+  font-weight: 400;
+}
+
+
+
+.mui-textfield input:focus, 
+.mui-textfield input:active{
+  border-bottom: 2px solid #008275;
+}
+
+.mui-textfield input::selection{
+  /* background-color: #96CBC6; */
+  /* background-color: rgba(0, 130, 117, 0.4); */
+  background-color: #00827566;
+}
+
+.mui-textfield input::-webkit-input-placeholder{
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* 
+ ==================================================
+ ********** 滑块 slider **********
+ ==================================================
+*/
+
+.mui-slider{
+  width: 100%;
+  height: 32px;
+  position: relative;
+  box-sizing: border-box;
+  padding: 15px 16px;
+}
+
+.mui-slider .mui-slider_box{
+  position: relative;
+  height: 2px;
+  width: 100%;
+  
+  
+}
+
+
+.mui-slider .mui-slider_box_track{
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: right;
+  transform: scaleX(calc(1 - var(--value)));
+  
+  /* background-color: #1A1A1A; */
+  background-color: rgba(0, 0, 0, 0.16);
+  /* background-color: #0000001F; */
+}
+
+
+.mui-slider .mui-slider_box_fill{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  transform-origin: left;
+  transform: scaleX(var(--value));
+  
+  background-color: #008275;
+}
+
+.mui-slider .mui-slider_box_thumb{
+  position: absolute;
+  left: calc(100% * var(--value));
+  top: 0;
+  width: 12px;/* 18px*/
+  height: 12px;
+  border-radius: 100px;
+  transform-origin: left;
+  margin-top: 1px;
+  transform: translate(-50%, -50%);
+  
+  background-color: #008275;
+  transition: width cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.1s * var(--mui-animator_duration_scale)), 
+      height cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.1s * var(--mui-animator_duration_scale));
+}
+
+.mui-slider.mui-touch_active_state .mui-slider_box_thumb{
+  width: 18px;/* 18px*/
+  height: 18px;
+  /* background-color: #00827566;
+  background-color: #007FFFAA;
+  backdrop-filter: blur(1px) saturate(1);
+  box-shadow: inset 0.5px 0.5px 1px #FFFFFF1F, 
+      inset -0.5px -0.5px 1px #0000001F, 
+      0px 0px 1px #0000001F; */
+  transition: width cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.5s * var(--mui-animator_duration_scale)), 
+      height cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.5s * var(--mui-animator_duration_scale));
+}
+
+.mui-slider .mui-ripple {
+  margin: 0;
+  box-sizing: border-box;
+  position: absolute;
+  left: calc(var(--value) * (100% - 32px));
+  top: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.mui-slider input[type="range"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: calc(100% - 16px);
+  height: 32px;
+  margin: 0 8px;
+  
+  
+  /* cursor: pointer; */
+  opacity: 0;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+}
+
+/* 
+ ==================================================
+ ********** 列表 listview **********
+ ==================================================
+*/
+
+.mui-list{
+  width: 100%;
+}
+
+.mui-list_item{
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  user-select: none;
+}
+
+.mui-list_item_iconbox{
+  width: 56px;
+  padding: 4px 0;
+  /* background-color: #2196F3; */
+  color: #737373;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+
+
+.mui-list_item_contentbox{
+  padding: 16px 0;
+  flex-grow: 1;
+  width: 0;
+}
+
+.mui-list_item_title{
+  font-size: 16px;
+  line-height: 21px;
+  color: #212121;
+  word-break: break-all;
+}
+
+.mui-list_item_text{
+  font-size: 14px;
+  line-height: 19px;
+  color: #757575;
+  word-break: break-word;
+}
+
+.mui-list_item_control_switch_box{
+  width: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  box-sizing: border-box;
+}
+
+.mui-list_item_control_switch_box .mui-switch{
+  margin: -6px;
+}
+
+/* 
+ ==================================================
+ ********** 副标题 subtitle **********
+ ==================================================
+*/
+
+.mui-list_subtitle .mui-list_item_contentbox{
+  padding: 8px 0;
+}
+
+.mui-list_subtitle .mui-list_item_title{
+  font-size: 14px;
+  line-height: 19px;
+  color: #008577;
+  word-break: break-word;
+}
+
+/* 
+ ==================================================
+ ********** 列表控制 list_control **********
+ ==================================================
+*/
+
+.mui-list_control{
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  /* align-items: center; */
+  user-select: none;
+}
+
+.mui-list_control .mui-list_item{
+  flex-grow: 1;
+  width: 0;
+}
+
+.mui-list_control_dividerbox{
+  /* display: relative; */
+  width: 1px;
+  padding: 16px 0;
+  box-sizing: border-box;
+}
+
+.mui-list_control_dividerbox .mui-divider{
+  width: 1px;
+  height: 100%;
+}
+
+.mui-list_control_switch_box{
+  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 
+ ==================================================
+ ********** 分隔 divider **********
+ ==================================================
+*/
+
+.mui-divider{
+  background-color: #DADCE0;
+}
+
+.mui-divider{
+  width: 100%;
+  height: 1px;
+}
+
+.mui-divider_vertical{
+  width: 100%;
+  height: 1px;
+}
+
+
+.mui-divider_horizontal{
+  width: 1px;
+  height: 100%;
+}
+
+
+
+/* 
+ ==================================================
+ ********** 图标 icon **********
+ ==================================================
+*/
+
+.mui-icon{
+  color: inherit;
+  font-weight: normal;
+  font-size: 24px;
+  /* Preferred icon size */
+  font-style: normal;
+  line-height: 1;
+  direction: ltr;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-transform: none;
+  vertical-align: middle;
+  word-wrap: normal;
+  user-select: none;
+}
+
+/* 
+ ==================================================
+ ********** 顶部应用栏 top_app_bar **********
+ ==================================================
+*/
+
+.mui-top_app_bar{
+  width: 100%;
+  height: 56px;
+  background-color: #F5F5F5;
+  color: #202020;
+  box-shadow: 0px 0 5px rgba(0, 0, 0, 0.26);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.mui-top_app_bar_icon_button_wrapper{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+}
+
+.mui-top_app_bar_title{
+  font-size: 20px;
+  margin-left: 16px;
+  flex-grow: 1;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.mui-top_app_bar_button_group{
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.mui-top_app_bar_button_group_icon_button_wrapper{
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

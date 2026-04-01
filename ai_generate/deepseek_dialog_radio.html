@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Design 单选对话框 - 精准动画</title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', 'Segoe UI', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        header {
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 2px;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            color: #008577;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #666;
+            margin-top: 15px;
+        }
+        
+        .card {
+            background: #ffffff;
+            border-radius: 2px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-top: 30px;
+            text-align: left;
+            border: 1px solid #eee;
+        }
+        
+        .card h2 {
+            color: #008577;
+            font-weight: 500;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .open-dialog-btn {
+            background: transparent;
+            color: #008577;
+            border: 1px solid #008577;
+            padding: 14px 28px;
+            font-size: 1rem;
+            border-radius: 2px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+            margin-top: 20px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .open-dialog-btn:hover {
+            background: rgba(0, 133, 119, 0.08);
+        }
+        
+        .open-dialog-btn:active {
+            background: rgba(0, 133, 119, 0.15);
+        }
+        
+        /* 遮罩层 */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* 对话框 */
+        .dialog {
+            background: white;
+            width: 90%;
+            max-width: 480px;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 16px 24px rgba(0, 0, 0, 0.3);
+            transform: scale(0.95);
+            opacity: 0;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .overlay.active .dialog {
+            transform: scale(1);
+            opacity: 1;
+        }
+        
+        /* 对话框标题 */
+        .dialog-header {
+            padding: 24px 24px 16px;
+            background: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+        }
+        
+        .dialog-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: rgba(0, 0, 0, 0.87);
+        }
+        
+        /* 对话框内容 */
+        .dialog-content {
+            padding: 0 24px 16px;
+            color: rgba(0, 0, 0, 0.6);
+        }
+        
+        .dialog-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            padding-top: 8px;
+            color: #666;
+        }
+        
+        /* 单选框组 */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 12px 0;
+        }
+        
+        .radio-item {
+            display: flex;
+            align-items: center;
+            height: 48px;
+            padding: 0 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .radio-item:hover {
+            background: rgba(0, 133, 119, 0.04);
+        }
+        
+        /* 高级动画单选按钮 */
+        .radio-icon-container {
+            position: relative;
+            width: 22px;
+            height: 22px;
+            margin-right: 16px;
+            flex-shrink: 0;
+            transform: scale(1);
+        }
+        
+        .radio-outer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 2px solid #757575;
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+        
+        .radio-inner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 12px;
+            height: 12px;
+            background: #008577;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+        }
+        
+        /* 选中状态 */
+        .radio-item.selected .radio-outer {
+            border-color: #008577;
+        }
+        
+        .radio-item.selected .radio-inner {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        /* 选中动画 */
+        .radio-item.selecting .radio-outer {
+            animation: select-outer 1s linear forwards;
+        }
+        
+        .radio-item.selecting .radio-inner {
+            animation: select-inner 1s linear forwards;
+        }
+        
+        .radio-item.selecting .radio-icon-container {
+            animation: scale-icon 1s linear forwards;
+        }
+        
+        /* 取消选中动画 */
+        .radio-item.deselecting .radio-outer {
+            animation: deselect-outer 1s linear forwards;
+        }
+        
+        .radio-item.deselecting .radio-inner {
+            animation: deselect-inner 1s linear forwards;
+        }
+        
+        .radio-item.deselecting .radio-icon-container {
+            animation: scale-icon 1s linear forwards;
+        }
+        
+        /* 选中动画关键帧 */
+        @keyframes select-outer {
+            0% {
+                border-width: 2px;
+                border-color: #757575;
+            }
+            15% {
+                border-width: 11px;
+                border-color: #008577;
+            }
+            30% {
+                border-width: 11px;
+                border-color: #008577;
+            }
+            45% {
+                border-width: 2px;
+                border-color: #008577;
+            }
+            100% {
+                border-width: 2px;
+                border-color: #008577;
+            }
+        }
+        
+        @keyframes select-inner {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            45% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+        
+        /* 取消选中动画关键帧 */
+        @keyframes deselect-outer {
+            0% {
+                border-width: 2px;
+                border-color: #008577;
+            }
+            15% {
+                border-width: 11px;
+                border-color: #757575;
+            }
+            30% {
+                border-width: 11px;
+                border-color: #757575;
+            }
+            45% {
+                border-width: 2px;
+                border-color: #757575;
+            }
+            100% {
+                border-width: 2px;
+                border-color: #757575;
+            }
+        }
+        
+        @keyframes deselect-inner {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            15% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+        }
+        
+        /* 缩放动画关键帧 */
+        @keyframes scale-icon {
+            0% { transform: scale(1); }
+            40% { transform: scale(0.9); }
+            100% { transform: scale(1); }
+        }
+        
+        .radio-label {
+            font-size: 1rem;
+            font-weight: 400;
+            color: rgba(0, 0, 0, 0.87);
+        }
+        
+        /* 对话框操作按钮 */
+        .dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            padding: 16px 24px;
+            background: white;
+            gap: 8px;
+            border-top: 1px solid rgba(0, 0, 0, 0.12);
+        }
+        
+        .dialog-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            min-width: 64px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: transparent;
+            color: #008577;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .dialog-btn:hover {
+            background: rgba(0, 133, 119, 0.08);
+        }
+        
+        .dialog-btn:active {
+            background: rgba(0, 133, 119, 0.15);
+        }
+        
+        /* 结果展示 */
+        .result {
+            margin-top: 30px;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 2px;
+            max-width: 600px;
+            margin: 30px auto 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .result h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            font-weight: 400;
+            color: #008577;
+        }
+        
+        .result-value {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: #333;
+            min-height: 36px;
+            transition: all 0.3s;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .dialog-content {
+                padding: 0 16px 16px;
+            }
+            
+            .dialog-actions {
+                padding: 12px 16px;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .open-dialog-btn {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+        }
+        
+        footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        .material-icons {
+            vertical-align: middle;
+            font-size: 1.2rem;
+        }
+        
+        .design-list {
+            padding-left: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .design-list li {
+            margin-bottom: 8px;
+            color: #555;
+            line-height: 1.5;
+        }
+        
+        /* 优化涟漪效果 */
+        .ripple {
+            position: absolute;
+            background: rgba(0, 133, 119, 0.15);
+            border-radius: 50%;
+            transform: scale(0);
+            animation: ripple 0.8s ease-out;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        .animation-info {
+            background: #f0f4f8;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .animation-diagram {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        
+        .keyframe {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .keyframe-value {
+            font-weight: bold;
+            color: #008577;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Material Design 单选对话框</h1>
+            <p class="subtitle">精准动画修复版 | 无回弹动画</p>
+        </header>
+        
+        <div class="card">
+            <h2><i class="material-icons">animation</i>修复的动画效果</h2>
+            <ul class="design-list">
+                <li>• <strong>移除了内部小圆圈的回弹动画</strong></li>
+                <li>• 内部小圆圈动画改为线性缩放（无额外效果）</li>
+                <li>• 第一段动画（圆环线宽变化）和第二段动画（小圆出现）无缝连接</li>
+                <li>• 缩放动画关键帧：0%:1.0 → 40%:0.9 → 100%:1.0</li>
+                <li>• 动画曲线：linear</li>
+            </ul>
+            
+            <div class="animation-diagram">
+                <div class="keyframe">
+                    <div class="keyframe-value">0%: scale(1)</div>
+                    <div>初始大小</div>
+                </div>
+                <div class="keyframe">
+                    <div class="keyframe-value">40%: scale(0.9)</div>
+                    <div>缩小到90%</div>
+                </div>
+                <div class="keyframe">
+                    <div class="keyframe-value">100%: scale(1)</div>
+                    <div>恢复原大小</div>
+                </div>
+            </div>
+            
+            <div class="animation-info">
+                <i class="material-icons">check_circle</i> 
+                内部小圆圈动画已修复为纯线性缩放，无回弹效果
+            </div>
+            
+            <button id="openDialog" class="open-dialog-btn">
+                <i class="material-icons">open_in_new</i>
+                打开对话框体验修复后的动画
+            </button>
+        </div>
+        
+        <div class="result">
+            <h3>当前选择：</h3>
+            <div id="resultValue" class="result-value">两者都接收</div>
+        </div>
+        
+        <footer>
+            <p>Material Design 规范实现 | 精准动画修复版</p>
+        </footer>
+    </div>
+    
+    <!-- 对话框 -->
+    <div class="overlay" id="overlay">
+        <div class="dialog">
+            <div class="dialog-header">
+                <h2 class="dialog-title">通知偏好设置</h2>
+            </div>
+            <div class="dialog-content">
+                <p class="dialog-text">请选择您希望接收通知的方式：</p>
+                
+                <div class="radio-group" id="radioGroup">
+                    <div class="radio-item" data-value="email">
+                        <div class="radio-icon-container">
+                            <div class="radio-outer"></div>
+                            <div class="radio-inner"></div>
+                        </div>
+                        <div class="radio-label">电子邮件</div>
+                    </div>
+                    
+                    <div class="radio-item" data-value="push">
+                        <div class="radio-icon-container">
+                            <div class="radio-outer"></div>
+                            <div class="radio-inner"></div>
+                        </div>
+                        <div class="radio-label">推送通知</div>
+                    </div>
+                    
+                    <div class="radio-item selected" data-value="both">
+                        <div class="radio-icon-container">
+                            <div class="radio-outer"></div>
+                            <div class="radio-inner"></div>
+                        </div>
+                        <div class="radio-label">两者都接收</div>
+                    </div>
+                    
+                    <div class="radio-item" data-value="none">
+                        <div class="radio-icon-container">
+                            <div class="radio-outer"></div>
+                            <div class="radio-inner"></div>
+                        </div>
+                        <div class="radio-label">不接收通知</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dialog-actions">
+                <button class="dialog-btn cancel-btn" id="cancelBtn">取消</button>
+                <button class="dialog-btn confirm-btn" id="confirmBtn">确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const overlay = document.getElementById('overlay');
+            const openDialogBtn = document.getElementById('openDialog');
+            const cancelBtn = document.getElementById('cancelBtn');
+            const confirmBtn = document.getElementById('confirmBtn');
+            const radioItems = document.querySelectorAll('.radio-item');
+            const resultValue = document.getElementById('resultValue');
+            
+            let selectedValue = 'both';
+            let animating = false;
+            
+            // 打开对话框
+            openDialogBtn.addEventListener('click', function(e) {
+                createRipple(e, this);
+                setTimeout(() => {
+                    overlay.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                }, 200);
+            });
+            
+            // 关闭对话框
+            function closeDialog() {
+                overlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+            
+            // 取消按钮
+            cancelBtn.addEventListener('click', function(e) {
+                createRipple(e, this);
+                setTimeout(closeDialog, 200);
+            });
+            
+            // 点击遮罩层关闭
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    closeDialog();
+                }
+            });
+            
+            // 单选框选择
+            radioItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    if (animating) return;
+                    if (this.classList.contains('selected')) return;
+                    
+                    createRipple(e, this);
+                    
+                    animating = true;
+                    const previouslySelected = document.querySelector('.radio-item.selected');
+                    
+                    // 取消之前选中的项目
+                    if (previouslySelected) {
+                        previouslySelected.classList.remove('selected');
+                        previouslySelected.classList.add('deselecting');
+                        
+                        setTimeout(() => {
+                            previouslySelected.classList.remove('deselecting');
+                        }, 1000);
+                    }
+                    
+                    // 设置当前选项为选择状态
+                    this.classList.add('selected', 'selecting');
+                    selectedValue = this.getAttribute('data-value');
+                    
+                    setTimeout(() => {
+                        this.classList.remove('selecting');
+                        animating = false;
+                    }, 1000);
+                });
+            });
+            
+            // 确认按钮
+            confirmBtn.addEventListener('click', function(e) {
+                createRipple(e, this);
+                
+                const options = {
+                    'email': '电子邮件',
+                    'push': '推送通知',
+                    'both': '两者都接收',
+                    'none': '不接收通知'
+                };
+                
+                resultValue.textContent = options[selectedValue];
+                
+                // 结果反馈动画
+                resultValue.style.transform = 'scale(1.1)';
+                resultValue.style.color = '#008577';
+                setTimeout(() => {
+                    resultValue.style.transform = 'scale(1)';
+                    resultValue.style.color = '#333';
+                }, 300);
+                
+                setTimeout(() => {
+                    closeDialog();
+                }, 300);
+            });
+            
+            // 创建涟漪效果
+            function createRipple(event, element) {
+                const ripple = document.createElement("span");
+                ripple.classList.add("ripple");
+                
+                const rect = element.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+                
+                ripple.style.width = ripple.style.height = `${size}px`;
+                ripple.style.left = `${x - size/2}px`;
+                ripple.style.top = `${y - size/2}px`;
+                
+                element.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 800);
+            }
+        });
+    </script>
+</body>
+</html>

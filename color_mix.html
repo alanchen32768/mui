@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+.card{
+  height: 100px;
+  width: 200px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+}
+
+.red{
+  background-color: #FFAA55;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+.blue{
+  background-color: #55AAFF;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.red_filter{
+  background-color: #FFAA5580;
+  width: 50px;
+  height: 50px;
+}
+
+.blue_filter{
+  background-color: #55AAFF80;
+  width: 50px;
+  height: 50px;
+}
+
+.test_div{
+  position: relative; 
+  left: 50px;
+  top: -50px;
+  box-shadow: var(--mui-elevation_1);
+  background-color: transparent;
+}
+
+</style>
+
+<div class="component">
+Hello, MUI!
+</div>
+
+<div class="card">
+  <div class="red">
+    <div class="blue_filter"></div>
+  </div>
+  <div class="blue">
+    <div class="red_filter"></div>
+  </div>
+</div>
+
+<div class="test_div">1</div>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+</script>
+  </body>
+</html>

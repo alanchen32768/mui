@@ -1,0 +1,417 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+
+body{
+  --mui-animator_duration_scale: 1 !important;
+}
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.mui-popup_menu{
+  position: fixed;
+  left: 4px;
+  top: 62px;
+  /* width: 92px; */
+
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left top;
+  z-index: 1000;
+}
+
+
+
+.mui-popup_menu_clip{
+  background-color: var(--mui-color_background);
+  border-radius: 2px;
+  position: relative;
+  /* width: 100%; */
+  height: 100%;
+  overflow: hidden;
+}
+
+/*关菜单 0.3s opacity*/
+
+.mui-popup_menu_clip.mui-elevation{
+  --elevation: 16;
+}
+
+.mui-popup_menu_box{
+  position: relative;
+
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.25s * var(--mui-animator_duration_scale));
+  /*left: 50%;
+  top: 50%;
+  width: fit-content;
+  height: fit-content; */
+  /* width: 92px;
+  height: 144px; */
+}
+
+.mui-popup_menu_item{
+  padding: 0 16px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.mui-popup_menu_item_text{
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+.mui-popup_menu_show{
+  pointer-events: unset;
+
+  opacity: 1;
+
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.25s * var(--mui-animator_duration_scale)), 
+              opacity cubic-bezier(0.4, 0, 1, 1) calc(0.1s * var(--mui-animator_duration_scale));
+}
+
+
+.mui-overlay{
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+
+  pointer-events: none;
+  opacity: 0;
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.25s * var(--mui-animator_duration_scale));
+}
+
+.mui-overlay_show{
+  pointer-events: unset;
+  opacity: 1;
+}
+
+
+
+</style>
+
+<div class="mui-top_app_bar mui-elevation">
+  <label class="mui-top_app_bar_icon_button_wrapper mui-ripple_dispatcher">
+    <button onclick="javascript:window.history.back()" class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+      <span class="material-icons mui-icon">arrow_back</span>
+    </button>
+  </label>
+
+  <div class="mui-top_app_bar_title">PopupMenu</div>
+
+  <div class="mui-top_app_bar_button_group">
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+        <span class="material-icons mui-icon">undo</span>
+      </button>
+    </label>
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+        <span class="material-icons mui-icon">search</span>
+      </button>
+    </label>
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded mui-popup_menu_dispatcher" translate="no">
+        <span class="material-icons mui-icon">more_vert</span>
+      </button>
+    </label>
+  </div>
+</div>
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-ripple mui-elevation mui-popup_menu_dispatcher" id="myPopupMenuDispatcher">PopupMenu</button>
+</label>
+
+<div class="mui-overlay" id="overlay"></div>
+
+<div class="mui-popup_menu">
+  <div class="mui-popup_menu_clip mui-elevation">
+    <div class="mui-popup_menu_box">
+
+      <div class="mui-popup_menu_item mui-ripple">
+        <div class="mui-popup_menu_item_text">原生实现</div>
+      </div>
+
+      <div class="mui-popup_menu_item mui-ripple">
+        <div class="mui-popup_menu_item_text">原生实现</div>
+      </div>
+
+      <div class="mui-popup_menu_item mui-ripple">
+        <div class="mui-popup_menu_item_text">原生实现</div>
+      </div>
+
+
+
+    </div>
+  </div>
+</div>
+
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+
+
+var myPopupMenuDispatcher = document.querySelector('#myPopupMenuDispatcher')
+
+var overlay = document.querySelector('#overlay')
+
+myPopupMenuDispatcher.mui = {}
+myPopupMenuDispatcher.mui.popupMenuDispatcher = {}
+myPopupMenuDispatcher.mui.popupMenuDispatcher.items = [
+  'html', 'css', 'js', 'androidlayout', 'style', 'java', 'python'
+]
+
+myPopupMenuDispatcher.addEventListener('click', function(){
+  mui.toast('clicked!')
+})
+
+
+mui.Rect = Rect = function Rect(params){
+  if(!new.target){
+    throw new Error("Missing new");
+  }
+
+  Object.defineProperty(this, 'left', {
+    get: function() { return this._left; },
+    set: function(value) {
+      this._left = value;
+      this._right = this._left + this_width;
+    },
+    enumerable: true
+  });
+
+  Object.defineProperty(this, 'right', {
+    get: function() { return this._right; },
+    set: function(value) {
+      this._right = value;
+      this._left = this._right - this._width;
+    },
+    enumerable: true
+  });
+  
+  Object.defineProperty(this, 'width', {
+    get: function() { return this._width; },
+    set: function(value) {
+      var center = (this._left + this._right) / 2;
+      this._left = centerX - (value / 2);
+      this._right = centerX + (value / 2);
+    },
+    enumerable: true
+  });
+
+  Object.defineProperty(this, 'x', {
+    get: function() { return this.left; },
+    set: function(value) {
+      this.left = value;
+    },
+    enumerable: true
+  });
+  
+  // div
+  
+  Object.defineProperty(this, 'top', {
+    get: function() { return this._top; },
+    set: function(value) {
+      this._top = value;
+      this._bottom = this._top + this_height;
+    },
+    enumerable: true
+  });
+
+  Object.defineProperty(this, 'bottom', {
+    get: function() { return this._bottom; },
+    set: function(value) {
+      this._bottom = value;
+      this._top = this._bottom - this._height;
+    },
+    enumerable: true
+  });
+  
+  Object.defineProperty(this, 'height', {
+    get: function() { return this._height; },
+    set: function(value) {
+      var center = (this._top + this._bottom) / 2;
+      this._top = centerX - (value / 2);
+      this._bottom = centerX + (value / 2);
+    },
+    enumerable: true
+  });
+
+  Object.defineProperty(this, 'y', {
+    get: function() { return this.top; },
+    set: function(value) {
+      this.top = value;
+    },
+    enumerable: true
+  });
+  
+  this.init(params)
+}
+
+Rect.prototype.init = function init(params){
+  function defineUnenumerableVariable(obj, name){
+    var value;
+    Object.defineProperty(obj, name, {
+      get: function() { return value },
+      set: function(v) {return value = v},
+      enumerable: false
+    });
+  }
+  ['_left', '_right', '_width', '_top', '_bottom', '_height']
+      .map((i)=>{defineUnenumerableVariable(this, i)});
+
+  if(!params){
+    throw new Error('missing argument(s)');
+  }
+
+  this._left = params.x !== undefined ? params.x : params.left;
+  this._right = params.right;
+  this._width = params.width;
+
+  this._top = params.y !== undefined ? params.y : params.top;
+  this._bottom = params.bottom;
+  this._height = params.height;
+  
+  
+  
+  // 水平方向计算
+  if (this._left !== undefined && this._width !== undefined && this._right !== undefined) {
+    // 所有三个参数都提供，不需要计算（但可以添加一致性检查）
+  } else if (this._left !== undefined && this._right !== undefined) {
+    this._width = this._right - this._left;
+  } else if (this._left !== undefined && this._width !== undefined) {
+    this._right = this._left + this._width;  // 修复：使用加法而不是减法
+  } else if (this._right !== undefined && this._width !== undefined) {
+    this._left = this._right - this._width;
+  } else {
+    throw new Error('missing argument(s) for horizontal dimensions');
+  }
+
+  // 垂直方向计算
+  if (this._top !== undefined && this._height !== undefined && this._bottom !== undefined) {
+    // 所有三个参数都提供
+  } else if (this._top !== undefined && this._bottom !== undefined) {
+    this._height = this._bottom - this._top;
+  } else if (this._top !== undefined && this._height !== undefined) {
+    this._bottom = this._top + this._height;  // 修复：使用加法而不是减法
+  } else if (this._bottom !== undefined && this._height !== undefined) {
+    this._top = this._bottom - this._height;
+  } else {
+    throw new Error('missing argument(s) for vertical dimensions');
+  }
+  
+}
+
+window.a = new Rect(myPopupMenuDispatcher.getBoundingClientRect())
+
+console.log(a)
+
+
+document.body.addEventListener("click", (ev)=>{
+  let dispatcher;
+  if(!(dispatcher = ev.target.closest(".mui-popup_menu_dispatcher"))){
+    return
+  };
+  console.log('dispatch')
+
+  mui.openPopupMenu(myPopupMenuDispatcher.mui.popupMenuDispatcher.items, 
+    { from: myPopupMenuDispatcher })
+  
+  ev.preventDefault()
+}, { passive: false })
+
+
+
+mui.openPopupMenu = function(items, options){
+  var popupMenu = mui.fn.textToElement(`
+<div class="mui-popup_menu">
+  <div class="mui-popup_menu_clip mui-elevation">
+    <div class="mui-popup_menu_box">
+    </div>
+  </div>
+</div>
+`)
+  var popupMenuBox = popupMenu.querySelector('.mui-popup_menu_box')
+
+  items.forEach((i)=>{
+    let element = mui.fn.textToElement(`
+<div class="mui-popup_menu_item mui-ripple">
+  <div class="mui-popup_menu_item_text"></div>
+</div>
+`)
+    element.querySelector('.mui-popup_menu_item_text').textContent = i;
+    popupMenuBox.append(element)
+  })
+
+  var fromRect = new Rect({left: 0, top: 0, width: 0, height: 0});
+
+  if(0 && options.from instanceof HTMLElement){
+    fromRect = options.from.getBoundingClientRect()
+  }
+
+  console.log(fromRect)
+  
+  /* var popupMenu = document.querySelector('.mui-popup_menu')
+  var popupMenuBox = popupMenu.querySelector('.mui-popup_menu_box')
+  */
+  function setRect(element, rect, containPos){
+    if(rect){
+      if(containPos){
+        element.style.left = rect.left + 'px';
+        element.style.top = rect.top + 'px';
+      }
+      element.style.width = rect.width + 'px';
+      element.style.height = rect.height + 'px';
+    }else{
+      mui.fn.setStyles(element, {
+        left: null, top: null, width: null, height: null
+      })
+    }
+  }
+  
+  overlay.classList.toggle('mui-overlay_show')
+  
+  overlay.insertAdjacentElement('afterend', popupMenu)
+
+  var autoRect = popupMenu.getBoundingClientRect()
+
+  // setRect(popupMenu, fromRect, true)
+
+  setRect(popupMenu, fromRect, true)
+  setRect(popupMenuBox, autoRect)
+
+  popupMenu.offsetHeight
+  
+  setRect(popupMenu, autoRect, true)
+  
+  popupMenu.classList.add('mui-popup_menu_show')
+}
+
+  
+</script>
+  </body>
+</html>

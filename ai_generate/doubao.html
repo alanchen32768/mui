@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Design 对话框</title>
+  <style>
+    /* 基础样式 */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+      background-color: #f5f5f5;
+      color: rgba(0, 0, 0, 0.87);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    /* 按钮样式 */
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.0892857143em;
+      padding: 0 16px;
+      height: 36px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      background: transparent;
+      color: #1976D2;
+      transition: background-color 0.2s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    button:hover {
+      background-color: rgba(25, 118, 210, 0.08);
+    }
+    
+    button:active {
+      background-color: rgba(25, 118, 210, 0.16);
+    }
+    
+    button.primary {
+      background-color: #1976D2;
+      color: white;
+    }
+    
+    button.primary:hover {
+      background-color: #1565C0;
+      box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
+    }
+    
+    button.primary:active {
+      box-shadow: 0 5px 5px -3px rgba(0, 0, 0, 0.2), 0 8px 10px 1px rgba(0, 0, 0, 0.14), 0 3px 14px 2px rgba(0, 0, 0, 0.12);
+    }
+    
+    /* 波纹效果 */
+    .ripple-effect {
+      position: absolute;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.3);
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+    }
+    
+    @keyframes ripple {
+      to {
+        transform: scale(2.5);
+        opacity: 0;
+      }
+    }
+    
+    /* 对话框样式 */
+    .dialog-container {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(0, 0, 0.2, 1);
+    }
+    
+    .dialog-container.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .dialog {
+      background-color: white;
+      border-radius: 4px;
+      box-shadow: 0 11px 15px -7px rgba(0, 0, 0, 0.2), 0 24px 38px 3px rgba(0, 0, 0, 0.14), 0 9px 46px 8px rgba(0, 0, 0, 0.12);
+      max-width: 560px;
+      width: 100%;
+      margin: 24px;
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0, 0, 0.2, 1);
+    }
+    
+    .dialog-container.open .dialog {
+      transform: scale(1);
+    }
+    
+    .dialog-title {
+      padding: 24px 24px 20px;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    
+    .dialog-content {
+      padding: 0 24px 24px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+    
+    .dialog-actions {
+      padding: 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    
+    /* 单选框样式 */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    
+    .radio-container {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      padding-left: 28px;
+    }
+    
+    .radio-input {
+      position: absolute;
+      opacity: 0;
+      cursor: pointer;
+    }
+    
+    .radio-checkmark {
+      position: absolute;
+      left: 0;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(0, 0, 0, 0.54);
+      transition: all 0.2s;
+    }
+    
+    .radio-container:hover .radio-checkmark {
+      border-color: #1976D2;
+    }
+    
+    .radio-input:checked ~ .radio-checkmark {
+      border-color: #1976D2;
+    }
+    
+    .radio-checkmark:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #1976D2;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    
+    .radio-input:checked ~ .radio-checkmark:after {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 600px) {
+      .dialog {
+        max-width: calc(100% - 48px);
+        margin: 24px 16px;
+      }
+      
+      .dialog-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      
+      .dialog-actions button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="openDialogBtn" class="primary">
+    打开对话框
+  </button>
+
+  <div id="dialogContainer" class="dialog-container">
+    <div class="dialog">
+      <div class="dialog-title">选择偏好</div>
+      <div class="dialog-content">
+        <p>请选择您的首选联系方式：</p>
+        <div class="radio-group">
+          <label class="radio-container">
+            <input type="radio" class="radio-input" name="contact" value="email" checked>
+            <span class="radio-checkmark"></span>
+            <span>电子邮件</span>
+          </label>
+          <label class="radio-container">
+            <input type="radio" class="radio-input" name="contact" value="phone">
+            <span class="radio-checkmark"></span>
+            <span>电话</span>
+          </label>
+          <label class="radio-container">
+            <input type="radio" class="radio-input" name="contact" value="sms">
+            <span class="radio-checkmark"></span>
+            <span>短信</span>
+          </label>
+          <label class="radio-container">
+            <input type="radio" class="radio-input" name="contact" value="push">
+            <span class="radio-checkmark"></span>
+            <span>推送通知</span>
+          </label>
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button id="cancelBtn">取消</button>
+        <button id="confirmBtn" class="primary">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 获取DOM元素
+    const dialogContainer = document.getElementById('dialogContainer');
+    const openDialogBtn = document.getElementById('openDialogBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const dialog = dialogContainer.querySelector('.dialog');
+    
+    // 添加按钮波纹效果
+    function createRipple(event) {
+      const button = event.currentTarget;
+      const circle = document.createElement('span');
+      const diameter = Math.max(button.clientWidth, button.clientHeight);
+      const radius = diameter / 2;
+      
+      circle.style.width = circle.style.height = `${diameter}px`;
+      circle.style.left = `${event.clientX - button.getBoundingClientRect().left - radius}px`;
+      circle.style.top = `${event.clientY - button.getBoundingClientRect().top - radius}px`;
+      circle.classList.add('ripple-effect');
+      
+      const ripple = button.getElementsByClassName('ripple-effect')[0];
+      if (ripple) {
+        ripple.remove();
+      }
+      
+      button.appendChild(circle);
+    }
+    
+    document.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', createRipple);
+    });
+    
+    // 打开对话框
+    openDialogBtn.addEventListener('click', () => {
+      dialogContainer.classList.add('open');
+      // 防止背景滚动
+      document.body.style.overflow = 'hidden';
+    });
+    
+    // 关闭对话框
+    function closeDialog() {
+      dialogContainer.classList.remove('open');
+      // 恢复背景滚动
+      document.body.style.overflow = '';
+    }
+    
+    cancelBtn.addEventListener('click', closeDialog);
+    confirmBtn.addEventListener('click', () => {
+      // 获取选中的单选框值
+      const selectedOption = document.querySelector('input[name="contact"]:checked').value;
+      console.log('选中的选项:', selectedOption);
+      closeDialog();
+    });
+    
+    // 点击对话框外部关闭
+    dialogContainer.addEventListener('click', (e) => {
+      if (e.target === dialogContainer) {
+        closeDialog();
+      }
+    });
+    
+    // 按ESC键关闭对话框
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dialogContainer.classList.contains('open')) {
+        closeDialog();
+      }
+    });
+  </script>
+</body>
+</html>
+    

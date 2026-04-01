@@ -1,0 +1,87 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+</style>
+
+<div class="component">
+Hello, MUI!
+</div>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+  /* 
+   ==================================================
+   ********** 方向计算 **********
+   ==================================================
+  */
+
+  /**
+   * 计算从 A 点到 B 点的方向角度
+   * @param {number} ax - A 点的 x 坐标
+   * @param {number} ay - A 点的 y 坐标
+   * @param {number} bx - B 点的 x 坐标
+   * @param {number} by - B 点的 y 坐标
+   * @param {boolean} [isScreenCoord=true] - 是否为屏幕坐标系 (y 轴向下), 默认 true
+   * @returns {number} 角度 (0° 到 360°), 0° 表示正右方, 顺时针增加
+   */
+  function calculateDirection(ax, ay, bx, by, isScreenCoord = true) {
+    // 计算坐标差值
+    const dx = bx - ax;
+    const dy = by - ay;
+
+    // 处理屏幕坐标系 (y 轴向下)
+    const adjustedDy = isScreenCoord ? -dy : dy;
+
+    // 使用 atan2 计算弧度 (结果范围: -π 到 π)
+    const radians = Math.atan2(adjustedDy, dx);
+
+    // 将弧度转换为角度 (范围: -180° 到 180°)
+    let degrees = radians * (180 / Math.PI);
+
+    // 转换为 0° - 360° 范围
+    if (degrees < 0) degrees += 360;
+
+    return degrees;
+  }
+
+  // 使用示例
+  const A = {
+    x: 0,
+    y: 0
+  };
+  const B = {
+    x: 100,
+    y: 100
+  };
+
+  // 屏幕坐标系计算 (y 轴向下)
+  const screenAngle = calculateDirection(A.x, A.y, B.x, B.y);
+  console.log(`屏幕坐标系角度: ${screenAngle.toFixed(2)}°`); // 315.00°
+
+  // 数学坐标系计算 (y 轴向上)
+  const mathAngle = calculateDirection(A.x, A.y, B.x, B.y, false);
+  console.log(`数学坐标系角度: ${mathAngle.toFixed(2)}°`); // 45.00°
+
+
+</script>
+  </body>
+</html>

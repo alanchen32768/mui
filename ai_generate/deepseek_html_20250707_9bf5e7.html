@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多对话框系统 - 共享遮罩层</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            text-align: center;
+            margin: 30px 0 40px;
+            max-width: 900px;
+        }
+        
+        .header h1 {
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.4rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+        
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            padding: 18px;
+            width: 220px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ffcc00;
+        }
+        
+        .feature h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1300px;
+            margin-top: 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 15px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            padding: 30px;
+            width: 320px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            color: #2c3e50;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+            background: white;
+        }
+        
+        .card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            color: #2575fc;
+        }
+        
+        .card p {
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            color: #34495e;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #3498db, #2575fc);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 15px rgba(37, 117, 252, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(37, 117, 252, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        /* 遮罩层样式 */
+        .mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: none;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+        
+        /* 对话框样式 */
+        .dialog {
+            position: fixed;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            min-width: 380px;
+            max-width: 90%;
+            z-index: 1001;
+            display: none;
+            animation: fadeIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .dialog-header {
+            padding: 22px;
+            background: linear-gradient(to right, #3498db, #2575fc);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .dialog-header h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+        
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg);
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .dialog-body {
+            padding: 28px;
+            line-height: 1.7;
+            color: #34495e;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .dialog-body p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .dialog-footer {
+            padding: 20px 28px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .footer-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 1.05rem;
+        }
+        
+        .primary {
+            background: linear-gradient(to right, #3498db, #2575fc);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.3);
+        }
+        
+        .primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .secondary {
+            background: transparent;
+            border: 1px solid #ddd;
+            color: #7f8c8d;
+        }
+        
+        .secondary:hover {
+            background: #f9f9f9;
+        }
+        
+        .dialog-counter {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            z-index: 1002;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .counter-icon {
+            font-size: 1.4rem;
+            color: #ffcc00;
+        }
+        
+        .dialog-stack {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            z-index: 1002;
+            max-width: 300px;
+        }
+        
+        .stack-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #ffcc00;
+            font-size: 1.1rem;
+        }
+        
+        .stack-list {
+            list-style-type: none;
+        }
+        
+        .stack-item {
+            padding: 5px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .stack-close {
+            color: #ff6b6b;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .card {
+                width: 90%;
+            }
+            
+            .dialog {
+                min-width: 300px;
+                width: 90%;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-window-restore"></i> 多对话框系统</h1>
+        <p>此系统展示了同时弹出多个对话框的功能，所有对话框共享同一个遮罩层。每个对话框可以独立操作和关闭，当所有对话框都关闭时，遮罩层会自动隐藏。</p>
+        
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-layer-group"></i>
+                <h3>共享遮罩层</h3>
+                <p>所有对话框共用一层遮罩</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-windows"></i>
+                <h3>多对话框</h3>
+                <p>可同时打开多个对话框</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-mouse-pointer"></i>
+                <h3>交互友好</h3>
+                <p>支持拖动、ESC关闭</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h2><i class="fas fa-user"></i> 用户信息</h2>
+            <p>查看和编辑您的个人资料信息，包括姓名、联系方式和偏好设置。</p>
+            <button class="btn" onclick="openDialog('userDialog')">打开用户对话框</button>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-cog"></i> 设置选项</h2>
+            <p>配置系统设置、通知选项和隐私偏好。自定义您的体验以满足您的需求。</p>
+            <button class="btn" onclick="openDialog('settingsDialog')">打开设置对话框</button>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-bell"></i> 通知中心</h2>
+            <p>查看所有系统通知、警报和消息。管理您的通知设置以保持最新状态。</p>
+            <button class="btn" onclick="openDialog('notificationsDialog')">打开通知对话框</button>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-question-circle"></i> 帮助中心</h2>
+            <p>获取使用指南、常见问题解答和联系支持团队的方式。我们随时为您提供帮助。</p>
+            <button class="btn" onclick="openDialog('helpDialog')">打开帮助对话框</button>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-shopping-cart"></i> 购物车</h2>
+            <p>查看您已选择的商品，管理购物车内容并进行结算。</p>
+            <button class="btn" onclick="openDialog('cartDialog')">打开购物车对话框</button>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-history"></i> 历史记录</h2>
+            <p>查看您的活动历史、浏览记录和最近操作。</p>
+            <button class="btn" onclick="openDialog('historyDialog')">打开历史对话框</button>
+        </div>
+    </div>
+    
+    <div class="dialog-counter" id="dialogCounter">
+        <i class="fas fa-layer-group counter-icon"></i>
+        <span>当前打开对话框: <span id="dialogCount">0</span></span>
+    </div>
+    
+    <div class="dialog-stack" id="dialogStack" style="display: none;">
+        <div class="stack-title">已打开的对话框:</div>
+        <ul class="stack-list" id="stackList"></ul>
+    </div>
+    
+    <!-- 遮罩层 -->
+    <div class="mask" id="mask"></div>
+    
+    <!-- 对话框模板 -->
+    <div class="dialog" id="userDialog">
+        <div class="dialog-header">
+            <h3><i class="fas fa-user"></i> 用户信息</h3>
+            <button class="close-btn" onclick="closeDialog('userDialog')">×</button>
+        </div>
+        <div class="dialog-body">
+            <p>在这里查看和编辑您的个人资料信息。</p>
+            <p><strong>姓名:</strong> 张明</p>
+            <p><strong>邮箱:</strong> zhangming@example.com</p>
+            <p><strong>会员状态:</strong> 高级会员 (有效期至2024-12-31)</p>
+            <p><strong>上次登录:</strong> 2023-10-15 14:30</p>
+            <p><strong>账户安全:</strong> <span style="color: #27ae60;">高</span></p>
+        </div>
+        <div class="dialog-footer">
+            <button class="footer-btn secondary" onclick="closeDialog('userDialog')">取消</button>
+            <button class="footer-btn primary" onclick="alert('用户信息已保存！');closeDialog('userDialog')">保存更改</button>
+        </div>
+    </div>
+    
+    <div class="dialog" id="settingsDialog">
+        <div class="dialog-header">
+            <h3><i class="fas fa-cog"></i> 系统设置</h3>
+            <button class="close-btn" onclick="closeDialog('settingsDialog')">×</button>
+        </div>
+        <div class="dialog-body">
+            <p>配置您的系统设置：</p>
+            <div style="margin: 20px 0;">
+                <div style="margin-bottom: 15px;">
+                    <label><input type="checkbox" checked> 启用通知</label>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label><input type="checkbox"> 深色模式</label>
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <label><input type="checkbox" checked> 自动更新</label>
+                </div>
+            </div>
+            <p>语言偏好:</p>
+            <select style="width: 100%; padding: 10px; margin: 10px 0 20px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem;">
+                <option>简体中文</option>
+                <option>English</option>
+                <option>Español</option>
+                <option>Français</option>
+            </select>
+        </div>
+        <div class="dialog-footer">
+            <button class="footer-btn secondary" onclick="closeDialog('settingsDialog')">取消</button>
+            <button class="footer-btn primary" onclick="alert('系统设置已保存！');closeDialog('settingsDialog')">应用更改</button>
+        </div>
+    </div>
+    
+    <div class="dialog" id="notificationsDialog">
+        <div class="dialog-header">
+            <h3><i class="fas fa-bell"></i> 通知中心</h3>
+            <button class="close-btn" onclick="closeDialog('notificationsDialog')">×</button>
+        </div>
+        <div class="dialog-body">
+            <div style="border-bottom: 1px solid #eee; padding: 12px 0;">
+                <p><strong><i class="fas fa-sync-alt" style="color: #3498db;"></i> 系统更新</strong> - 新版本已可用 (今天)</p>
+                <p style="color: #7f8c8d; font-size: 0.95rem; margin-top: 5px;">我们发布了新功能，请尽快更新以获取最佳体验。</p>
+            </div>
+            <div style="border-bottom: 1px solid #eee; padding: 12px 0;">
+                <p><strong><i class="fas fa-user-plus" style="color: #e74c3c;"></i> 好友请求</strong> - 李明想添加您为好友 (昨天)</p>
+                <p style="color: #7f8c8d; font-size: 0.95rem; margin-top: 5px;">您有新的好友请求等待处理。</p>
+            </div>
+            <div style="border-bottom: 1px solid #eee; padding: 12px 0;">
+                <p><strong><i class="fas fa-tag" style="color: #9b59b6;"></i> 促销活动</strong> - 限时优惠 (3天前)</p>
+                <p style="color: #7f8c8d; font-size: 0.95rem; margin-top: 5px;">会员专享折扣，最高可享7折优惠。</p>
+            </div>
+            <div style="padding: 12px 0;">
+                <p><strong><i class="fas fa-calendar-check" style="color: #2ecc71;"></i> 活动提醒</strong> - 线上会议 (1周前)</p>
+                <p style="color: #7f8c8d; font-size: 0.95rem; margin-top: 5px;">您有一个即将开始的线上会议。</p>
+            </div>
+        </div>
+        <div class="dialog-footer">
+            <button class="footer-btn primary" onclick="closeDialog('notificationsDialog')">全部标记为已读</button>
+        </div>
+    </div>
+    
+    <div class="dialog" id="helpDialog">
+        <div class="dialog-header">
+            <h3><i class="fas fa-question-circle"></i> 帮助中心</h3>
+            <button class="close-btn" onclick="closeDialog('helpDialog')">×</button>
+        </div>
+        <div class="dialog-body">
+            <p>常见问题：</p>
+            <ul style="margin: 20px 0 20px 25px;">
+                <li style="margin-bottom: 15px; padding-left: 5px;">如何重置密码？</li>
+                <li style="margin-bottom: 15px; padding-left: 5px;">如何升级会员计划？</li>
+                <li style="margin-bottom: 15px; padding-left: 5px;">如何联系客服支持？</li>
+                <li style="margin-bottom: 15px; padding-left: 5px;">如何管理通知设置？</li>
+                <li style="padding-left: 5px;">如何导出我的数据？</li>
+            </ul>
+            <p>如需进一步帮助，请联系我们的支持团队：</p>
+            <div style="margin-top: 20px; background: #f9f9f9; padding: 15px; border-radius: 8px;">
+                <p style="margin-bottom: 10px;"><strong><i class="fas fa-envelope"></i> 邮箱:</strong> support@example.com</p>
+                <p style="margin-bottom: 10px;"><strong><i class="fas fa-phone"></i> 电话:</strong> 400-123-4567</p>
+                <p><strong><i class="fas fa-clock"></i> 工作时间:</strong> 周一至周五 9:00-18:00</p>
+            </div>
+        </div>
+        <div class="dialog-footer">
+            <button class="footer-btn primary" onclick="closeDialog('helpDialog')">确认</button>
+        </div>
+    </div>
+    
+    <div class="dialog" id="cartDialog">
+        <div class="dialog-header">
+            <h3><i class="fas fa-shopping-cart"></i> 购物车</h3>
+            <button class="close-btn" onclick="closeDialog('cartDialog')">×</button>
+        </div>
+        <div class="dialog-body">
+            <p>您的购物车中有以下商品：</p>
+            <div style="margin: 20px 0;">
+                <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                    <div>无线耳机 (x1)</div>
+                    <div>¥299.00</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee;">
+                    <div>智能手机支架 (x2)</div>
+                    <div>¥59.00</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding: 10px 0;">
+                    <div>USB-C 数据线 (x1)</div>
+                    <div>¥89.00</div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem; margin-top: 20px; padding-top: 15px; border-top: 2px solid #eee;">
+                <div>总计:</div>
+                <div>¥447.00</div>
+            </div>
+        </div>
+        <div class="dialog-footer">
+            <button class="footer-btn secondary" onclick="closeDialog('cartDialog')">继续购物</button>
+            <button class="footer-btn primary" onclick="alert('订单已提交！');closeDialog('cartDialog')">结算</button>
+        </div>
+    </div>
+    
+    <div class="dialog" id="historyDialog">
+        <div class="dialog-header">
+            <h3><i class="fas fa-history"></i> 历史记录</h3>
+            <button class="close-btn" onclick="closeDialog('historyDialog')">×</button>
+        </div>
+        <div class="dialog-body">
+            <p>您的最近活动：</p>
+            <div style="margin-top: 20px;">
+                <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                    <p><strong>今天 10:30</strong></p>
+                    <p>查看了用户设置</p>
+                </div>
+                <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                    <p><strong>昨天 15:22</strong></p>
+                    <p>添加了商品到购物车</p>
+                </div>
+                <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+                    <p><strong>2023-10-12</strong></p>
+                    <p>修改了个人资料信息</p>
+                </div>
+                <div>
+                    <p><strong>2023-10-08</strong></p>
+                    <p>更新了系统设置</p>
+                </div>
+            </div>
+        </div>
+        <div class="dialog-footer">
+            <button class="footer-btn secondary">清除历史</button>
+            <button class="footer-btn primary" onclick="closeDialog('historyDialog')">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 管理对话框状态
+        const dialogs = {};
+        let dialogZIndex = 1001;
+        let openDialogCount = 0;
+        
+        // 初始化对话框位置
+        document.querySelectorAll('.dialog').forEach(dialog => {
+            dialogs[dialog.id] = {
+                element: dialog,
+                isOpen: false
+            };
+            
+            // 添加拖动功能
+            addDragFunctionality(dialog);
+        });
+        
+        // 打开对话框函数
+        function openDialog(dialogId) {
+            const mask = document.getElementById('mask');
+            const dialog = document.getElementById(dialogId);
+            
+            // 显示遮罩层（如果尚未显示）
+            if (openDialogCount === 0) {
+                mask.style.display = 'block';
+            }
+            
+            // 显示对话框
+            dialog.style.display = 'block';
+            
+            // 设置对话框z-index，确保它在最前面
+            dialogZIndex += 2;
+            dialog.style.zIndex = dialogZIndex;
+            
+            // 更新对话框状态
+            dialogs[dialogId].isOpen = true;
+            openDialogCount++;
+            updateDialogCounter();
+            updateDialogStack();
+            
+            // 居中显示对话框（仅当首次打开时）
+            if (!dialogs[dialogId].hasPositioned) {
+                centerDialog(dialog);
+                dialogs[dialogId].hasPositioned = true;
+            }
+        }
+        
+        // 关闭对话框函数
+        function closeDialog(dialogId) {
+            const dialog = document.getElementById(dialogId);
+            const mask = document.getElementById('mask');
+            
+            // 隐藏对话框
+            dialog.style.display = 'none';
+            
+            // 更新对话框状态
+            dialogs[dialogId].isOpen = false;
+            openDialogCount--;
+            updateDialogCounter();
+            updateDialogStack();
+            
+            // 如果没有打开的对话框，则隐藏遮罩层
+            if (openDialogCount === 0) {
+                mask.style.display = 'none';
+            }
+        }
+        
+        // 居中对话框
+        function centerDialog(dialog) {
+            const winWidth = window.innerWidth;
+            const winHeight = window.innerHeight;
+            const dialogWidth = dialog.offsetWidth;
+            const dialogHeight = dialog.offsetHeight;
+            
+            dialog.style.top = `${Math.max(30, (winHeight - dialogHeight) / 2)}px`;
+            dialog.style.left = `${Math.max(30, (winWidth - dialogWidth) / 2)}px`;
+        }
+        
+        // 更新对话框计数器
+        function updateDialogCounter() {
+            const countElement = document.getElementById('dialogCount');
+            countElement.textContent = openDialogCount;
+        }
+        
+        // 更新对话框堆栈显示
+        function updateDialogStack() {
+            const stackElement = document.getElementById('dialogStack');
+            const stackList = document.getElementById('stackList');
+            
+            if (openDialogCount > 0) {
+                stackElement.style.display = 'block';
+                stackList.innerHTML = '';
+                
+                for (const dialogId in dialogs) {
+                    if (dialogs[dialogId].isOpen) {
+                        const li = document.createElement('li');
+                        li.className = 'stack-item';
+                        
+                        const title = dialogId.replace('Dialog', '');
+                        li.innerHTML = `<span>${title}</span> 
+                                        <span class="stack-close" onclick="closeDialog('${dialogId}')">
+                                            <i class="fas fa-times"></i>
+                                        </span>`;
+                        
+                        stackList.appendChild(li);
+                    }
+                }
+            } else {
+                stackElement.style.display = 'none';
+            }
+        }
+        
+        // 添加对话框拖动功能
+        function addDragFunctionality(dialog) {
+            const header = dialog.querySelector('.dialog-header');
+            let isDragging = false;
+            let currentX, currentY, initialX, initialY;
+            let xOffset = 0, yOffset = 0;
+            
+            header.addEventListener('mousedown', dragStart);
+            document.addEventListener('mouseup', dragEnd);
+            document.addEventListener('mousemove', drag);
+            
+            function dragStart(e) {
+                initialX = e.clientX - xOffset;
+                initialY = e.clientY - yOffset;
+                
+                if (e.target === header || e.target.closest('.dialog-header')) {
+                    isDragging = true;
+                    
+                    // 将当前对话框置于最前面
+                    dialogZIndex += 2;
+                    dialog.style.zIndex = dialogZIndex;
+                }
+            }
+            
+            function dragEnd() {
+                initialX = currentX;
+                initialY = currentY;
+                isDragging = false;
+            }
+            
+            function drag(e) {
+                if (isDragging) {
+                    e.preventDefault();
+                    currentX = e.clientX - initialX;
+                    currentY = e.clientY - initialY;
+                    
+                    xOffset = currentX;
+                    yOffset = currentY;
+                    
+                    setTranslate(currentX, currentY, dialog);
+                }
+            }
+            
+            function setTranslate(xPos, yPos, el) {
+                el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0)`;
+            }
+        }
+        
+        // 点击遮罩层关闭所有对话框
+        document.getElementById('mask').addEventListener('click', function(e) {
+            if (e.target === this) {
+                // 关闭所有对话框
+                for (const dialogId in dialogs) {
+                    if (dialogs[dialogId].isOpen) {
+                        closeDialog(dialogId);
+                    }
+                }
+            }
+        });
+        
+        // 添加ESC键关闭所有对话框的功能
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && openDialogCount > 0) {
+                // 关闭所有对话框
+                for (const dialogId in dialogs) {
+                    if (dialogs[dialogId].isOpen) {
+                        closeDialog(dialogId);
+                    }
+                }
+            }
+        });
+        
+        // 窗口大小改变时重新居中所有对话框
+        window.addEventListener('resize', function() {
+            for (const dialogId in dialogs) {
+                if (dialogs[dialogId].isOpen) {
+                    centerDialog(document.getElementById(dialogId));
+                }
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body class="mui-ntheme_dark">
+<style>
+body{
+  /* background-color: #FAFAFA; */
+  opacity: 1;
+  /* transform: scale(0.7); */
+  transition: all cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+
+}
+
+body.hider{
+  transform: scale(1) translateX(5vw);
+  opacity: 0;
+  background-color: #FAFAFA;
+  transition: all cubic-bezier(0.4, 0, 0.2, 1) 0.2s;
+}
+
+.mui-ripple_wave{
+  background-color: #0000001A;
+}
+
+</style>
+
+<div class="mui-top_app_bar">
+  <label class="mui-top_app_bar_icon_button_wrapper mui-ripple_dispatcher">
+    <button onclick="javascript:window.history.back()" class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+      <i class="material-icons mui-icon">arrow_back</i>
+    </button>
+  </label>
+
+  <div class="mui-top_app_bar_title">网络和互联网mui-ripple_dispatchermui-ripple_dispatcher</div>
+
+  <div class="mui-top_app_bar_button_group">
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+        <i class="material-icons mui-icon">undo</i>
+      </button>
+    </label>
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+        <i class="material-icons mui-icon">search</i>
+      </button>
+    </label>
+    <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher">
+      <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" translate="no">
+        <i class="material-icons mui-icon">more_vert</i>
+      </button>
+    </label>
+  </div>
+</div>
+
+<div class="mui-list settings">
+  
+  <div class="mui-list_control">
+    <div class="mui-list_item mui-ripple">
+      <div class="mui-list_item_iconbox">
+        <i class="material-icons mui-icon">wifi</i>
+      </div>
+      <div class="mui-list_item_contentbox">
+        <div class="mui-list_item_title">WLAN</div>
+        <div class="mui-list_item_text">TP-LINK</div>
+      </div>
+    </div>
+
+    <div class="mui-list_control_dividerbox">
+      <div class="mui-divider mui-divider_horizontal"></div>
+    </div>
+
+    <label class="mui-list_control_switch_box mui-ripple_dispatcher">
+      <div class="mui-switch">
+        <input type="checkbox" checked="">
+        <div class="mui-ripple mui-rounded"></div>
+        <div class="mui-switch_track"></div>
+        <div class="mui-switch_handle"></div>
+      </div>
+    </label>
+  </div>
+
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">signal_cellular_4_bar</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">移动数据</div>
+      <div class="mui-list_item_text">Android</div>
+    </div>
+  </div>
+
+  <label class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">airplanemode_active</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">飞行模式</div>
+    </div>
+    <div class="mui-list_item_control_switch_box">
+      <div class="mui-switch">
+        <input type="checkbox" checked="">
+        <div class="mui-ripple mui-rounded"></div>
+        <div class="mui-switch_track"></div>
+        <div class="mui-switch_handle"></div>
+      </div>
+    </div>
+  </label>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">手机套餐</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons mui-icon">data_usage</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">流量节省程序</div>
+      <div class="mui-list_item_text">关闭</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-list_subtitle">
+    <div class="mui-list_item_iconbox">
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">高级</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+      <i class="material-icons-outlined mui-icon">vpn_key</i>
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">VPN</div>
+      <div class="mui-list_item_text">无</div>
+    </div>
+  </div>
+  
+  <div class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">私人 DNS</div>
+      <div class="mui-list_item_text">自动</div>
+    </div>
+  </div>
+
+  <div class="mui-list_item">
+    <div class="mui-list_item_iconbox">
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">私人 DNSmui-list_item_control_switch_boxmui-list_item_control_switch_boxmui-list_item_control_switch_box</div>
+      <div class="mui-list_item_text">启动时如果未获取到 Root 权限，会尝试调用 Shizuku 获取 Shell 权限，修改此设置后需重启生效</div>
+    </div>
+  </div>
+
+  <label class="mui-list_item mui-ripple">
+    <div class="mui-list_item_iconbox">
+    </div>
+    <div class="mui-list_item_contentbox">
+      <div class="mui-list_item_title">私人 DNSmui-list_item_control_switch_boxmui-list_item_control_switch_boxmui-list_item_control_switch_box</div>
+      <div class="mui-list_item_text">启动时如果未获取到 Root 权限，会尝试调用 Shizuku 获取 Shell 权限，修改此设置后需重启生效</div>
+    </div>
+
+    <div class="mui-list_item_control_switch_box">
+      <div class="mui-switch">
+        <input type="checkbox" checked="">
+        <div class="mui-ripple mui-rounded"></div>
+        <div class="mui-switch_track"></div>
+        <div class="mui-switch_handle"></div>
+      </div>
+    </div>
+  </label>
+
+
+  
+</div>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script> 
+<script src="/mui.js"></script>
+<script>
+
+document.body.classList.remove('hider')
+
+
+</script>
+  </body>
+</html>

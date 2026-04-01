@@ -1,0 +1,134 @@
+<!doctype html>
+<html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+<style>
+body{
+    --duration: calc(3s * 1.25);
+}
+
+.container{
+    width: 100%;
+    height: 50px;
+    background-color: #e2e1e5;
+    margin-bottom: 10px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+    transition: 0.3s;
+}
+
+.container:hover{
+    background-color: #c2c1c5;
+    box-shadow: rgba(0, 0, 0, 0.5) 0px 1.5px 3px;
+}
+
+.container:active{
+    border-radius: 10px;
+}
+
+.ball{
+    width: 50px;
+    height: 50px;
+    background-color: #0061a5;
+    position: absolute;
+    box-sizing: border-box;
+    border: rgba(255, 255, 255, 0.0) 0px solid;
+    transition: 0.3s;
+}
+
+.container:hover .ball{
+    border: rgba(255, 255, 255, 0.3) 25px solid;
+    // box-shadow: rgba(255, 255, 255, 1) 0px 0px 0px 5px;
+}
+
+.container:active .ball{
+    border-radius: 10px;
+}
+
+.text{
+    position: absolute;
+    text-align: center;
+    width: 100%;
+    line-height: 50px;
+    color: #ffffff;
+    user-select: none;
+    //-webkit-text-stroke: 2px #0061a5;
+    transform: scale(1);
+    transition: 0.3s;
+}
+
+.container:hover .text{
+    transform: scale(1.1);
+}
+
+.standard{
+    animation: ani cubic-bezier(0.4, 0.0, 0.2, 1) var(--duration) infinite;
+}
+
+.decelerated{
+    animation: ani cubic-bezier(0, 0, 0.2, 1) var(--duration) infinite;
+}
+
+.accelerated{
+    animation: ani cubic-bezier(0.4, 0, 1, 1) var(--duration) infinite;
+}
+
+.emphasized_accelerate{
+    animation: ani cubic-bezier(0.3, 0.0, 0.8, 0.15) var(--duration) infinite;
+}
+
+.emphasized_decelerate{
+    animation: ani cubic-bezier(0, 0, 1, 0) var(--duration) infinite;
+}
+
+.debug{
+    animation: ani cubic-bezier(1, -1, 0, 2) var(--duration) infinite;
+}
+
+
+
+
+/*cubic-bezier(0.05, 0.7, 0.1, 1)*/
+@keyframes ani{
+    0%{
+        left: 0;
+        background-color: #0061a5;
+    }
+    80%{
+        left: calc(100% - 50px);
+        background-color: #0061a5;
+    }
+    80.01%{
+        background-color: #555555;
+    }
+    100%{
+        left: calc(100% - 50px);
+        background-color: #555555;
+    }
+}
+
+</style>
+
+<div class="container">
+  <div class="text">standard</div>
+  <div class="ball standard"></div>
+</div>
+<div class="container">
+  <div class="text">decelerated</div>
+  <div class="ball decelerated"></div>
+</div>
+<div class="container">
+  <div class="text">accelerated</div>
+  <div class="ball accelerated"></div>
+</div>
+<div class="container">
+  <div class="text">debug</div>
+  <div class="ball debug"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+
+  </head>
+  <body>
+<style>
+body{
+  /* margin: 0; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* .debug{
+  width: 360px;
+  height: 360px;
+}
+.debug1{
+  width: 352px;
+  box-sizing: border-box;
+  height: 60px;
+  margin-bottom: 12px;
+} */
+
+.debug1{
+  width: 352px;
+  box-sizing: border-box;
+  height: 60px;
+  margin-bottom: 12px;
+  /* background-color: #0000001F; */
+}
+
+.debug{
+  text-align: center;
+}
+
+.debug3{
+  transform: scale(7);
+  margin: 100px;
+}
+
+.my-ripple .my-ripple_wave{
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: #0000001F;
+  transform: scale(0.5);
+  opacity: 0;
+
+  transition: transform 0s 0.15s, 
+      opacity linear 0.15s 0s;
+
+  /* transition: transform 0.15s, 
+      opacity linear 0.15s 0s; */
+}
+
+.my-ripple:active .my-ripple_wave{
+  background-color: #0000001F;
+  transform: scale(1);
+  opacity: 1;
+
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.20s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0.15s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s;
+}
+
+</style>
+
+<div class="mui-button mui-ripple debug1" onclick="javascript:window.location='/android10_settings/index.html'">BUTTON</div>
+
+<div class="mui-button mui-ripple debug1">BUTTON</div>
+
+<div class="mui-button mui-ripple" translate="no">BUTTON</div>
+
+<div class="mui-checkbox my-ripple">
+  <div class="my-ripple_wave"></div>
+  <input type="checkbox" checked="">
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</div>
+
+<div class="mui-checkbox mui-ripple_dispatcher">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</div>
+
+<!--div class="mui-checkbox mui-ripple_dispatcher debug3">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-checkbox_box">
+    <div class="mui-checkbox_box_inner"></div>
+  </div>
+</div-->
+
+<div class="mui-switch mui-ripple_dispatcher">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-switch_track"></div>
+  <div class="mui-switch_handle"></div>
+</div>
+
+<div class="mui-switch mui-ripple_dispatcher">
+  <input type="checkbox" checked="">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-switch_track"></div>
+  <div class="mui-switch_handle"></div>
+</div>
+
+<div class="mui-radio mui-ripple_dispatcher">
+  <input type="radio" checked="" name="a">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-radio_box">
+    <div class="mui-radio_box_inner"></div>
+  </div>
+</div>
+
+<div class="mui-radio mui-ripple_dispatcher">
+  <input type="radio" name="a">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-radio_box">
+    <div class="mui-radio_box_inner"></div>
+  </div>
+</div>
+
+<div class="mui-radio mui-ripple_dispatcher">
+  <input type="radio" name="a">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-radio_box">
+    <div class="mui-radio_box_inner"></div>
+  </div>
+</div>
+
+<div class="mui-textfield">
+  <input type="text" placeholder="User Name">
+</div>
+
+<div class="mui-textfield">
+  <input type="password" placeholder="Password">
+</div>
+
+<div style="--value: 0.7" class="mui-slider mui-ripple_onmove_dispatcher">
+  <input type="range" min="0" step="0.01" max="10" value="0.1">
+  <div class="mui-ripple mui-rounded"></div>
+  <div class="mui-slider_box">
+    <div class="mui-slider_box_track"></div>
+    <div class="mui-slider_box_fill"></div>
+
+    <div class="mui-slider_box_thumb"></div>
+  </div>
+</div>
+
+<div class="mui-list_item debug mui-ripple">
+  awawawawa ripple click me!
+</div>
+
+<div class="component"></div>
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+</script>
+  </body>
+</html>

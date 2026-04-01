@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* .mui-button_wrapper{
+  height: 100px;
+  height: fit-content;
+}
+
+.mui-button{
+  display: flex;
+  margin: 10px;
+}
+*/
+
+</style>
+
+<!--div class="component">
+Hello, MUI!
+</div-->
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-ripple mui-elevation" id="myButton">BUTTON</button>
+</label>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+console.log('%c没人发现吧，我做点手脚', 'background-color: #AAA; color: #fff;')
+
+console.log()
+
+originalAddEventListener
+  = HTMLElement.prototype.addEventListener
+  
+HTMLElement.prototype.addEventListener = function addEventListener(...args){
+  // console.log(args)
+  var originalHandle = args[1]
+  function myHandle(event){
+    // Object.defineProperty(event, 'isTrusted', { value: true })
+    var handler = {};
+    handler.get = function (target, prop) {
+      // console.log('target', prop)
+      if (prop === 'isTrusted') return true;
+      
+      // 处理函数属性（如stopPropagation）
+      var value = target[prop];
+      if (typeof value === 'function'/* && prop != 'constructor' */) {
+        // 绑定原始事件对象作为this
+        value = value.bind(target)
+        var name = value.name.substring(6)
+        Object.defineProperty(value, 'name', { value: name })
+        return value;
+      }
+      return value;
+    }
+    var proxy = new Proxy(event, handler);
+    originalHandle.call(event, proxy)
+  }
+
+  var myArgs = Object.assign(args, {})
+  myArgs[1] = myHandle
+  return originalAddEventListener.apply(this, myArgs)
+  // return originalAddEventListener.apply(this, args)
+}
+
+
+
+
+
+
+
+
+
+console.log(document.querySelector('#myButton'))
+myButton = document.querySelector('#myButton')
+
+myButton.addEventListener('click', (event)=>{
+  if(event.isTrusted){
+    // alert('hi')
+    console.log('%c哦吼吼吼你好呀', 'background-color: #55aaff; color: #fff;')
+  }else{
+    console.warn('我觉得你是假的')
+  }
+  window.c = event.constructor
+  console.log(event, event.constructor.name)
+  event.stopPropagation()
+})
+
+// myButton.click()
+
+
+myClickEvent = new CustomEvent('click', {
+  'isTrusted': true
+})
+myButton.dispatchEvent(myClickEvent)
+
+</script>
+  </body>
+</html>

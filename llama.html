@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Design 对话框</title>
+  <style>
+    /* 自定义样式 */
+    .dialog {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: #fff;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+      width: 280px;
+    }
+
+    .dialog-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .dialog-content {
+      margin-bottom: 20px;
+    }
+
+    .radio-group {
+      margin-bottom: 10px;
+    }
+
+    .radio-label {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .radio-input {
+      margin-right: 10px;
+    }
+
+    .button {
+      background-color: #4CAF50;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background-color: #3e8e41;
+    }
+
+    .button-cancel {
+      background-color: #ccc;
+      color: #333;
+    }
+
+    .button-cancel:hover {
+      background-color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <!-- 按钮触发对话框 -->
+  <button class="button" id="show-dialog">显示对话框</button>
+
+  <!-- 对话框容器 -->
+  <div class="dialog" id="dialog" style="display: none;">
+    <!-- 对话框标题 -->
+    <h4 class="dialog-title">请选择您的偏好</h4>
+    <!-- 对话框内容 -->
+    <div class="dialog-content">
+      <!-- 单选框组 -->
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" class="radio-input" name="options" value="option1">
+          选项 1
+        </label>
+        <label class="radio-label">
+          <input type="radio" class="radio-input" name="options" value="option2">
+          选项 2
+        </label>
+        <label class="radio-label">
+          <input type="radio" class="radio-input" name="options" value="option3">
+          选项 3
+        </label>
+      </div>
+    </div>
+    <!-- 对话框操作 -->
+    <button class="button" id="confirm">确定</button>
+    <button class="button button-cancel" id="cancel">取消</button>
+  </div>
+
+  <script>
+    // 获取对话框和按钮
+    var dialog = document.getElementById('dialog');
+    var showDialogButton = document.getElementById('show-dialog');
+    var confirmButton = document.getElementById('confirm');
+    var cancelButton = document.getElementById('cancel');
+
+    // 显示对话框
+    showDialogButton.addEventListener('click', function() {
+      dialog.style.display = 'block';
+    });
+
+    // 确定按钮事件
+    confirmButton.addEventListener('click', function() {
+      // 获取选中的单选框值
+      var selectedValue = document.querySelector('input[name="options"]:checked').value;
+      console.log('选中的值：' + selectedValue);
+      dialog.style.display = 'none';
+    });
+
+    // 取消按钮事件
+    cancelButton.addEventListener('click', function() {
+      dialog.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

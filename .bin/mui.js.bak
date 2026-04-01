@@ -1,0 +1,378 @@
+window.mui = (function() {
+  const ANIMATOR_DURATION_SCALE = 1;
+  const TOUCH_END_DELAY = 50;
+  /* 点击涟漪 */
+  let ripple_style = document.createElement('style')
+  ripple_style.innerHTML = `
+body{
+  --mui-animator_duration_scale: ${ANIMATOR_DURATION_SCALE};
+}
+
+.mui-ripple{
+  position: relative;
+  overflow: hidden;
+}
+
+.mui-ripple_wave{
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  background-color: rgba(0, 0, 0, 0.1);
+  
+  border-radius: 50%;
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.20s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0.15s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s;
+  /* transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.3s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0.15s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s; */
+  pointer-events: none;
+  opacity: 1;
+  --opacity: 0.12;
+}
+
+.mui-theme_dark .mui-ripple_wave{
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+
+.mui-ripple_black .mui-ripple_wave, 
+.mui-ripple_black.mui-ripple_wave{
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.mui-ripple_white .mui-ripple_wave, 
+.mui-ripple_white.mui-ripple_wave{
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.mui-ripple_accent .mui-ripple_wave, 
+.mui-ripple_accent.mui-ripple_wave{
+  background-color: rgba(0, 130, 127, 0.1);
+}
+
+.mui-ripple_wave_wait_out{
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.20s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s;
+  opacity: 1;
+}
+
+@keyframes ripple_wave_out_animation{
+  0%{
+    opacity: 1;
+  }
+  100%{
+    opacity: 0;
+  }
+}
+
+.mui-ripple_wave_out{
+  animation: ripple_wave_out_animation linear calc(0.15s * var(--mui-animator_duration_scale));
+  /* transition: opacity linear 0.3s; */
+}
+
+
+`
+
+  document.querySelector("head")
+    .append(ripple_style)
+
+  var sleep = (delay) => new Promise((resolve) => setTimeout(resolve, delay));
+
+  document.body.addEventListener('touchstart', async function(ev) {
+    let pos = ev.touches[ev.touches.length - 1];
+    let target
+    target = ev.target.closest('.mui-ripple')
+    if (ev.target.closest('.mui-ripple_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple')
+    }
+    if (!target) {
+      return
+    }
+    if (pos) {
+      target.rippleLastPos = pos
+    }
+    handleStart(pos, target)
+  })
+
+  /* document.body.addEventListener('touchmove', async function (ev){
+    let target = ev.target.closest('.mui-ripple')
+    if(ev.target.closest('.mui-ripple_dispatcher')){
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple')
+    }
+    if(!target){ return }
+    let pos = ev.touches[ev.touches.length - 1];
+    
+    // handleEnd(target.rippleLastPos, target)
+  }) */
+
+  document.body.addEventListener('touchmove', async function(ev) {
+    let pos = ev.touches[ev.touches.length - 1];
+    let target
+    target = ev.target.closest('.mui-ripple')
+    if (ev.target.closest('.mui-ripple_onmove_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_onmove_dispatcher').querySelector('.mui-ripple')
+    }
+    if (!target) {
+      return
+    }
+    if (pos) {
+      target.rippleLastPos = pos
+    }
+    handleStart(pos, target)
+  })
+
+  document.body.addEventListener('touchend', async function(ev) {
+    let pos = ev.touches[ev.touches.length - 1];
+    let target = ev.target.closest('.mui-ripple')
+    if (ev.target.closest('.mui-ripple_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple')
+    }
+    if (ev.target.closest('.mui-ripple_onmove_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_onmove_dispatcher').querySelector('.mui-ripple')
+    }
+    if (!target) {
+      return
+    }
+    if (pos) {
+      target.rippleLastPos = pos
+    }
+
+    handleEnd(target.rippleLastPos, target)
+  })
+
+
+  /*
+  pointerdown 
+  pointermove 
+  pointerup 
+  pointerout
+  pointerleave
+  */
+
+
+
+  async function handleStart(pos, target) {
+    if (target.querySelector(".mui-ripple_wave:not(.mui-ripple_wave_wait_out)")) {
+      return;
+    }
+
+    let targetRect = target.getBoundingClientRect()
+    /* let targetCenter = {
+      x: (targetRect.left + targetRect.right) / 2, 
+      y: (targetRect.top + targetRect.bottom) / 2,
+    } */
+    let targetCenter = {
+      x: (targetRect.width) / 2,
+      y: (targetRect.height) / 2
+    }
+
+    let ripple_wave = document.createElement('div')
+    let wave_scale = Math.sqrt((target.offsetWidth ** 2) + (target.offsetHeight ** 2))
+    let inital_scale = 0.5
+
+    if (target.matches('.mui-rounded')) {
+      wave_scale = Math.min(targetRect.width, targetRect.height)
+    }
+    
+    if (target.matches('.mui-button_icon_button_style')) {
+      inital_scale = 0.85
+      /* 在buttongroup里 */
+      if (target.closest('.mui-top_app_bar_button_group')) {
+        inital_scale = 0.75
+      }
+    }
+
+    ripple_wave.classList.add('mui-ripple_wave')
+
+    let left = pos.clientX - targetRect.left
+    let top = pos.clientY - targetRect.top
+
+    let inital_max_range = wave_scale / 2 - (wave_scale * inital_scale / 2);
+
+    if (Math.sqrt(Math.pow(left - targetCenter.x, 2) + Math.pow(top - targetCenter.y, 2)) > inital_max_range) {
+      let [cx, cy, radius, px, py] = [
+        targetCenter.x, targetCenter.y,
+        inital_max_range,
+        left, top
+      ]
+
+      // 计算圆心到圆外点的向量
+      const dx = px - cx;
+      const dy = py - cy;
+
+      // 计算圆心到圆外点的距离
+      const distance = Math.sqrt(dx * dx + dy * dy);
+
+      // 计算单位向量
+      const ux = dx / distance;
+      const uy = dy / distance;
+
+      // 计算交点坐标（从圆心沿向量方向移动半径长度）
+      const ix = cx + ux * radius;
+      const iy = cy + uy * radius;
+
+      [left, top] = [ix, iy];
+    }
+
+    left = (left - (wave_scale * inital_scale / 2))
+    top = (top - (wave_scale * inital_scale / 2))
+
+
+    ripple_wave.style.left = left + 'px'
+    ripple_wave.style.top = top + 'px'
+    ripple_wave.style.width = (wave_scale * inital_scale) + 'px'
+    ripple_wave.style.height = (wave_scale * inital_scale) + 'px'
+
+    ripple_wave.style.opacity = '0'
+
+    target.prepend(ripple_wave)
+
+    ripple_wave.style.left = ((target.offsetWidth / 2) - (wave_scale / 2)) + 'px'
+    ripple_wave.style.top = ((target.offsetHeight / 2) - (wave_scale / 2)) + 'px'
+    ripple_wave.style.width = (wave_scale) + 'px'
+    ripple_wave.style.height = (wave_scale) + 'px'
+
+    ripple_wave.style.opacity = null
+
+    ripple_wave.addEventListener('animationend', function() {
+      ripple_wave.remove()
+    })
+
+    ripple_wave.promiseEnd = new Promise((r) => {
+      ripple_wave.endPromiseResolver = r
+    })
+    await sleep(250 * ANIMATOR_DURATION_SCALE)
+    await ripple_wave.promiseEnd;
+
+    ripple_wave.classList.add('mui-ripple_wave_out')
+  }
+
+  function handleMove() {
+
+  }
+
+  async function handleEnd(pos, target) {
+    document.body.querySelectorAll('.mui-ripple_wave')
+      .forEach(async function(ripple_wave) {
+        await sleep(TOUCH_END_DELAY);
+        ripple_wave.classList.add('mui-ripple_wave_wait_out')
+        ripple_wave.style.opacity = "0"
+        ripple_wave.getBoundingClientRect();
+        ripple_wave.style.opacity = null
+        ripple_wave.endPromiseResolver();
+      })
+  }
+
+  /* 
+   ==================================================
+   ********** 滑块 slider **********
+   ==================================================
+  */
+
+  document.body.addEventListener('touchmove', async function(ev) {
+    let target = ev.target.closest('.mui-slider')
+    if (!target) {
+      return
+    }
+    target.classList.add("mui-touch_active_state")
+  })
+
+  document.body.addEventListener('touchend', async function(ev) {
+    let target = ev.target.closest('.mui-slider')
+    if (!target) {
+      return
+    }
+    
+    let thumb = target.querySelector(".mui-slider_box_thumb")
+    
+    thumb.style.transition = "0s";
+    thumb.style.width = thumb.style.height = "0";
+    thumb.getBoundingClientRect();
+    thumb.style.width = thumb.style.height = null;
+    thumb.getBoundingClientRect();
+    thumb.style.transition = null;
+    
+    // thumb.style.transition = null
+    
+    await sleep(TOUCH_END_DELAY)
+    target.classList.remove("mui-touch_active_state")
+  })
+
+  document.body.addEventListener('input', async function(ev) {
+    let target = ev.target.closest('.mui-slider');
+    if (!target) {
+      return
+    };
+    let inputElement = target.querySelector("input[type='range']");
+    // console.log("1", inputElement, inputElement.min, inputElement.max, inputElement.step, inputElement.value);
+    let value = (inputElement.value - inputElement.min) / (inputElement.max - inputElement.min)
+    target.style.setProperty('--value', value);
+  })
+
+  document.body.addEventListener('change', async function(ev) {
+    let target = ev.target.closest('.mui-slider')
+    if (!target) {
+      return
+    }
+    // console.log("2")
+  })
+
+  /* 
+   ==================================================
+   ********** 方向计算 **********
+   ==================================================
+  */
+
+  /**
+   * 计算从 A 点到 B 点的方向角度
+   * @param {number} ax - A 点的 x 坐标
+   * @param {number} ay - A 点的 y 坐标
+   * @param {number} bx - B 点的 x 坐标
+   * @param {number} by - B 点的 y 坐标
+   * @param {boolean} [isScreenCoord=true] - 是否为屏幕坐标系 (y 轴向下), 默认 true
+   * @returns {number} 角度 (0° 到 360°), 0° 表示正右方, 顺时针增加
+   */
+  function calculateDirection(ax, ay, bx, by, isScreenCoord = true) {
+    // 计算坐标差值
+    const dx = bx - ax;
+    const dy = by - ay;
+
+    // 处理屏幕坐标系 (y 轴向下)
+    const adjustedDy = isScreenCoord ? -dy : dy;
+
+    // 使用 atan2 计算弧度 (结果范围: -π 到 π)
+    const radians = Math.atan2(adjustedDy, dx);
+
+    // 将弧度转换为角度 (范围: -180° 到 180°)
+    let degrees = radians * (180 / Math.PI);
+
+    // 转换为 0° - 360° 范围
+    if (degrees < 0) degrees += 360;
+
+    return degrees;
+  }
+
+  // 使用示例
+  const A = {
+    x: 0,
+    y: 0
+  };
+  const B = {
+    x: 100,
+    y: 100
+  };
+
+  // 屏幕坐标系计算 (y 轴向下)
+  const screenAngle = calculateDirection(A.x, A.y, B.x, B.y);
+  console.log(`屏幕坐标系角度: ${screenAngle.toFixed(2)}°`); // 315.00°
+
+  // 数学坐标系计算 (y 轴向上)
+  const mathAngle = calculateDirection(A.x, A.y, B.x, B.y, false);
+  console.log(`数学坐标系角度: ${mathAngle.toFixed(2)}°`); // 45.00°
+
+})();

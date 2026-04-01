@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/mdui-1.0.1/css/mdui.css">
+  <script src="/mdui-1.0.1/js/mdui.js"></script>
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+  <title>mdui</title>
+</head>
+
+<body class="mdui-theme-primary-indigo mdui-theme-accent-pink">
+
+
+<div class="mdui-progress four-color">
+  <div class="mdui-progress-indeterminate"></div>
+</div>
+<div class="mdui-slider">
+  <input type="range" min="0" max="10" step="1.5">
+</div>
+<div class="mdui-spinner"></div>
+
+<select class="mdui-select" multiple mdui-select>
+  <option value="1">State 1</option>
+  <option value="2">State 2</option>
+  <option value="3" disabled>State 3</option>
+  <option value="4">State 4</option>
+  <option value="5">State 5</option>
+  <option value="6">State 6</option>
+</select>
+
+<button class="mdui-btn mdui-color-theme-accent mdui-ripple" id="example-dialog">open</button> </div>
+
+<div class="mdui-textfield mdui-textfield-floating-label">
+  <label class="mdui-textfield-label">Email</label>
+  <input class="mdui-textfield-input" type="email" />
+</div>
+
+<ul class="mdui-list d_mdui-list-dense" id="list">
+
+</ul>
+
+  <script src="/eruda.js"></script>
+<script>
+    eruda.init()
+</script>
+<script>
+
+document.querySelector("#example-dialog").onclick = function(){
+  mdui.dialog({
+    title: 'title',
+    content: 'content',
+    buttons: [
+      {
+      text: '取消'
+      },
+      {
+        text: '确认',
+        onClick: function(inst){
+          mdui.alert('点击确认按钮的回调');
+        }
+      }
+    ]
+  });
+}
+
+setTimeout(()=>{
+    /*document.querySelectorAll('*').forEach((el)=>{
+        el.classList.add('mdui-ripple')
+    })
+    alert('')*/
+}, 10000)
+
+/* setInterval(()=>{
+  window.$0.click()
+}, 2000) */
+
+setTimeout(()=>{
+  // let fragment = document.createDocumentFragment();
+  
+  let el = document.createElement('div');
+
+  /* let el = document.createElement('div');
+  el.classList.add("mdui-textfield")
+  el.classList.add("mdui-textfield-floating-label") 
+  document.body.append(el) */
+  el.innerHTML = `
+<label class="mdui-slider">
+  <input type="range" step="0.1" min="0" max="100"/>
+</label>
+`
+  document.body.append(el)
+  mdui.mutation()
+  console.log(el)
+}, 0)
+
+setInterval(()=>{
+  console.time('mutation')
+  mdui.mutation()
+  document.querySelector('*')
+  console.timeEnd('mutation')
+}, 1e10)
+
+let list = document.querySelector("#list");
+// list = document.body
+
+let fruits = ["Apple", "Orange", "Banana", "Melon"];
+
+for (let index = 0; index < 5; index++) {
+  fruits.forEach((i)=>{fruits.push(i)})
+}
+
+function textToDom(t){
+  let el = document.createElement('div');
+  el.innerHTML = t
+  return el.querySelector('*')
+}
+
+
+const fragment = new DocumentFragment();
+
+fruits.forEach((fruit) => {
+  /* let li = textToDom(`<li class="mdui-list-item mdui-ripple">
+    <i class="mdui-list-item-icon mdui-icon material-icons"></i>
+    <div class="mdui-list-item-content">${fruit}</div>
+  </li>`) */
+  let li = textToDom(`
+  <label class="mdui-list-item mdui-ripple">
+    <div class="mdui-checkbox">
+      <input type="checkbox" ${Math.random() > 0.5 ? 'checked' : ''}/>
+      <i class="mdui-checkbox-icon"></i>
+    </div>
+    <div class="mdui-list-item-content">${fruit}</div>
+    <i class="mdui-list-item-icon mdui-icon material-icons">chat</i>
+  </label>
+  `)
+  fragment.appendChild(li);
+});
+
+list.appendChild(fragment);
+
+// console.log = void
+
+</script>
+</body>
+
+</html>

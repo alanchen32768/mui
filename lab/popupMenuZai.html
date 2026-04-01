@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <style>
+/* 
+ ==================================================
+ ********** 调色板 **********
+ ==================================================
+*/
+:root {
+  /* --mui-theme-primary: #6200ee;
+  --mui-theme-primary: #008275;
+  --mui-theme-accent: #008275;
+  --mui-theme-secondary: #018786;
+  --mui-theme-background: #fff;
+  --mui-theme-surface: #fff;
+  --mui-theme-error: #b00020;
+  --mui-theme-on-primary: #fff;
+  --mui-theme-on-secondary: #fff;
+  --mui-theme-on-surface: #000;
+  --mui-theme-on-error: #fff;
+  --mui-theme-text-primary-on-background: rgba(0, 0, 0, 0.87);
+  --mui-theme-text-secondary-on-background: var(--mui-color_on_background_opacity_54);
+  --mui-theme-text-hint-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-disabled-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-icon-on-background: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-primary-on-light: rgba(0, 0, 0, 0.87);
+  --mui-theme-text-secondary-on-light: var(--mui-color_on_background_opacity_54);
+  --mui-theme-text-hint-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-disabled-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-icon-on-light: rgba(0, 0, 0, 0.38);
+  --mui-theme-text-primary-on-dark: white;
+  --mui-theme-text-secondary-on-dark: rgba(255, 255, 255, 0.7);
+  --mui-theme-text-hint-on-dark: rgba(255, 255, 255, 0.5);
+  --mui-theme-text-disabled-on-dark: rgba(255, 255, 255, 0.5);
+  --mui-theme-text-icon-on-dark: rgba(255, 255, 255, 0.5); */
+}
+
+body{
+  /* --mui-color_accent: #008577; */
+  --mui-color_accent_rgb: 0, 133, 119;
+  /* --mui-color_accent_rgb: 204, 100, 26; */
+  /* --mui-color_accent_rgb: 71, 97, 138; */
+  
+  --mui-color_accent_opacity_10: rgba(var(--mui-color_accent_rgb), 0.10);
+  --mui-color_accent_opacity_12: rgba(var(--mui-color_accent_rgb), 0.12);
+  --mui-color_accent_opacity_26: rgba(var(--mui-color_accent_rgb), 0.26);
+  --mui-color_accent_opacity_40: rgba(var(--mui-color_accent_rgb), 0.40);
+  --mui-color_accent: rgba(var(--mui-color_accent_rgb), 1);
+  
+  
+  /* --mui-color_on_background: #008577; */
+  --mui-color_on_background_rgb: 0, 0, 0;
+  /* --mui-color_on_background_rgb: 85, 170, 255; */
+  
+  --mui-color_on_background_opacity_10: rgba(var(--mui-color_on_background_rgb), 0.10);
+  --mui-color_on_background_opacity_12: rgba(var(--mui-color_on_background_rgb), 0.12);
+  --mui-color_on_background_opacity_14: rgba(var(--mui-color_on_background_rgb), 0.14);
+  --mui-color_on_background_opacity_16: rgba(var(--mui-color_on_background_rgb), 0.16);
+  --mui-color_on_background_opacity_20: rgba(var(--mui-color_on_background_rgb), 0.20);
+  --mui-color_on_background_opacity_40: rgba(var(--mui-color_on_background_rgb), 0.40);
+  --mui-color_on_background_opacity_53_5: rgba(var(--mui-color_on_background_rgb), 0.535);
+  --mui-color_on_background_opacity_54: rgba(var(--mui-color_on_background_rgb), 0.54);
+  --mui-color_on_background_opacity_60: rgba(var(--mui-color_on_background_rgb), 0.60);
+  --mui-color_on_background_opacity_70: rgba(var(--mui-color_on_background_rgb), 0.70);
+  --mui-color_on_background_opacity_86_3: rgba(var(--mui-color_on_background_rgb), 0.86328125);/* 221 / 256 = 0.86328125 */
+  --mui-color_on_background: rgba(var(--mui-color_on_background_rgb), 1);
+
+  --mui-elevation_1: 0px 2px 1px -1px rgba(0, 0, 0, 0.2), 0px 1px 1px 0px rgba(0, 0, 0, 0.14), 0px 1px 3px 0px rgba(0, 0, 0, 0.12);
+  --mui-elevation_2: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+  --mui-elevation_4: 0px 2px 4px -1px rgba(0, 0, 0, 0.2), 0px 4px 5px 0px rgba(0, 0, 0, 0.14), 0px 1px 10px 0px rgba(0, 0, 0, 0.12);
+
+}
+
+.mui-elevation{
+  
+  
+  /* box-shadow: 0px calc(var(--elevation) * 0.33px) calc(var(--elevation) * 1.33px) rgba(0, 0, 0, 0.16), 
+              0px calc(var(--elevation) * 0.5px) calc(var(--elevation) * 2.5px) rgba(0, 0, 0, 0.12),
+              0px calc(var(--elevation) * 0.17px) calc(var(--elevation) * 4.5px) rgba(0, 0, 0, 0.10);
+   */
+   
+  /* box-shadow: 0px var(--ty) 0px #CCCCFF80, 
+              0px calc(var(--elevation) * 0.66px + var(--ty)) 0                               calc((var(--elevation) * -1.333px - 0px))                               var(--mui-color_background),
+              0px calc(var(--elevation) * 0.66px + var(--ty)) calc(var(--elevation) * 1.33px) calc((var(--elevation) * -1.333px - 0px) + (var(--elevation) * 1.33px)) rgba(0, 0, 0, 0.2),
+              0px calc(1.333px + var(--ty)) 0                                                                                            calc(-2px - (0.333px * max(calc(var(--elevation) - 13), 0))) var(--mui-color_background), 
+              0px calc(1.333px + var(--ty)) calc((2px * min(1 * var(--elevation), 1)) + (1.333px * max(calc(var(--elevation) - 13), 0))) calc(-2px - (0.333px * max(calc(var(--elevation) - 13), 0)))  rgba(0, 0, 0, 0.08);
+  */
+  
+  /* 
+  --dpr: calc(1 / 3);
+  --elevation: 1;
+  --ty: 0px;
+  
+  box-shadow: 0px var(--ty) 0px #CCCCFF80, 
+              0px calc((2px * var(--dpr)) + var(--elevation) * (1 * var(--dpr)) + var(--ty)) 0                                                                                             calc((0px * var(--dpr)) + (var(--elevation) * (0 - 4 * var(--dpr)))) var(--mui-color_background),
+              0px calc((2px * var(--dpr)) + var(--elevation) * (1 * var(--dpr)) + var(--ty)) calc((min(1 * var(--elevation), 1px) * 2 * var(--dpr)) + var(--elevation) * (3 * var(--dpr))) calc((0px * var(--dpr)) + (var(--elevation) * (0 - 4 * var(--dpr))) + (var(--elevation) * (4 * var(--dpr)))) rgba(0, 0, 0, 0.2),
+              0px calc(((4px * var(--dpr)) * var(--dpr)) + var(--ty)) 0px                                                                                calc(-2px - ((1 * var(--dpr)) * max(calc(var(--elevation) - 13px), 0px))) var(--mui-color_background),
+              0px calc(((4px * var(--dpr)) * var(--dpr)) + var(--ty)) calc((2 * min(1 * var(--elevation), 1px)) + ((1 * var(--dpr)) * var(--elevation))) calc(-2px - ((1 * var(--dpr)) * max(calc(var(--elevation) - 13px), 0px)))  rgba(0, 0, 0, 0.08);
+  */
+  
+  --dpr: calc(1 / 3);
+  --elevation: 2;
+  --ty: 0px;
+  
+  --elevation_dp: calc(var(--dpr) * var(--elevation));
+  
+  --shadow_fxd_start: max(calc(var(--elevation) - 13), 0);
+
+  --elevation_morethen_1: min(0, max(calc(100 * var(--elevation)), 1));
+
+  --shadow_abs_oy: calc((var(--elevation_morethen_1) * 2px * var(--dpr)) + (1px * var(--elevation_dp)) + var(--ty));
+  --shadow_abs_br: calc((var(--elevation_morethen_1) * 2px * var(--dpr)) + (4px * var(--elevation_dp)));
+  --shadow_abs_sr: calc(0px);
+  
+  --shadow_abs_c_sr: calc(((-4px) * var(--elevation_dp)));
+
+  --shadow_fxd_oy: calc(var(--ty));
+  --shadow_fxd_br: calc((var(--elevation_morethen_1) * 2px * min(1 * var(--elevation), 1)) + (1 * var(--elevation_dp)));
+  --shadow_fxd_sr: calc((-2px) - (1px * var(--dpr) * var(--shadow_fxd_start)));
+  
+  --shadow_fxd_c_sr: calc((-2px) - (1px * var(--dpr) * var(--shadow_fxd_start)));
+
+
+
+  /*  */
+  
+  box-shadow: 0px var(--ty) 0px #CCCCFF80, 
+
+              0px var(--shadow_abs_oy) 0px                  var(--shadow_abs_c_sr) var(--mui-color_background),
+              0px var(--shadow_abs_oy) var(--shadow_abs_br) var(--shadow_abs_sr)   rgba(0, 0, 0, 0.2), 
+
+              0px var(--shadow_fxd_oy) 0px                  var(--shadow_fxd_c_sr, 100px) var(--mui-color_background);
+              0px var(--shadow_fxd_oy) var(--shadow_fxd_br) var(--shadow_fxd_sr)   rgba(0, 0, 0, 0.08);
+
+  
+  /* box-shadow: 0px var(--ty) 0px #CCCCFF80, 
+              0px var(--ty) 100px calc(var(--elevation) * 1) rgba(0, 0, 0, 1);
+  */
+
+  /* transition: box-shadow 0ms cubic-bezier(0.4, 0, 0.2, 1);
+  */
+}
+
+body{
+  --mui-color_background: #FAFAFA;
+  --mui-color_container_background: #D6D7D7;
+  --mui-color_input_unactive_background: var(--mui-color_on_background_opacity_54);
+  --mui-color_text_content: var(--mui-color_on_background_opacity_86_3);
+  --mui-color_switch_handle_background: #ECECEC;
+  --mui-color_top_app_bar_background: #F5F5F5;
+  
+  --mui-color_dialog_background: #FFFFFF;
+}
+
+body.mui-theme_dark{
+  --mui-color_accent_rgb: 128, 203, 196;
+  --mui-color_on_background_rgb: 255, 255, 255;
+  
+  
+  --mui-color_background: #303030;
+  --mui-color_container_background: #5A595B;
+  --mui-color_input_unactive_background: var(--mui-color_on_background_opacity_70);
+  --mui-color_text_content: var(--mui-color_on_background);
+  --mui-color_switch_handle_background: #B9B9B9;
+  --mui-color_top_app_bar_background: #212121;
+  
+  --mui-color_dialog_background: #424242;
+}
+
+
+body{
+  background-color: var(--mui-color_background);
+  color: var(--mui-color_text_content);
+  font-family: Roboto, Noto, Helvetica, Arial, sans-serif;
+  --mui-animator_duration_scale: 1;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 
+ ==================================================
+ ********** 按钮 **********
+ ==================================================
+*/
+
+.mui-button {
+  height: 36px;
+  line-height: 36px;
+  padding: 0 16px;
+  border-radius: 2px;
+  border: none;
+  display: inline-flex;
+  user-select: none;
+  font-family: Roboto, sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  background-color: var(--mui-color_container_background);
+  color: var(--mui-color_text_content);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mui-button.mui-elevation{
+  --elevation: 2;
+  transition: box-shadow calc(0.1s * var(--mui-animator_duration_scale)) calc(0.0s * var(--mui-animator_duration_scale));
+}
+
+.mui-button_bar_style{
+  box-shadow: unset;
+  background-color: inherit;
+  color: var(--mui-color_accent);
+  box-sizing: border-box;
+}
+
+.mui-button_icon_button_style{
+  box-shadow: unset;
+  background-color: transparent;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+
+.mui-button_wrapper{
+  padding: 6px 4px;
+  display: inline-block;
+}
+
+.mui-button_wrapper .mui-button{
+  width: 100%;
+  height: 100%;
+}
+
+.mui-button:active {
+  
+}
+
+.mui-button.mui-elevation:active{
+  --elevation: 6;
+  transition: box-shadow calc(0.1s * var(--mui-animator_duration_scale)) calc(0.0s * var(--mui-animator_duration_scale));
+}
+
+.mui-button_bar_style:active{
+  box-shadow: unset;
+}
+
+.mui-button_icon_button_style:active{
+  box-shadow: unset;
+}
+
+/* 
+ ==================================================
+ ********** 列表 listview **********
+ ==================================================
+*/
+
+.mui-list{
+  width: 100%;
+}
+
+.mui-list_item{
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  user-select: none;
+}
+
+.mui-list_item_iconbox{
+  width: 56px;
+  padding: 4px 0;
+  color: var(--mui-color_on_background_opacity_54);
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+.mui-list_item_contentbox{
+  padding: 12px 0;
+  flex-grow: 1;
+  width: 0;
+}
+
+.mui-list_item_title{
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--mui-color_text_content);
+  word-break: break-all;
+}
+
+.mui-list_item_text{
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--mui-color_on_background_opacity_53_5);
+  word-break: break-word;
+}
+
+/* 
+ ==================================================
+ ********** 分隔 divider **********
+ ==================================================
+*/
+
+.mui-divider{
+  background-color: var(--mui-color_on_background_opacity_12);
+  width: 100%;
+  height: 1px;
+}
+
+/* 
+ ==================================================
+ ********** 图标 icon **********
+ ==================================================
+*/
+
+.mui-icon{
+  color: inherit;
+  font-weight: normal;
+  font-size: 24px;
+  font-style: normal;
+  line-height: 1;
+  direction: ltr;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-transform: none;
+  vertical-align: middle;
+  word-wrap: normal;
+  user-select: none;
+}
+
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 简单模拟 material-icons 字体，避免外部加载 */
+@font-face {
+  font-family: 'Material Icons';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Material Icons'), local('MaterialIcons-Regular');
+  font-display: block;
+}
+.material-icons {
+  font-family: 'Material Icons';
+}
+
+/* 
+ ==================================================
+ ********** 涟漪 ripple **********
+ ==================================================
+*/
+
+.mui-ripple{
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mui-rounded {
+  border-radius: 100vmax;
+}
+
+/* 
+ ==================================================
+ ********** 其余必要的辅助样式 **********
+ ==================================================
+*/
+
+html body.mui-theme_dark.mui-theme_device_default{
+  --mui-color_accent_rgb: 178, 235, 255;
+  --mui-color_background: #121D21;
+}
+
+/* 
+ ==================================================
+ ********** 下拉菜单 dropdown **********
+ ==================================================
+*/
+
+.mui-dropdown_menu{
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  min-width: 180px;
+  background-color: var(--mui-color_dialog_background);
+  border-radius: 4px;
+  overflow: hidden;
+  z-index: 200;
+  transform-origin: top left;
+  opacity: 0;
+  transform: scale(0.92) translateY(-4px);
+  pointer-events: none;
+  transition: opacity cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.15s * var(--mui-animator_duration_scale)),
+              transform cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.15s * var(--mui-animator_duration_scale));
+}
+
+.mui-dropdown_menu_show{
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: unset;
+}
+
+/* 
+ ==================================================
+ ********** 吐司 toast **********
+ ==================================================
+*/
+
+.mui-toast{
+  background-color: rgba(239, 239, 239, 0.9);
+  padding: 16px 24px;
+  border-radius: 22px;
+  position: fixed;
+  left: 50%;
+  bottom: 40px;
+  transform: translateX(-50%);
+  z-index: 1000;
+  pointer-events: none;
+  transition: calc(0.5s * var(--mui-animator_duration_scale)) linear opacity;
+}
+
+.mui-toast_hide{
+  opacity: 0;
+}
+
+.mui-toast .mui-toast_text{
+  font-size: 14px;
+  user-select: none;
+}
+
+</style>
+</head>
+<body class="dmui-theme_dark dmui-theme_device_default dmui-md3_ripple" style="background-color: var(--mui-color_background);">
+
+<!-- 下拉菜单 -->
+<div style="position: relative; display: inline-block;">
+  <button id="dropdownTriggerBtn" class="mui-button mui-elevation mui-ripple" style="min-width: 160px; justify-content: space-between; gap: 8px;">
+    <span>选择选项</span>
+    <span class="material-icons mui-icon" style="font-size: 18px;">arrow_drop_down</span>
+  </button>
+  <div id="dropdownMenu" class="mui-elevation mui-dropdown_menu">
+    <div class="mui-list" style="padding: 8px 0;">
+      <div class="mui-list_item mui-ripple" data-value="简约风格">
+        <div class="mui-list_item_contentbox">
+          <div class="mui-list_item_title">简约风格</div>
+        </div>
+      </div>
+      <div class="mui-list_item mui-ripple" data-value="深邃暗影">
+        <div class="mui-list_item_contentbox">
+          <div class="mui-list_item_title">深邃暗影</div>
+        </div>
+      </div>
+      <div class="mui-list_item mui-ripple" data-value="清新自然">
+        <div class="mui-list_item_contentbox">
+          <div class="mui-list_item_title">清新自然</div>
+        </div>
+      </div>
+      <div class="mui-divider" style="margin: 4px 0;"></div>
+      <div class="mui-list_item mui-ripple" data-value="自定义主题">
+        <div class="mui-list_item_contentbox">
+          <div class="mui-list_item_title">自定义主题</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================================================
+// 涟漪效果 (Ripple) ———— 完全保留原实现
+// ==================================================
+(function() {
+  var ANIMATOR_DURATION_SCALE = 1;
+  var TOUCH_END_DELAY = 50;
+
+  var ripple = {};
+
+  // 注入涟漪样式
+  var styleElement = document.createElement('style');
+  styleElement.innerHTML = `
+body{
+  --mui-animator_duration_scale: ${ANIMATOR_DURATION_SCALE};
+}
+
+.mui-ripple{
+  position: relative;
+  overflow: hidden;
+}
+
+.mui-ripple_wave{
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  background-color: var(--mui-color_on_background_opacity_10, rgba(0, 0, 0, 0.1));
+  border-radius: 50%;
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.20s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0.15s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 1;
+}
+
+.mui-theme_dark .mui-ripple_wave{
+  background-color: var(--mui-color_on_background_opacity_10, rgba(255, 255, 255, 0.1));
+}
+
+.mui-ripple_accent .mui-ripple_wave,
+.mui-ripple_accent.mui-ripple_wave{
+  background-color: rgba(var(--mui-color_accent_rgb), 0.1);
+}
+
+.mui-ripple_wave_wait_out{
+  transition: all cubic-bezier(0.4, 0.0, 0.2, 1) calc(0.20s * var(--mui-animator_duration_scale)), 
+      opacity cubic-bezier(0.4, 0, 0.2, 1) calc(0s * var(--mui-animator_duration_scale)), 
+      background-color 0s 1e100s;
+  opacity: 1;
+}
+
+@keyframes ripple_wave_out_animation{
+  0%{ opacity: 1; }
+  100%{ opacity: 0; }
+}
+
+.mui-ripple_wave_out{
+  animation: ripple_wave_out_animation linear calc(0.15s * var(--mui-animator_duration_scale));
+}
+`;
+  document.head.appendChild(styleElement);
+
+  var sleep = (delay) => new Promise((resolve) => setTimeout(resolve, delay));
+  var reflow = (element) => { element.offsetLeft; };
+  var setStyles = (element, object) => {
+    var keys = Object.keys(object);
+    for (let key of keys) {
+      element.style[key] = object[key];
+    }
+  };
+
+  ripple.handleStart = async function(pos, target) {
+    if (target.querySelector(".mui-ripple_wave:not(.mui-ripple_wave_wait_out)")) return;
+
+    let targetRect = target.getBoundingClientRect();
+    let targetCenter = {
+      x: targetRect.width / 2,
+      y: targetRect.height / 2
+    };
+
+    let ripple_wave = document.createElement('div');
+    let wave_scale = Math.sqrt((target.offsetWidth ** 2) + (target.offsetHeight ** 2));
+    let inital_scale = 0.5;
+
+    if (target.matches('.mui-rounded')) {
+      wave_scale = Math.min(targetRect.width, targetRect.height);
+    }
+    if (target.matches('.mui-button_icon_button_style')) {
+      inital_scale = 0.85;
+      if (target.closest('.mui-top_app_bar_button_group')) inital_scale = 0.75;
+    }
+
+    ripple_wave.classList.add('mui-ripple_wave');
+
+    let left = pos.clientX - targetRect.left;
+    let top = pos.clientY - targetRect.top;
+
+    let inital_max_range = wave_scale / 2 - (wave_scale * inital_scale / 2);
+    if (Math.sqrt(Math.pow(left - targetCenter.x, 2) + Math.pow(top - targetCenter.y, 2)) > inital_max_range) {
+      let cx = targetCenter.x, cy = targetCenter.y, radius = inital_max_range;
+      let dx = left - cx, dy = top - cy;
+      let distance = Math.sqrt(dx * dx + dy * dy);
+      let ux = dx / distance, uy = dy / distance;
+      left = cx + ux * radius;
+      top = cy + uy * radius;
+    }
+
+    ripple_wave.promiseEnd = new Promise((r) => { ripple_wave.endPromiseResolver = r; });
+
+    setStyles(ripple_wave, {
+      left: (targetRect.width / 2 - wave_scale / 2) + 'px',
+      top: (targetRect.height / 2 - wave_scale / 2) + 'px',
+      width: wave_scale + 'px',
+      height: wave_scale + 'px',
+      opacity: "0",
+      transform: `translate3d(${left - targetCenter.x}px, ${top - targetCenter.y}px, 0) scale(${inital_scale})`
+    });
+    target.prepend(ripple_wave);
+    reflow(ripple_wave);
+
+    setStyles(ripple_wave, {
+      opacity: "",
+      transform: `translate3d(0, 0, 0) scale(1)`
+    });
+
+    ripple_wave.addEventListener('animationend', function() { ripple_wave.remove(); }, { once: true });
+
+    await sleep(250 * ANIMATOR_DURATION_SCALE);
+    await ripple_wave.promiseEnd;
+    ripple_wave.classList.add('mui-ripple_wave_out');
+    await sleep(300 * ANIMATOR_DURATION_SCALE);
+    ripple_wave.remove();
+  };
+
+  ripple.handleEnd = async function(pos, target) {
+    document.querySelectorAll('.mui-ripple_wave').forEach(async function(ripple_wave) {
+      await sleep(TOUCH_END_DELAY);
+      ripple_wave.classList.add('mui-ripple_wave_wait_out');
+      ripple_wave.style.opacity = "0";
+      reflow(ripple_wave);
+      ripple_wave.style.opacity = "";
+      if (ripple_wave.endPromiseResolver) ripple_wave.endPromiseResolver();
+    });
+  };
+
+  document.body.addEventListener('touchstart', async function(ev) {
+    let pos = ev.touches[ev.touches.length - 1];
+    let target = ev.target.closest('.mui-ripple');
+    if (ev.target.closest('.mui-ripple_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple');
+    }
+    if (!target) return;
+    if (pos) target.rippleLastPos = pos;
+    ripple.handleStart(pos, target);
+  });
+
+  document.body.addEventListener('touchmove', async function(ev) {
+    let pos = ev.touches[ev.touches.length - 1];
+    let target = ev.target.closest('.mui-ripple');
+    if (ev.target.closest('.mui-ripple_onmove_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_onmove_dispatcher').querySelector('.mui-ripple');
+    }
+    if (!target) return;
+    if (pos) target.rippleLastPos = pos;
+    ripple.handleStart(pos, target);
+  });
+
+  document.body.addEventListener('touchend', async function(ev) {
+    let pos = ev.touches[ev.touches.length - 1];
+    let target = ev.target.closest('.mui-ripple');
+    if (ev.target.closest('.mui-ripple_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple');
+    }
+    if (ev.target.closest('.mui-ripple_onmove_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_onmove_dispatcher').querySelector('.mui-ripple');
+    }
+    if (!target) return;
+    if (pos) target.rippleLastPos = pos;
+    ripple.handleEnd(target.rippleLastPos, target);
+  });
+
+  document.body.addEventListener('mousedown', function(ev) {
+    let target = ev.target.closest('.mui-ripple');
+    if (ev.target.closest('.mui-ripple_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple');
+    }
+    if (!target) return;
+    let pos = { clientX: ev.clientX, clientY: ev.clientY };
+    target.rippleLastPos = pos;
+    ripple.handleStart(pos, target);
+  });
+  document.body.addEventListener('mouseup', function(ev) {
+    let target = ev.target.closest('.mui-ripple');
+    if (ev.target.closest('.mui-ripple_dispatcher')) {
+      target = ev.target.closest('.mui-ripple_dispatcher').querySelector('.mui-ripple');
+    }
+    if (!target) return;
+    ripple.handleEnd(target.rippleLastPos, target);
+  });
+})();
+
+// ==================================================
+// 吐司 toast ———— 复用原有实现
+// ==================================================
+(function() {
+  function sleep(delay) { return new Promise(function(resolve) { setTimeout(resolve, delay); }); }
+  function reflow(element) { element.offsetLeft; }
+  function exsit(target) { return (typeof target !== 'undefined') && (target !== null); }
+  function textToElement(text) {
+    var container = document.createElement('div');
+    container.innerHTML = text;
+    return container.firstElementChild;
+  }
+
+  function Queue(maxLength) {
+    if (!(this instanceof Queue)) throw new Error("Missing new");
+    this.maxLength = maxLength || Infinity;
+    this.list = [];
+  }
+  Queue.prototype.push = function(fn) {
+    if (this.list.length < this.maxLength) this.list.push(fn);
+    else console.warn('queue push failed');
+  };
+  Queue.prototype.pop = function() {
+    if (this.list.length) return this.list.shift()();
+  };
+
+  var toast = {
+    queue: new Queue(25),
+    currentInstance: null,
+    showText: function(text, duration) {
+      new Toast(text, duration || 2000);
+    }
+  };
+
+  function Toast(text, duration) {
+    if (!(this instanceof Toast)) throw new Error("Missing new");
+    this.text = text;
+    this.duration = duration;
+    this.element = textToElement('<div class="mui-toast mui-toast_hide"><span class="mui-toast_text">text</span></div>');
+    this.element.querySelector('.mui-toast_text').textContent = this.text;
+    if (toast.currentInstance) {
+      toast.queue.push(function() { this.show(); }.bind(this));
+    } else {
+      this.show();
+    }
+  }
+
+  Toast.prototype.show = async function() {
+    toast.currentInstance = this;
+    document.body.append(this.element);
+    reflow(this.element);
+    this.element.classList.remove('mui-toast_hide');
+    await sleep(this.duration);
+    this.hide();
+  };
+
+  Toast.prototype.hide = async function() {
+    this.element.addEventListener('transitionend', function() { this.remove(); }.bind(this.element), { once: true });
+    this.element.classList.add('mui-toast_hide');
+    toast.currentInstance = null;
+    toast.queue.pop();
+  };
+
+  window.mui = window.mui || {};
+  window.mui.toast = toast.showText;
+})();
+
+// ==================================================
+// 下拉菜单交互
+// ==================================================
+(function() {
+  var triggerBtn = document.getElementById('dropdownTriggerBtn');
+  var menu = document.getElementById('dropdownMenu');
+  if (!triggerBtn || !menu) return;
+
+  var isMenuOpen = false;
+
+  function openMenu() {
+    if (isMenuOpen) return;
+    menu.classList.add('mui-dropdown_menu_show');
+    isMenuOpen = true;
+  }
+
+  function closeMenu() {
+    if (!isMenuOpen) return;
+    menu.classList.remove('mui-dropdown_menu_show');
+    isMenuOpen = false;
+  }
+
+  triggerBtn.addEventListener('click', function(e) {
+    e.stopPropagation();
+    isMenuOpen ? closeMenu() : openMenu();
+  });
+
+  var menuItems = menu.querySelectorAll('.mui-list_item');
+  for (var i = 0; i < menuItems.length; i++) {
+    (function(item) {
+      item.addEventListener('click', function(e) {
+        e.stopPropagation();
+        var value = item.getAttribute('data-value') || (item.querySelector('.mui-list_item_title') ? item.querySelector('.mui-list_item_title').innerText : '');
+        if (value) {
+          var btnTextSpan = triggerBtn.querySelector('span:first-child');
+          if (btnTextSpan) btnTextSpan.innerText = value;
+          if (window.mui && window.mui.toast) {
+            window.mui.toast(value);
+          }
+        }
+        closeMenu();
+      });
+    })(menuItems[i]);
+  }
+
+  document.addEventListener('click', function(e) {
+    if (!isMenuOpen) return;
+    if (!triggerBtn.contains(e.target) && !menu.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  window.addEventListener('scroll', function() { if (isMenuOpen) closeMenu(); });
+  window.addEventListener('touchstart', function(e) {
+    if (isMenuOpen && !triggerBtn.contains(e.target) && !menu.contains(e.target)) {
+      closeMenu();
+    }
+  });
+})();
+</script>
+</body>
+</html>
