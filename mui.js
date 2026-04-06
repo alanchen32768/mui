@@ -606,38 +606,75 @@ body{
   */
   
   var overlay = {
-    level: 0, 
+    history: [], 
+    maxZIndex: 1000, 
     element: textToElement(`<div class="mui-overlay"></div>`), 
   }
   
-  overlay.show = function(zIndex, opacity){
-    console.log(zIndex, opacity)
-    if(!exsit(zIndex)){
-      var zIndex = 1000;
+  overlay.show = function(options){
+    console.log(options)
+    // 属性计算
+    if(!options){
+      var options = {}
     }
-    if(!exsit(opacity)){
-      var opacity = 0.6;
+    
+    if(!exsit(options.opacity)){
+      options.opacity = 0.6;
     }
+
+    if(options.onclick){
+      overlay.element.addEventListener('click', options.onclick)
+    }
+    
     if(!overlay.element.isConnected){
       document.body.append(overlay.element)
     }
-    setStyles(overlay.element, { zIndex, backgroundColor: `rgba(0, 0, 0, ${opacity})` })
-    reflow(overlay.element)
-    overlay.element.classList.add('mui-overlay_show')
-    overlay.level++;
-    
+    options.zIndex = overlay.maxZIndex
+    setStyles(overlay.element, { zIndex: options.zIndex , backgroundColor: `rgba(0, 0, 0, ${options.opacity})` })
+    // 播放动画
+    if(overlay.history.length == 0){
+      reflow(overlay.element)
+      overlay.element.classList.add('mui-overlay_show')
+    }else{
+      var oldItem = overlay.history[overlay.history.length - 1]
+      if(oldItem.onclick){
+        overlay.element.removeEventListener('click', oldItem.onclick)
+      }
+    }
+    // 收尾
+    overlay.history.push(options)
+    overlay.maxZIndex += 2
+    return options;
   }
   
   overlay.hide = function(force){
-    console.log(force)
-    if(force){ overlay.level = 1 }
-    if(--overlay.level === 0){
+    console.log('pop')
+    var oldItem = overlay.history.pop()
+    if(oldItem.onclick){
+      overlay.element.removeEventListener('click', oldItem.onclick)
+    }
+    if(overlay.history.length == 0){
       overlay.element.classList.remove('mui-overlay_show')
       overlay.element.addEventListener('transitionend', function(){
         if(!overlay.element.classList.contains('mui-overlay_show')){
           overlay.element.remove()
         }
       }, { once: true })
+      
+      overlay.maxZIndex = 1000
+    }else{
+      
+      var item = overlay.history[overlay.history.length - 1]
+      
+      // 属性计算
+      var options = item
+      
+      if(options.onclick){
+        overlay.element.addEventListener('click', options.onclick)
+      }
+      // 播放动画
+      setStyles(overlay.element, { zIndex: options.zIndex , backgroundColor: `rgba(0, 0, 0, ${options.opacity})` })
+      
     }
   }
   
@@ -645,6 +682,29 @@ body{
   
   mui.overlay = overlay
   
+  /* 
+   ==================================================
+   ********** 抽屉 drawer **********
+   ==================================================
+  */
   
+  var Drawer = function(selector){
+    this.element = document.querySelector(selector)
+    
+    this.open = ()=>{
+      this.element.classList.add('mui-drawer_open')
+      this.element.classList.remove('mui-drawer_closed')
+      this.overlay = overlay.show({
+        onclick: ()=>{
+          this.element.classList.remove('mui-drawer_open')
+          this.element.classList.add('mui-drawer_closed')
+          overlay.hide()
+        }
+      })
+      setStyles(this.element, { zIndex: this.overlay.zIndex + 1})
+    }
+  }
+  
+  mui.Drawer = Drawer
   return mui;
 })));

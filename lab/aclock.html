@@ -1,3 +1,21 @@
+<!--
+Todo: 
+倒计时功能
+偏好设置
+  时钟使用等宽字体
+  铃声链接
+  低电量值
+  高电量值
+  显示日期
+背景动画
+[+] 电量颜色
+笔记本
+[+] 活跃与非活跃
+
+
+-->
+
+
 <!doctype html>
 <html>
   <head>
@@ -5,11 +23,11 @@
     <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="/mui.css">
     <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
-    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css">
     <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
 
   </head>
-  <body>
+  <body class="mui-theme_dark mui-theme_dark mui-theme_device_default">
 <style>
 .card{
   height: 150px;
@@ -17,16 +35,377 @@
   position: relative;
   overflow: hidden;
 }
+
+.main{
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.clock{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  color: #AAAAAA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10vw;
+}
+
+.fullscreen-btn{
+  position: fixed;
+  right: 0;
+  bottom: 0;
+}
+
+
+body:fullscreen .fullscreen-btn{
+  display: none;
+}
+
+.app-bar{
+  position: fixed;
+  right: 10px;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.controls{
+  opacity: 0.7;
+  transition: 0.3s;
+}
+
+.main.active .controls{
+  opacity: 1;
+}
+
+.battery-status{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  height: 40px;
+}
+
+.battery-status .icon{
+  width: 25px;
+  height: 13px;
+  box-sizing: border-box;
+  box-shadow: inset 0 0 0 1px #fff;
+  padding: 2px;
+  border-radius: 2px;
+  position: relative;
+  margin-left: 2px;
+}
+
+
+.battery-status .icon::after{
+  content: '';
+  position: absolute;
+  right: -2px;
+  transform: scaleY(0.5);
+  top: 0;
+  width: 1px;
+  height: 13px;
+  background-color: #fff;
+}
+
+.battery-status .icon .bar{
+  height: 100%;
+  width: calc(var(--i, 0.5) * 100%);
+  background-color: #fff;
+  border-radius: 1px;
+}
+.battery-status .icon .bar.low{
+  background-color: #BE8C0D;
+}
+
+.battery-status .icon .bar.high{
+  background-color: #33AA56;
+}
+
+.battery-status .percent{
+  font-weight: 700;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.empty-field{
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.button-group{
+  width: 0;
+}
+.main.active .button-group{
+  width: unset;
+}
+
+.bottom-progress{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  --i: 0.75;
+}
+
+html body.mui-theme_dark.mui-theme_device_default{
+  --mui-color_accent_rgb: 85, 170, 255; 
+  /* --mui-color_accent_rgb: 0, 103, 125; */
+  /* --mui-color_accent_rgb: 126, 185, 200; */
+  /* --mui-color_accent_rgb: 178, 235, 255; */
+  
+  /* --mui-color_background: #121D21; */
+
+  /* --mui-color_on_background_rgb: 126, 185, 200; */
+  /* --mui-color_on_background_rgb: 178, 235, 255; */
+
+}
 </style>
 
-<div class="component">
-Hello, MUI!
+<div class="main mui-theme_dark">
+  <div class="clock">
+  
+  </div>
+  
+  <div class="empty-field"></div>
+  
+  <div class="controls">
+    <div class="app-bar">
+      <div class="battery-status">
+        <span class="material-icons mui-icon bolt">bolt</span>
+  
+        <div class="icon">
+          <div class="bar"></div>
+        </div>
+        <div class="percent">
+          50%
+        </div>
+      </div>
+      
+      <div class="mui-top_app_bar_button_group button-group">
+        <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher wake-lock">
+          <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" onclick="toggleWakeLock()" translate="no">
+            <span class="material-icons mui-icon">light</span>
+          </button>
+        </label>
+        <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher">
+          <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" onclick="openTimerDrawer()" translate="no">
+            <span class="material-icons-outlined mui-icon">timer</span>
+          </button>
+        </label>
+        <label class="mui-top_app_bar_button_group_icon_button_wrapper  mui-ripple_dispatcher">
+          <button class="mui-button mui-button_icon_button_style mui-ripple mui-rounded" onclick="openSettingsDrawer()" translate="no">
+            <span class="material-icons mui-icon">settings</span>
+          </button>
+        </label>
+      </div>
+    
+    </div>
+  </div>
+  
+  
+  <div class="mui-progress_bar bottom-progress">
+    <div class="mui-progress_bar_active_track"></div>
+    <div class="mui-progress_bar_inactive_track"></div>
+  </div>
 </div>
 
-<script src="/eruda.js"></script>
-<script>eruda.init()</script>
+<div class="mui-drawer mui-drawer_closed timer">
+  <label class="mui-textfield" style="width: 100%">
+    <input type="text" placeholder="User Name">
+  </label>
+  
+  <label class="mui-button_wrapper mui-ripple_dispatcher" style="width: 100%; box-sizing: border-box;">
+    <button class="mui-button mui-ripple mui-elevation">BUTTON</button>
+  </label>
+
+</div>
+<div class="mui-drawer mui-drawer_closed settings"></div>
+
+<label class="mui-button_wrapper mui-ripple_dispatcher fullscreen-btn">
+  <button class="mui-button mui-button_bar_style mui-button_text mui-ripple mui-elevation" onclick="window.requestFullscreen()">全屏</button>
+</label>
+
+<!--script src="/eruda.js"></script>
+<script>eruda.init()</script-->
 <script src="/mui.js"></script>
 <script>
+
+let clockEl = document.querySelector('.clock')
+
+function updateClock(){
+  var d = new Date();
+  var timeString = 
+    d.getHours().toString().padStart(2, '0') + ":" + 
+    d.getMinutes().toString().padStart(2, '0') + ":" + 
+    d.getSeconds().toString().padStart(2, '0') + 
+    (window.controlsActive? "." + d.getMilliseconds().toString().padStart(3, '0') : '');
+  clockEl.innerText = timeString;
+  
+  setTimeout(updateClock, (window.controlsActive ? 0 : 1000 - d.getMilliseconds()));
+}
+
+updateClock()
+
+
+let batteryBarEl = document.querySelector('.battery-status .icon .bar')
+let batteryPctEl = document.querySelector('.battery-status .percent')
+let batteryBoltEl = document.querySelector('.battery-status .bolt')
+
+try{
+  navigator.getBattery().then((battery) => {
+    function updateAllBatteryInfo() {
+      updateChargeInfo();
+      updateLevelInfo();
+      updateChargingInfo();
+      updateDischargingInfo();
+    }
+    updateAllBatteryInfo();
+  
+    battery.addEventListener("chargingchange", () => {
+      updateChargeInfo();
+    });
+    function updateChargeInfo() {
+      console.log(`电池是否充电中？${battery.charging ? "是" : "否"}`);
+      batteryBoltEl.style = `display: ${battery.charging ? "unset" : "none"}`
+      
+      updateBatteryBarColor()
+    }
+  
+    battery.addEventListener("levelchange", () => {
+      updateLevelInfo();
+    });
+    function updateLevelInfo() {
+      console.log(`电池电量：${battery.level * 100}%`);
+      
+      batteryBarEl.style = `--i: ${battery.level}`
+      batteryPctEl.innerText = `${Math.round(battery.level * 100)}%`
+      
+      updateBatteryBarColor()
+    }
+  
+    battery.addEventListener("chargingtimechange", () => {
+      updateChargingInfo();
+    });
+    function updateChargingInfo() {
+      console.log(`电池充电时间：${battery.chargingTime}秒`);
+    }
+  
+    battery.addEventListener("dischargingtimechange", () => {
+      updateDischargingInfo();
+    });
+    function updateDischargingInfo() {
+      console.log(`电池续航时间：${battery.dischargingTime}秒`);
+    }
+    function updateBatteryBarColor(){
+      batteryBarEl.classList.remove("low")
+      batteryBarEl.classList.remove("high")
+      if(battery.level < 0.40 && !battery.charging){
+        batteryBarEl.classList.add('low')
+      }
+      if(battery.level > 0.60 && battery.charging){
+        batteryBarEl.classList.add('high')
+      }
+    }
+  });
+}catch(e){
+  batteryPctEl = "获取失败"
+}
+
+function requestFullscreen(){
+  document.body.requestFullscreen()
+  screen.orientation.lock('landscape')
+}
+
+try{
+  
+}catch(e){}
+
+
+let wakeLockEl = document.querySelector('.wake-lock')
+let wakeLockIconEl = document.querySelector('.wake-lock .mui-icon')
+
+function toggleWakeLock(){
+  if(!wakeLockSentinel){
+    navigator.wakeLock.request("screen").then((wakeLockSentinel)=>{
+      window.wakeLockSentinel = wakeLockSentinel
+      mui.toast('屏幕常亮已开启')
+      wakeLockIconEl.innerText = "lock"
+      wakeLockSentinel.addEventListener('release', (a, b)=>{
+        console.log(a, b)
+        mui.toast('屏幕常亮已关闭')
+        wakeLockIconEl.innerText = "lock_open"
+      })
+    })
+  } else {
+    wakeLockSentinel.release()
+    wakeLockSentinel = null
+  }
+}
+
+window.wakeLockSentinel = null
+toggleWakeLock()
+
+let controlsEl = document.querySelector('.controls')
+let emptyFieldEl = document.querySelector('.empty-field')
+let mainEl = document.querySelector('.main')
+
+
+window.controlsActive = 1
+
+function updateControlsState(){
+  if(controlsActive == 0){
+    mainEl.classList.remove('active')
+    clearTimeout(window.controlsActiveTimeoutId)
+  }else{
+    mainEl.classList.add('active')
+    clearTimeout(window.controlsActiveTimeoutId)
+    window.controlsActiveTimeoutId = setTimeout(()=>{
+      controlsActive = 0 
+      updateControlsState()
+    }, 3000)
+  }
+}
+
+emptyFieldEl.addEventListener('click', ()=>{
+  
+  controlsActive = !controlsActive
+  updateControlsState()
+})
+
+
+controlsEl.addEventListener('click', ()=>{
+  
+  controlsActive = 1
+  updateControlsState()
+})
+updateControlsState()
+
+mTimerDrawer = new mui.Drawer('.mui-drawer.timer')
+mSettingsDrawer = new mui.Drawer('.mui-drawer.settings')
+
+console.log(mTimerDrawer)
+
+function openTimerDrawer(){
+  mTimerDrawer.open()
+}
+
+function openSettingsDrawer(){
+  mSettingsDrawer.open()
+}
 
 </script>
   </body>

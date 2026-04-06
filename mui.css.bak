@@ -1144,6 +1144,7 @@ body{
 
 .mui-toast{
   background-color: rgba(239, 239, 239, 0.9);
+  color: rgba(0, 0, 0, 0.86328125);
   padding: 16px 24px;
   border-radius: 22px;
   position: fixed;
@@ -1232,3 +1233,63 @@ body{
   flex-grow: 1;
 }
 
+/* 
+ ==================================================
+ ********** 进度条 progress_bar **********
+ ==================================================
+*/
+
+.mui-progress_bar{
+  width: 200px;
+  height: 4px;
+  --i: 0.5;
+  position: relative;
+}
+
+.mui-progress_bar_active_track{
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--i) * 100%);
+  background-color: var(--mui-color_accent);
+}
+
+.mui-progress_bar_inactive_track{
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  
+  width: calc((1 - var(--i)) * 100%);
+  background-color: var(--mui-color_accent_opacity_26);
+}
+
+/* 
+ ==================================================
+ ********** 抽屉 drawer **********
+ ==================================================
+*/
+
+
+.mui-drawer{
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 296px;
+  background-color: var(--mui-color_background);
+  color: var(--mui-color_text_content);
+  --elevation: 15;
+  
+}
+
+.mui-drawer_closed{
+  transform: translateX(-296px);
+  transition: calc(0.225s * var(--mui-animator_duration_scale)) cubic-bezier(0.4, 0.0, 0.6, 1);;
+}
+
+.mui-drawer_open{
+  transform: translateX(0);
+  transition: calc(0.375s * var(--mui-animator_duration_scale)) cubic-bezier(0.0, 0.0, 0.2, 1);
+}

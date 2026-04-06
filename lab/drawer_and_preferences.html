@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/mui.css">
+    <link rel="stylesheet" href="/mui/icons/MaterialIcons/index.css">
+    <!--link rel="stylesheet" href="/mui/icons/MaterialIconsOutlined/index.css"-->
+    <!--link rel="stylesheet" href="/mui/icons/MaterialSymbolsOutlined/index.css"-->
+
+  </head>
+  <body>
+<style>
+.card{
+  height: 150px;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.bottom-progress{
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+}
+</style>
+
+
+
+<div class="mui-progress_bar bottom-progress">
+  <div class="mui-progress_bar_active_track"></div>
+  <div class="mui-progress_bar_inactive_track"></div>
+</div>
+
+<label class="mui-button_wrapper mui-ripple_dispatcher">
+  <button class="mui-button mui-ripple mui-elevation" onclick="mDrawer.open()">打开drawer</button>
+</label>
+
+<div class='mui-drawer mui-drawer_closed mui-elevation' id="mDrawer"></div>
+
+<script src="/eruda.js"></script>
+<script>eruda.init()</script>
+<script src="/mui.js"></script>
+<script>
+
+mDrawer = new mui.Drawer('#mDrawer')
+
+
+
+</script>
+  </body>
+</html>
